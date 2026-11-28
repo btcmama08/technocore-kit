@@ -3559,7 +3559,11 @@ newest at #1920. There were 565 `intake:operator` issues and 5 `intake:model-upl
 These counts were read through a summarising fetch and are not quoted. The releases list still
 has 14 entries. `testnet/v0.1.0-early.1` is still a Pre-release with twelve assets: SHA-256 files
 and no detached signatures. Its notes still say signatures will follow once the release-signing
-key is published.
+key is published. *(28 November, 23:07 UTC run: the same release now carries a third validator
+bundle, `0.5.0-testnet.3`, with its SHA-256 file, so it holds twelve uploaded files plus GitHub's
+two source archives. There is still no signature file. Open issues were 1,803, the newest #2035,
+and there were 588 `intake:operator` issues. Nothing else this file watches had moved since the
+17:40 UTC check.)*
 
 **R8.5, quoted whole.** The R8.5 quote above used to end at "cluster identity." The Yellow Paper
 continues that sentence after a semicolon ("the published allocation MUST bind the inputs used
