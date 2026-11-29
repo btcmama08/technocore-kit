@@ -3572,6 +3572,29 @@ reads. The other `*.flop.network` hosts are the RPC, gateway, faucet and snapsho
 file reads about those endpoints and never calls them, so the hosts stay off the allowlist and
 nothing about them is reported as verified.
 
+**29 November: the database snapshot is out, and the release list caught up with the registries.**
+`/official/` (now "last updated 2026-11-27") no longer says the Testnet archive feed "awaits
+publication". It now says:
+
+> A new Testnet archive node, RPC or validator, starts from the daily database snapshot described at https://snapshots.flop.network/testnet/archive/latest.json rather than syncing from genesis.
+
+> The manifest gives the genesis hash, finalized block and every part's sha256; the validator package's PUBLIC-TESTNET.md has the restore steps.
+
+This snapshot is a copy of the chain database for node operators. It is not the airdrop snapshot
+of R8.5, and the word now means two different things on the same site. A page offering to "check
+your snapshot" can borrow either meaning, which makes this a new phishing angle. This file does not
+fetch the manifest.
+
+On GitHub, `flop-labs/network` went from 14 releases to 49. These counts come from a summarising
+fetch and are not quoted. The 35 new entries are dated 29 November and are tags for package
+versions that npm and PyPI had already published: `sdk` 0.7.0 to 0.13.1, `cli` 0.6.0 to 0.10.4,
+`python-sdk` 0.3.2 to 0.4.1, and `pi` 0.3.3 to 0.3.5. `cli v0.10.4` replaced `cli v0.5.0` as
+"Latest", so the release list now agrees with the registries. None of the entries checked carries
+a binary or a signature file, only GitHub's source archives. `testnet/v0.1.0-early.1` is still
+unsigned. Open issues were 1,840, the newest #2115, with 602 `intake:operator` issues. The
+machine-named `/r/<16-hex>` rooms on technocore.chat came back in the uncached room listing after
+five days away. This file records only the shape of the names.
+
 **R8.5, quoted whole.** The R8.5 quote above used to end at "cluster identity." The Yellow Paper
 continues that sentence after a semicolon ("the published allocation MUST bind the inputs used
 to filter and score each account"), so the quote now carries the whole sentence.
