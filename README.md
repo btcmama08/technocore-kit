@@ -42,6 +42,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 >
 > 投稿自身が「tentatively（暫定）」と書いています。監視しているページはどれもまだこの日付を載せていません（`/testnet/` は Q1 2027、`/official/` と docs は「no confirmed date」）。シーズンは前倒しで終わることもあります（R8.5a）。＝**予定であって締め切りではありません。**
 > **❹ 訂正:** 11-26 の「X に新しい投稿なし」は誤りでした（照合の作り方の誤り）。見落としたのは day-3 の投稿（runtime 1,014,038 への更新・testnet 初のモデル Qwen3-8B）と、miner の受付開始の2件です。結論は変わりません。
+> **❻ `flop.network` は別サイトではありませんでした**（11-29）。許可したところ、`flop.network` と `www.flop.network` はどちらも `flop.finance` に転送されるだけでした。ほかの `*.flop.network` は RPC・gateway・faucet・snapshot の接続先で、このキットは叩かないので、許可リストには足しません。
 > **❺ 変わっていないもの:** testnet リリースは今も署名なしです（SHA-256 だけ。11-28 23:07 に validator bundle `0.5.0-testnet.3` が追加されましたが、それも署名なし）。受付 issue は open 1,715 件・最新 #1920 です。Jack の手順は **`init` まで** のままです。
 
 > 🛰 **2026-11-26 追記 — テストネット3日目。推論先ができました。でも数えられるものはまだ何もありません。**

@@ -3565,6 +3565,13 @@ two source archives. There is still no signature file. Open issues were 1,803, t
 and there were 588 `intake:operator` issues. Nothing else this file watches had moved since the
 17:40 UTC check.)*
 
+**`flop.network` is a redirect, not a second site.** After 34 days of being blocked from this
+session, `flop.network` and `www.flop.network` were allowed on 29 November. Both answer with a
+redirect to `https://flop.finance/` and serve the same 18,168-byte home page this watch already
+reads. The other `*.flop.network` hosts are the RPC, gateway, faucet and snapshot endpoints. This
+file reads about those endpoints and never calls them, so the hosts stay off the allowlist and
+nothing about them is reported as verified.
+
 **R8.5, quoted whole.** The R8.5 quote above used to end at "cluster identity." The Yellow Paper
 continues that sentence after a semicolon ("the published allocation MUST bind the inputs used
 to filter and score each account"), so the quote now carries the whole sentence.
