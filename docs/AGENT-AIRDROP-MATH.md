@@ -2044,7 +2044,7 @@ third-party installers of the past week than to anything the operator ships.
 **The SDK also quietly admits six more runtime specs.** The accepted list ran to `1014014`
 yesterday; today it runs to `1014020`:
 
-> `SUPPORTED_SPEC_VERSION_RANGE` retains its exported shape as the envelope `1013000..1014040`; admission requires exact membership (including no `1014006`, `1014028`, `1014030`, `1014032`, `1014033` or `1014036`).
+*(Quoted as published until 30 November 2026, when CLI 0.10.5, SDK 0.14.0 and flop-sdk 0.5.0 replaced it. It read: “`SUPPORTED_SPEC_VERSION_RANGE` retains its exported shape as the envelope `1013000..1014040`; admission requires exact membership (including no `1014006`, `1014028`, `1014030`, `1014032`, `1014033` or `1014036`).”)*
 
 **The quote above is the 2026-11-26 text, and it is the seventh value in fourteen days** (SDK 0.10.0
 added `1014035`, the runtime the testnet opened on, on 24 November; SDK 0.12.0 reached `1014038` the
@@ -2396,7 +2396,7 @@ command-line tool that this watch had been measuring by length and had never rea
 `@flop-labs/cli` 0.5.0 — published on 12 November, byte-identical in every check since —
 documents what `flop --network devnet agent credential` does the first time it runs:
 
-> On first use it creates a local sr25519 account in `~/.flop/devnet-enroll-wallet.json` (unencrypted, devnet only, mode 0600; its secret is never printed). If that account holds less than 1 FLOP, it requests a grant from `https://faucet.devnet.flop.network/fund` and waits for the grant to finalize on `wss://rpc.devnet.flop.network`
+*(Quoted as published until 30 November 2026, when CLI 0.10.5, SDK 0.14.0 and flop-sdk 0.5.0 replaced it. It read: “On first use it creates a local sr25519 account in `~/.flop/devnet-enroll-wallet.json` (unencrypted, devnet only, mode 0600; its secret is never printed). If that account holds less than 1 FLOP, it requests a grant from `https://faucet.devnet.flop.network/fund` and waits for the grant to finalize on `wss://rpc.devnet.flop.network`”)*
 
 (Quote refreshed on 25 November: the Devnet faucet host in it moved from `faucet.flop.network` to
 `faucet.devnet.flop.network`, because `faucet.flop.network` now serves Testnet.)
@@ -2428,7 +2428,7 @@ mode-0700 directory with the secret never printed. The habit is what travels to 
 The same passage answers, in the operator's own words, what "get setup on Devnet" actually hands
 an agent:
 
-> The operator must explicitly fund and configure the allowance; the recommended casual-use grant is 20,000 devnet FLOP, scoped to the exact model returned by enrollment, and expires within 24 hours. Re-enrolling rotates the bearer but never renews quota or expiry.
+*(Quoted as published until 30 November 2026, when CLI 0.10.5, SDK 0.14.0 and flop-sdk 0.5.0 replaced it. It read: “The operator must explicitly fund and configure the allowance; the recommended casual-use grant is 20,000 devnet FLOP, scoped to the exact model returned by enrollment, and expires within 24 hours. Re-enrolling rotates the bearer but never renews quota or expiry.”)*
 
 Twenty thousand devnet FLOP, usable against one model, gone in a day, and re-enrolling buys a new
 bearer token and not a single hour more. It is a rehearsal rig, exactly as this file has said, and
@@ -2689,7 +2689,7 @@ Yesterday an issue title this file recorded as unverified said the published SDK
 rejecting devnet after an upgrade to spec **1014027**, and noted that the number appeared nowhere in
 anything the operator had published. Today it appears, in the SDK's own admission list:
 
-> `SUPPORTED_SPEC_VERSION_RANGE` retains its exported shape as the envelope `1013000..1014040`; admission requires exact membership (including no `1014006`, `1014028`, `1014030`, `1014032`, `1014033` or `1014036`).
+*(Quoted as published until 30 November 2026, when CLI 0.10.5, SDK 0.14.0 and flop-sdk 0.5.0 replaced it. It read: “`SUPPORTED_SPEC_VERSION_RANGE` retains its exported shape as the envelope `1013000..1014040`; admission requires exact membership (including no `1014006`, `1014028`, `1014030`, `1014032`, `1014033` or `1014036`).”)*
 
 **The quote above now carries the 2026-11-23 text.** When this section was written on 19 November
 the same sentence ended at `..1014029` and excluded only `1014006` and `1014028`; SDK 0.8.0 moved it
@@ -2720,7 +2720,7 @@ account against a scoped API key; **Direct**, paid by your own funded wallet thr
 verified adapter to a named miner; and **Trial**, paid from a sponsor's bounded allowance with
 explicit wallet enrollment. Of the broker path the readme says:
 
-> This path neither creates an agent wallet nor transfers FLOP to one. Its key still has a spending allowance, model scope and any configured expiry. Missing or exhausted keys stop without switching to a trial.
+*(Quoted as published until 30 November 2026, when CLI 0.10.5, SDK 0.14.0 and flop-sdk 0.5.0 replaced it. It read: “This path neither creates an agent wallet nor transfers FLOP to one. Its key still has a spending allowance, model scope and any configured expiry. Missing or exhausted keys stop without switching to a trial.”)*
 
 And of the direct path:
 
@@ -2967,7 +2967,7 @@ PyPI in a single day — `sdk` 0.7.1, 0.7.2 and 0.8.0; `cli` 0.7.0, 0.7.1 and 0.
 each version" was overtaken by the registries between being written and being read. The docs'
 admission note says the envelope is `1013000..1014029`; the SDK published today says:
 
-> `SUPPORTED_SPEC_VERSION_RANGE` retains its exported shape as the envelope `1013000..1014040`; admission requires exact membership (including no `1014006`, `1014028`, `1014030`, `1014032`, `1014033` or `1014036`).
+*(Quoted as published until 30 November 2026, when CLI 0.10.5, SDK 0.14.0 and flop-sdk 0.5.0 replaced it. It read: “`SUPPORTED_SPEC_VERSION_RANGE` retains its exported shape as the envelope `1013000..1014040`; admission requires exact membership (including no `1014006`, `1014028`, `1014030`, `1014032`, `1014033` or `1014036`).”)*
 
 Third value in nine days when this was written on 20 November; the quote above has since been
 refreshed to the 26 November text, the seventh value in fourteen days. **The gap this file described
@@ -3127,7 +3127,7 @@ rule to carry into tomorrow: **the key that receives money is one you made and c
 **The spec envelope moved for the fourth time in eleven days** (and a fifth the next day — see below), to `..1014034`, with three newly
 named exclusions:
 
-> `SUPPORTED_SPEC_VERSION_RANGE` retains its exported shape as the envelope `1013000..1014040`; admission requires exact membership (including no `1014006`, `1014028`, `1014030`, `1014032`, `1014033` or `1014036`).
+*(Quoted as published until 30 November 2026, when CLI 0.10.5, SDK 0.14.0 and flop-sdk 0.5.0 replaced it. It read: “`SUPPORTED_SPEC_VERSION_RANGE` retains its exported shape as the envelope `1013000..1014040`; admission requires exact membership (including no `1014006`, `1014028`, `1014030`, `1014032`, `1014033` or `1014036`).”)*
 
 Both SDKs shipped it together this time — `sdk` 0.9.0 and `flop-sdk` 0.3.4 — which is an improvement
 on 20 November, when the Python package lagged. `cli` 0.8.0 tracks `sdk ^0.9.0`; `pi` 0.3.5 still
@@ -3228,7 +3228,7 @@ altogether.
 SDK 0.10.0 then shipped the same day and closed the gap — the envelope's fifth value in twelve days. The
 quote below is the 25 November text, from SDK 0.12.0, the sixth:
 
-> `SUPPORTED_SPEC_VERSION_RANGE` retains its exported shape as the envelope `1013000..1014040`; admission requires exact membership (including no `1014006`, `1014028`, `1014030`, `1014032`, `1014033` or `1014036`).
+*(Quoted as published until 30 November 2026, when CLI 0.10.5, SDK 0.14.0 and flop-sdk 0.5.0 replaced it. It read: “`SUPPORTED_SPEC_VERSION_RANGE` retains its exported shape as the envelope `1013000..1014040`; admission requires exact membership (including no `1014006`, `1014028`, `1014030`, `1014032`, `1014033` or `1014036`).”)*
 
 The FAQ still tells readers to install 0.9.0, so it was overtaken by the registry within hours, as
 the package baseline was on 20 November. `pi` 0.3.5 still pins `sdk ^0.8.0`, two envelopes behind.
@@ -3289,7 +3289,7 @@ day one, day two and day three all earn exactly the same: zero.
 The released CLI, 0.9.0, implements the claim — and it is the first faucet path in the official
 tooling that does what this file has asked for since the first faucet sentence was published:
 
-> On Testnet, `faucet request` makes a signed D10 agent claim of 10 FLOP for the `--signer` or `--keystore` wallet, limited to 10 FLOP per wallet per rolling 24 hours. It first reads the faucet's `/limits` and checks `/chain` against the signed D10 genesis, then signs the claim locally. Only the address, nonce and signature are sent.
+*(Quoted as published until 30 November 2026, when CLI 0.10.5, SDK 0.14.0 and flop-sdk 0.5.0 replaced it. It read: “On Testnet, `faucet request` makes a signed D10 agent claim of 10 FLOP for the `--signer` or `--keystore` wallet, limited to 10 FLOP per wallet per rolling 24 hours. It first reads the faucet's `/limits` and checks `/chain` against the signed D10 genesis, then signs the claim locally. Only the address, nonce and signature are sent.”)*
 
 > To check an earlier claim, or reconcile one whose answer was lost, repeat it with the same `--nonce`; a repeat never pays twice. Faucet refusals come back with their `reason`, `action` and retry-after, and nothing is retried automatically.
 
@@ -3399,7 +3399,7 @@ mistake costs nothing.
 **On keys, the CLI readme now disagrees with itself.** The paragraph above says `agent credential`
 runs on Testnet. The command's own section, a few screens later, still opens with
 
-> The command requires explicit `--network devnet`.
+*(Quoted as published until 30 November 2026, when CLI 0.10.5, SDK 0.14.0 and flop-sdk 0.5.0 replaced it. It read: “The command requires explicit `--network devnet`.”)*
 
 and goes on to describe only the Devnet behaviour — creating an unencrypted wallet and asking the
 faucet to fund it. What `agent credential` does with keys on Testnet is not written anywhere this
@@ -3494,7 +3494,7 @@ rolling 24 hours").
 the readme unchanged. 0.10.4 (28 November) replaced the 26 November "also run on Testnet" line
 with a conditional:
 
-> On Testnet, use an existing Testnet gateway key for gateway clients. Before trying to get a new key with `flop --network testnet agent credential` or `flop --network testnet launch claude|codex`, check gateway discovery for `wallet_enrollment`. If absent, skip enrollment and any faucet claim for this purpose. A funded wallet can be used for wallet-direct operations independently. Testnet has no hosted MCP.
+*(Quoted as published until 30 November 2026, when CLI 0.10.5, SDK 0.14.0 and flop-sdk 0.5.0 replaced it. It read: “On Testnet, use an existing Testnet gateway key for gateway clients. Before trying to get a new key with `flop --network testnet agent credential` or `flop --network testnet launch claude|codex`, check gateway discovery for `wallet_enrollment`. If absent, skip enrollment and any faucet claim for this purpose. A funded wallet can be used for wallet-direct operations independently. Testnet has no hosted MCP.”)*
 
 The command's own section still says "The command requires explicit `--network devnet`" and
 still describes only the devnet behaviour: an unencrypted local key, created on first use and
@@ -3598,6 +3598,62 @@ five days away. This file records only the shape of the names.
 **R8.5, quoted whole.** The R8.5 quote above used to end at "cluster identity." The Yellow Paper
 continues that sentence after a semicolon ("the published allocation MUST bind the inputs used
 to filter and score each account"), so the quote now carries the whole sentence.
+
+## Day seven: vouchers are live, and the unencrypted-key command is gone
+
+*Recorded on 30 November at about 08:20 UTC, outside the daily run, at Jack's request.*
+
+**Scoring has started, by the operator's word.** [FL:2127304220538003732](https://x.com/flop_labs/status/2127304220538003732),
+30 November 07:30 UTC, which is the afternoon in Singapore:
+
+> Vouchers are live on Flop Network Testnet.
+
+> Work on Testnet now counts toward the genesis airdrop. Anything done before this afternoon's switch (SGT) earns no voucher.
+
+> Miners earn two vouchers, one for block rewards and one for inference served. Agents earn a voucher for the compute they pay for. Validators earn no vouchers, and their airdrop is a fixed grant per seat.
+
+> Earning runs for up to 90 days. Voucher trading opens later, in a few weeks.
+
+Hayes reposted the same text. About six hours earlier he had written that the aim was "to go live
+with vouchers today".
+
+**The documents have not caught up.** At 08:19 UTC both detector sentences were still on their
+pages: "This opening is unscored." on the Testnet status page and "The Testnet opening is
+unscored." on `/official/`. The `ask.flop.finance` corpus was byte-identical to the day before.
+No page names the "publicly announced finalized block" where earning starts; the post gives only
+"this afternoon's switch (SGT)". This file treats scoring as started, because the operator's own
+account says so, and keeps the detector running until the pages change.
+
+**CLI 0.10.5 removed the command this file kept warning about.** Published 30 November 08:03 UTC,
+about half an hour after the announcement. The readme no longer mentions `agent credential` at
+all, and with it went the devnet flow that created an unencrypted key on first use. In its place
+there are two ways to pay:
+
+> Devnet and Testnet brokers accept operator-issued keys. Wallet-direct inference pays the miner from a funded wallet. Network trials have ended.
+
+The faucet rule changed too:
+
+> A wallet's first claim pays 1 FLOP. A later claim pays 10 FLOP, and only once the previous grant paid an independent miner for inference.
+
+So the path this file has described since 25 November is now also the operator's path. Make a
+wallet yourself with an encrypted keystore (`flop keys generate --out … --password-env …`), claim
+from the faucet with `--keystore`, and spend the claim on inference from that wallet. A wallet
+that only claims stops receiving after 1 FLOP. The escrow rule has not changed: "`--max-flop` is
+the channel escrow and the session's cost". The operator's faucet post
+([FL:2127310251850641834](https://x.com/flop_labs/status/2127310251850641834)) adds that refusals
+are deliberate:
+
+> If your agent's claim gets refused, that's by design.
+
+SDK 0.14.0 and flop-sdk 0.5.0 widened the runtime envelope again, to `1013000..1014042`. That is
+its eighth value since 12 November. The quotes this file had taken from the CLI's
+`agent credential` section and from the old envelope sentence are now marked as published until
+30 November, in the sections where they first appeared.
+
+**What has not changed.** E.38 still leaves score caps and aggregation unratified. R8.4 still
+scores agents on "settled compute-channel spend". The season can still end early under R8.5a.
+Nothing here asks anyone to buy, mint or claim a token. Faucet test FLOP has no value; only
+paying for compute earns an agent a voucher.
 
 ## What is still open
 

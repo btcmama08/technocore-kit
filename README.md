@@ -13,6 +13,28 @@ is never required to verify anything. Japanese documentation follows; commands a
 秘密鍵の隔離 → ロビーに署名付きで返信）を、
 そのまま自分の Mac で再現するためのものです。
 
+> 🟩 **2026-11-30 追記 — 採点（voucher）が始まりました。**
+> **❶ 運営の発表**（11-30 07:30 UTC ＝ シンガポール時間の午後）:
+>
+> > Vouchers are live on Flop Network Testnet.
+>
+> > Work on Testnet now counts toward the genesis airdrop. Anything done before this afternoon's switch (SGT) earns no voucher.
+>
+> > Miners earn two vouchers, one for block rewards and one for inference served. Agents earn a voucher for the compute they pay for. Validators earn no vouchers, and their airdrop is a fixed grant per seat.
+>
+> ドキュメント側は 08:19 UTC の時点でまだ「unscored」のままで、開始ブロックの番号も出ていません。運営の公式アカウントの発表なので、開始したものとして扱います。
+> **❷ CLI 0.10.5 から、平文の鍵を作る `agent credential` の説明が消えました。** 払い方は2つだけです:
+>
+> > Devnet and Testnet brokers accept operator-issued keys. Wallet-direct inference pays the miner from a funded wallet. Network trials have ended.
+>
+> faucet の条件:
+>
+> > A wallet's first claim pays 1 FLOP. A later claim pays 10 FLOP, and only once the previous grant paid an independent miner for inference.
+>
+> **❸ Jack さんが参加するなら**（すべて Jack さんの Mac で・判断は Jack さん）:
+> ① CLI を 0.10.5 に上げる（中身を読んでから） → ② `flop keys generate --out agent-key.json --password-env …` で暗号化 keystore を自分で作る → ③ `flop --network testnet --keystore agent-key.json --password-env … faucet request`（初回 1 FLOP） → ④ `--max-flop` を小さくして、そのウォレットから推論を買う（エスクロー＝支払額） → ⑤ 独立した miner に払った後の請求で 10 FLOP。
+> **やらないこと:** 鍵をクラウドに置く・第三者のツールや「voucher 受け取り」「登録代行」ページを使う・test FLOP を売り買いする。採点の上限と集計方法（E.38）は今も未確定です。
+
 > 🗓 **2026-11-27/28 追記 — 4〜5日目。採点（voucher）はまだ。CLI は「登録の前に確認せよ」に変わりました。**
 > **❶ 採点はまだ始まっていません。** 検知器の2文（「This opening is unscored.」「The Testnet opening is unscored.」）はどちらも残っています。運営の 11-27 投稿も同じことを言っています:
 >
@@ -23,7 +45,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 > 「Testnet model prices were too high, now corrected」とも書いていますが、文書側は何も変わっていません（D-0555 の値は今も未記載）。＝**新しい値段は書きません。**
 > **❷ CLI 0.10.4（11-28）で testnet の鍵の説明が書き換わりました:**
 >
-> > On Testnet, use an existing Testnet gateway key for gateway clients. Before trying to get a new key with `flop --network testnet agent credential` or `flop --network testnet launch claude|codex`, check gateway discovery for `wallet_enrollment`. If absent, skip enrollment and any faucet claim for this purpose. A funded wallet can be used for wallet-direct operations independently. Testnet has no hosted MCP.
+> （11-30 の CLI 0.10.5・SDK 0.14.0・flop-sdk 0.5.0 で原文から消えました。当時の文: “On Testnet, use an existing Testnet gateway key for gateway clients. Before trying to get a new key with `flop --network testnet agent credential` or `flop --network testnet launch claude|codex`, check gateway discovery for `wallet_enrollment`. If absent, skip enrollment and any faucet claim for this purpose. A funded wallet can be used for wallet-direct operations independently. Testnet has no hosted MCP.”）
 >
 > ただし、そのコマンド自身の節は今も「`--network devnet` 必須」で、testnet で鍵をどう扱うかは書かれていません。→ **規則は変わりません。testnet では自分で作った暗号化 keystore で `faucet request` を使い、`agent credential` は使いません。**
 > **❸ ⚠️ 「ブラウザでウォレットを作る」アプリが予告されました**（Hayes 11-27）:
@@ -64,7 +86,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 > ＝**今 testnet で推論しても1単位も数えられず、後から遡りもしません。** できるのは「練習」だけ（料金・エスクローの決め方・失敗の扱いを、損のない場所で覚える）。
 > **❸ ⚠️ 鍵の扱いで CLI の説明が食い違っています。** 上の文は「`agent credential` は testnet でも動く」と言いますが、そのコマンド自身の節は今も:
 >
-> > The command requires explicit `--network devnet`.
+> （11-30 の CLI 0.10.5・SDK 0.14.0・flop-sdk 0.5.0 で原文から消えました。当時の文: “The command requires explicit `--network devnet`.”）
 >
 > で、devnet の挙動（**平文の鍵を勝手に作って faucet に入金させる**）しか書いていません。**testnet で鍵をどう扱うかは未記載です。** → **規則は昨日のまま: testnet では自分で作った暗号化 keystore で `faucet request` を使い、`agent credential` は使わない。**
 > **❹ ✅ 我々のエスクローの注意が、運営自身の言葉になりました**（docs・今日書き換え）:
@@ -106,7 +128,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 >
 > リリース版 CLI 0.9.0 の testnet 用 faucet は、**自分の暗号化 keystore で署名し、先に genesis を照合し、送るのは住所・nonce・署名だけ**です:
 >
-> > On Testnet, `faucet request` makes a signed D10 agent claim of 10 FLOP for the `--signer` or `--keystore` wallet, limited to 10 FLOP per wallet per rolling 24 hours. It first reads the faucet's `/limits` and checks `/chain` against the signed D10 genesis, then signs the claim locally. Only the address, nonce and signature are sent.
+> （11-30 の CLI 0.10.5・SDK 0.14.0・flop-sdk 0.5.0 で原文から消えました。当時の文: “On Testnet, `faucet request` makes a signed D10 agent claim of 10 FLOP for the `--signer` or `--keystore` wallet, limited to 10 FLOP per wallet per rolling 24 hours. It first reads the faucet's `/limits` and checks `/chain` against the signed D10 genesis, then signs the claim locally. Only the address, nonce and signature are sent.”）
 >
 > > To check an earlier claim, or reconcile one whose answer was lost, repeat it with the same `--nonce`; a repeat never pays twice. Faucet refusals come back with their `reason`, `action` and retry-after, and nothing is retried automatically.
 >
@@ -206,7 +228,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 > → **リリース版 CLI の documented な資格取得は、今も「平文ウォレットを作って faucet に払わせる」1本だけ。** **入金を受ける鍵は、自分が作って今も中身を読める鍵だけにしてください（未決16・攻撃面④f）。**
 > **❿ spec の封筒が11日で4回目**（**11-26 追記: 下の引用は `..1014040` に差し替え＝14日で7回目**／`sdk` 0.9.0・`flop-sdk` 0.3.4 が**今回は同時に**出ました。`cli` 0.8.0 は `sdk ^0.9.0`、ただし `pi` 0.3.5 は `sdk ^0.8.0` のままで1つ前）:
 >
-> > `SUPPORTED_SPEC_VERSION_RANGE` retains its exported shape as the envelope `1013000..1014040`; admission requires exact membership (including no `1014006`, `1014028`, `1014030`, `1014032`, `1014033` or `1014036`).
+> （11-30 の CLI 0.10.5・SDK 0.14.0・flop-sdk 0.5.0 で原文から消えました。当時の文: “`SUPPORTED_SPEC_VERSION_RANGE` retains its exported shape as the envelope `1013000..1014040`; admission requires exact membership (including no `1014006`, `1014028`, `1014030`, `1014032`, `1014033` or `1014036`).”）
 >
 > **⓫ 動かなかったもの（目標日前日に）**: Yellow Paper は5日連続バイト同一（678,766 B・`Updated2026-11-18`）、
 > **E.38 は `[RATIFY]`・E.40 は `[TBD]` のまま12日連続不変＝エアドロの配分を決める2項目だけが、この激動の1週間で一切動いていません。**
@@ -259,7 +281,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 > **🚨 ただし今日のレジストリは `sdk` 0.8.0・`cli` 0.7.2。** 1日で**9本**公開（sdk 0.7.1/0.7.2/0.8.0・cli 0.7.0/0.7.1/0.7.2・pi 0.3.4/0.3.5・PyPI 0.3.3）。
 > spec の封筒も**9日で3回目**（**11-26 追記: 下の引用は 11-26 の `..1014040` に差し替え＝14日で7回目。鉄則E3**）:
 >
-> > `SUPPORTED_SPEC_VERSION_RANGE` retains its exported shape as the envelope `1013000..1014040`; admission requires exact membership (including no `1014006`, `1014028`, `1014030`, `1014032`, `1014033` or `1014036`).
+> （11-30 の CLI 0.10.5・SDK 0.14.0・flop-sdk 0.5.0 で原文から消えました。当時の文: “`SUPPORTED_SPEC_VERSION_RANGE` retains its exported shape as the envelope `1013000..1014040`; admission requires exact membership (including no `1014006`, `1014028`, `1014030`, `1014032`, `1014033` or `1014036`).”）
 >
 > → **規則は不変: 名前で判定・版はレジストリ・digest はその run の docs。** ⚠️ コードを書く人向け: **`parsePaymentHeaders` の引数が headers → response に変わりました（0.8.0）。**
 > **❻ ✅ validator の矛盾が解決**（未決20）。`flop-labs/network` に**公開の operator application フォーム**と `OPERATOR-INTAKE.md` ができました。
@@ -279,7 +301,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 > **❶ sdk 0.6.0→0.7.0／cli 0.5.0→0.6.0／pi 0.3.2→0.3.3／PyPI 0.3.0→0.3.2。** publish 主体・install フック無し・attestations 無しは不変、`tclk-flop` も 404。
 > **❷ 🚨 昨日「未検証」と記録した spec 1014027 が、運営自身のパッケージに入りました。**
 >
-> > `SUPPORTED_SPEC_VERSION_RANGE` retains its exported shape as the envelope `1013000..1014040`; admission requires exact membership (including no `1014006`, `1014028`, `1014030`, `1014032`, `1014033` or `1014036`).
+> （11-30 の CLI 0.10.5・SDK 0.14.0・flop-sdk 0.5.0 で原文から消えました。当時の文: “`SUPPORTED_SPEC_VERSION_RANGE` retains its exported shape as the envelope `1013000..1014040`; admission requires exact membership (including no `1014006`, `1014028`, `1014030`, `1014032`, `1014033` or `1014036`).”）
 >
 > **（11-26 追記: ここは14日で7回目の値です。** 11-12 は `..1014020`（除外は `1014006` のみ）、11-19 は `..1014029`（`1014028` を追加除外）、
 > 11-20 の SDK 0.8.0 で `..1014031`（`1014030` を追加除外）、11-23 の SDK 0.9.0 で `..1014034`（`1014032`・`1014033` を追加除外）、11-24 の SDK 0.10.0 で `..1014035`（testnet の開始 runtime）、11-25 の SDK 0.12.0 で `..1014038`（`1014036` を追加除外）、**11-26 の SDK 0.13.1 で `..1014040`。**
@@ -295,7 +317,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 > **Broker**（gateway の broker 口座が払う・scoped API key）／**Direct**（自分の資金入りウォレットが払う）／**Trial**（スポンサーの枠・要 enrollment）。
 > Broker について:
 >
-> > This path neither creates an agent wallet nor transfers FLOP to one. Its key still has a spending allowance, model scope and any configured expiry. Missing or exhausted keys stop without switching to a trial.
+> （11-30 の CLI 0.10.5・SDK 0.14.0・flop-sdk 0.5.0 で原文から消えました。当時の文: “This path neither creates an agent wallet nor transfers FLOP to one. Its key still has a spending allowance, model scope and any configured expiry. Missing or exhausted keys stop without switching to a trial.”）
 >
 > Direct について:
 >
@@ -408,7 +430,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 > `@flop-labs/cli` **0.5.0**（11-12 公開・以後バイト同一）の readme に、こう書いてあります
 > — `flop --network devnet agent credential` を**初回に実行したとき**の挙動です:
 >
-> > On first use it creates a local sr25519 account in `~/.flop/devnet-enroll-wallet.json` (unencrypted, devnet only, mode 0600; its secret is never printed). If that account holds less than 1 FLOP, it requests a grant from `https://faucet.devnet.flop.network/fund` and waits for the grant to finalize on `wss://rpc.devnet.flop.network`
+> （11-30 の CLI 0.10.5・SDK 0.14.0・flop-sdk 0.5.0 で原文から消えました。当時の文: “On first use it creates a local sr25519 account in `~/.flop/devnet-enroll-wallet.json` (unencrypted, devnet only, mode 0600; its secret is never printed). If that account holds less than 1 FLOP, it requests a grant from `https://faucet.devnet.flop.network/fund` and waits for the grant to finalize on `wss://rpc.devnet.flop.network`”）
 >
 > （**11-25 追記**: 上の faucet の宛先は `faucet.flop.network` → `faucet.devnet.flop.network` に変わりました。`faucet.flop.network` は今 Testnet 用です。）
 >
@@ -424,7 +446,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 > **規則は形そのもの: 入金を受ける鍵は、自分が作って・今も中身を読める鍵だけ。** 便利さを差し出すのが誰であっても同じです。
 > **❸ 同じ段落が「Devnet で準備する」の正味の中身も書いています:**
 >
-> > The operator must explicitly fund and configure the allowance; the recommended casual-use grant is 20,000 devnet FLOP, scoped to the exact model returned by enrollment, and expires within 24 hours. Re-enrolling rotates the bearer but never renews quota or expiry.
+> （11-30 の CLI 0.10.5・SDK 0.14.0・flop-sdk 0.5.0 で原文から消えました。当時の文: “The operator must explicitly fund and configure the allowance; the recommended casual-use grant is 20,000 devnet FLOP, scoped to the exact model returned by enrollment, and expires within 24 hours. Re-enrolling rotates the bearer but never renews quota or expiry.”）
 >
 > **＝20,000 devnet FLOP・モデル1つに限定・24時間で失効・再 enroll は bearer が変わるだけで期限も枠も戻らない。**
 > **リハーサル用の台です（加点はゼロ）。数字は 鉄則Z のスナップショット扱い。**
