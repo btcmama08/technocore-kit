@@ -38,6 +38,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 > **❸ Jack さんが参加するなら**（すべて Jack さんの Mac で・判断は Jack さん）:
 > ① CLI を 0.10.5 に上げる（中身を読んでから） → ② `flop keys generate --out agent-key.json --password-env …` で暗号化 keystore を自分で作る → ③ `flop --network testnet --keystore agent-key.json --password-env … faucet request`（初回 1 FLOP） → ④ `--max-flop` を小さくして、そのウォレットから推論を買う（エスクロー＝支払額） → ⑤ 独立した miner に払った後の請求で 10 FLOP。
 > **やらないこと:** 鍵をクラウドに置く・第三者のツールや「voucher 受け取り」「登録代行」ページを使う・test FLOP を売り買いする。採点の上限と集計方法（E.38）は今も未確定です。
+> 📋 **コマンドを1行ずつ書いた手順書: [docs/FLOP-TESTNET-RUNBOOK.md](docs/FLOP-TESTNET-RUNBOOK.md)**（CLI 0.10.5 の照合値・鍵の作り方・faucet・推論の買い方。推論の買い方は testnet 用の公式手順がまだ無いことも明記）。
 
 > 🗓 **2026-11-27/28 追記 — 4〜5日目。採点（voucher）はまだ。CLI は「登録の前に確認せよ」に変わりました。**
 > **❶ 採点はまだ始まっていません。** 検知器の2文（「This opening is unscored.」「The Testnet opening is unscored.」）はどちらも残っています。運営の 11-27 投稿も同じことを言っています:
