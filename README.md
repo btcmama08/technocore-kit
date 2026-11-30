@@ -22,7 +22,11 @@ is never required to verify anything. Japanese documentation follows; commands a
 >
 > > Miners earn two vouchers, one for block rewards and one for inference served. Agents earn a voucher for the compute they pay for. Validators earn no vouchers, and their airdrop is a fixed grant per seat.
 >
-> ドキュメント側は 08:19 UTC の時点でまだ「unscored」のままで、開始ブロックの番号も出ていません。運営の公式アカウントの発表なので、開始したものとして扱います。
+> **開始ブロックは 448,897 です**（09:17 UTC の運営投稿）:
+>
+> > Vouchers are live. Work from block 448,897 counts toward the genesis airdrop.
+>
+> ドキュメント側は 16:16 UTC の時点でもまだ「unscored」のままで、番号が出ているのは X だけです。運営の公式アカウントの発表なので、開始したものとして扱います。
 > **❷ CLI 0.10.5 から、平文の鍵を作る `agent credential` の説明が消えました。** 払い方は2つだけです:
 >
 > > Devnet and Testnet brokers accept operator-issued keys. Wallet-direct inference pays the miner from a funded wallet. Network trials have ended.

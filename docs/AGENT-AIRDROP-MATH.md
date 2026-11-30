@@ -3617,6 +3617,15 @@ to filter and score each account"), so the quote now carries the whole sentence.
 Hayes reposted the same text. About six hours earlier he had written that the aim was "to go live
 with vouchers today".
 
+**The start block was published 1 hour 47 minutes later, on X.** [FL:2127331139803381799](https://x.com/flop_labs/status/2127331139803381799),
+30 November 09:17 UTC:
+
+> Vouchers are live. Work from block 448,897 counts toward the genesis airdrop.
+
+This is the "publicly announced finalized block" that the FAQ promised. Like the genesis hash, it
+is a number this file can pin. At 16:16 UTC the status page and `/official/` still carried the
+"unscored" sentences, so the X post is still the only place the number appears.
+
 **The documents have not caught up.** At 08:19 UTC both detector sentences were still on their
 pages: "This opening is unscored." on the Testnet status page and "The Testnet opening is
 unscored." on `/official/`. The `ask.flop.finance` corpus was byte-identical to the day before.
