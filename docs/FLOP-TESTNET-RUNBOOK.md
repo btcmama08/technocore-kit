@@ -82,7 +82,7 @@ flop --network testnet --keystore ~/.flop-keys/agent-key.json --password-env FLO
   --json faucet request | tee ~/flop-cli/faucet-1.json
 ```
 
-- **初回は 1 FLOP です。** 2回目以降は 10 FLOP ですが、前回の受け取り分で「独立した miner に推論代を払った」後でないと出ません。上限はウォレットごとに 24 時間で 10 FLOP です。
+- **初回は 1 FLOP です。** 2回目以降は 10 FLOP ですが、前回の受け取り分で「独立した miner に推論代を払った」後でないと出ません。上限はウォレットごとに 24 時間で 10 FLOP です。11-30 夜に `/official/` も同じ規則に揃いました。
 - **断られるのは仕様です**（`daily_cap_reached` など）。表示される `retry_after_seconds` / `next_free_at` まで待ってから再請求してください。**スクリプトで繰り返し打たないでください。**
 - 応答が返ってこなかった場合は、**同じ `--nonce` を付けて打ち直すと照合**できます（二重には支払われません）。新しいウォレットは作らないでください。
 - 残高の確認:
@@ -100,7 +100,20 @@ flop launch --help
 flop session run --help
 ```
 
-候補は次の2つです。
+**11-30 夜の追記:** 公式の新ページ `https://flop.finance/coding-agents/` に、ウォレットから払う手順が出ました（例はすべて devnet 向け）。testnet で使うなら、次の形が最も公式に近いです（`--network` だけを `testnet` にしたもの）。
+
+```bash
+flop --network testnet --keystore ~/.flop-keys/agent-key.json --password-env FLOP_KEY_PASSWORD \
+  launch claude --pay wallet --miner MINER_ACCOUNT --endpoint MINER_URL --model MODEL_ID \
+  --budget-flop 0.5 --max-channel-flop 0.05 --top-up-flop 0.01
+```
+
+- `--budget-flop` はこの経路で使う総額の上限、`--max-channel-flop` は1チャネルの上限（チャネルを正常に閉じると全額が miner に払われます）、`--top-up-flop` は作業中に1回で足す額です。手数料は別にかかります。初回の faucet は 1 FLOP なので、上の例は小さい値にしてあります（公式の例は 20 / 5 / 1）。
+- miner の情報（MINER_ACCOUNT・MINER_URL・MODEL_ID）は、公式ページから `send-to-specific-miner` を見るよう案内されています。ただし、そこに testnet の miner は載っていません。
+- 途中で切れたチャネルのお金は、チャネルの期限が切れた後に `launch claude --pay wallet --recover` で取り戻せます（miner や上限の指定は付けません）。
+- ⚠️ **プロンプトと、エージェントが読むコードは、独立した GPU 運営者に送られます。** 見られて困るコードやデータのあるフォルダでは使わないでください。空のフォルダで試すのが安全です。
+
+以下は 11-30 朝の時点で書いた候補です。
 
 - **A. ネットワークのカタログを使う方法**（readme:「Direct wallet sessions use the network catalog.」）
   ```bash

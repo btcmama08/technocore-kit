@@ -38,6 +38,18 @@ is never required to verify anything. Japanese documentation follows; commands a
 > **❸ Jack さんが参加するなら**（すべて Jack さんの Mac で・判断は Jack さん）:
 > ① CLI を 0.10.5 に上げる（中身を読んでから） → ② `flop keys generate --out agent-key.json --password-env …` で暗号化 keystore を自分で作る → ③ `flop --network testnet --keystore agent-key.json --password-env … faucet request`（初回 1 FLOP） → ④ `--max-flop` を小さくして、そのウォレットから推論を買う（エスクロー＝支払額） → ⑤ 独立した miner に払った後の請求で 10 FLOP。
 > **やらないこと:** 鍵をクラウドに置く・第三者のツールや「voucher 受け取り」「登録代行」ページを使う・test FLOP を売り買いする。採点の上限と集計方法（E.38）は今も未確定です。
+> **❹ 11-30 夜の追記:**
+> - **公式の新ページ「Use FLOP in Claude Code or Codex」（`flop.finance/coding-agents/`）。** 自分のウォレットから払う方法の説明です。例はすべて devnet 向けです。注意書き:
+>
+> > Your prompts and the code your agent reads go to an independent GPU operator. Don't use it on code or data you can't share.
+>
+>   ＝**見られて困るコードや情報で使わないでください。**
+> - **`/official/` の faucet 規則が CLI と一致しました:**
+>
+> > A first claim pays 1 test FLOP; a later claim pays 10 test FLOP once the previous grant has paid a miner for inference.
+>
+> - ask のトークノミクス FAQ: 「No mainnet launch or token generation event (TGE) date has been confirmed.」（以前の「2月上旬」の記述は消えました）
+> - 公式ページは 23:07 UTC の時点でも「unscored」のままで、開始ブロック 448,897 が書かれているのは X だけです。
 > 📋 **コマンドを1行ずつ書いた手順書: [docs/FLOP-TESTNET-RUNBOOK.md](docs/FLOP-TESTNET-RUNBOOK.md)**（CLI 0.10.5 の照合値・鍵の作り方・faucet・推論の買い方。推論の買い方は testnet 用の公式手順がまだ無いことも明記）。
 
 > 🗓 **2026-11-27/28 追記 — 4〜5日目。採点（voucher）はまだ。CLI は「登録の前に確認せよ」に変わりました。**
@@ -80,7 +92,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 > 🛰 **2026-11-26 追記 — テストネット3日目。推論先ができました。でも数えられるものはまだ何もありません。**
 > **❶ testnet の推論 gateway が公開されました**（`/official/`）:
 >
-> > The Testnet inference gateway is https://gateway.testnet.flop.network; api.flop.network and mcp.flop.network serve Devnet.
+> （11-30 の改訂で原文から消えました。当時の文: “The Testnet inference gateway is https://gateway.testnet.flop.network; api.flop.network and mcp.flop.network serve Devnet.”）
 >
 > CLI 0.10.2 もそれに合わせて更新（＝「agent credential と launch は testnet でも動く」。この文は 11-28 の 0.10.4 で条件つきの文に置き換わりました。上の 11-27/28 追記を参照）。
 >
@@ -127,7 +139,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 >
 > > There is one faucet per network: https://faucet.flop.network serves FLOP Testnet and https://faucet.devnet.flop.network serves Devnet.
 >
-> > The Testnet faucet takes signed agent claims: 10 test FLOP per wallet in a rolling 24 hours.
+> （11-30 の改訂で原文から消えました。当時の文: “The Testnet faucet takes signed agent claims: 10 test FLOP per wallet in a rolling 24 hours.”）
 >
 > > It never asks for a seed phrase, a deposit or a payment.
 >
@@ -145,7 +157,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 >
 > **11-26 の文**:
 >
-> > The Testnet inference gateway is https://gateway.testnet.flop.network; api.flop.network and mcp.flop.network serve Devnet.
+> （11-30 の改訂で原文から消えました。当時の文: “The Testnet inference gateway is https://gateway.testnet.flop.network; api.flop.network and mcp.flop.network serve Devnet.”）
 >
 > ＝**11-25 時点では testnet の推論は未開放でした（11-26 に gateway が公開＝次の追記）。** いずれにせよ採点はまだありません。
 > **❹ Yellow Paper が 11-18 以来はじめて動きました（日付は 11-18 のまま）。** 新しい決定が4つ、批准待ちが2つ（E.62・E.63）。エージェントに関係するのは**提案段階の2点**:
@@ -953,8 +965,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 > **＝faucet が断ってきても新しいウォレットを作らないこと**（faucet は identity ごとに上限なので、
 > 作り直すと枠を失うだけです）。さらに:
 >
-> > A healthy catalog at `https://api.flop.network/v1/models` does not prove a serving
-> > miner is available. Obtain a calibrated, opted-in endpoint before signing.
+> （11-30 の改訂で原文から消えました。当時の文: “A healthy catalog at `https://api.flop.network/v1/models` does not prove a serving miner is available. Obtain a calibrated, opted-in endpoint before signing.”）
 >
 > そして **`flop chat` は devnet では動きません**:
 >

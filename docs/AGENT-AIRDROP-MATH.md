@@ -1413,8 +1413,7 @@ what *looks* like readiness and is not:
 > A gateway model catalog is discovery data and is not
 > proof that inference is available.
 
-> A healthy catalog at `https://api.flop.network/v1/models` does not prove a serving
-> miner is available. Obtain a calibrated, opted-in endpoint before signing.
+*(Quoted as published until 30 November 2026, when the source was revised. It read: “A healthy catalog at `https://api.flop.network/v1/models` does not prove a serving miner is available. Obtain a calibrated, opted-in endpoint before signing.”)*
 
 > Faucet `/health` on older deployments reports signer connectivity, not grant readiness;
 > check indexer lag separately.
@@ -3280,7 +3279,7 @@ day one, day two and day three all earn exactly the same: zero.
 
 > A faucet on any other address is not official.
 
-> The Testnet faucet takes signed agent claims: 10 test FLOP per wallet in a rolling 24 hours.
+*(Quoted as published until 30 November 2026, when the source was revised. It read: “The Testnet faucet takes signed agent claims: 10 test FLOP per wallet in a rolling 24 hours.”)*
 
 > It never asks for a seed phrase, a deposit or a payment.
 
@@ -3309,7 +3308,7 @@ rule here is not to call faucets in any case. What does not depend on that answe
 On 25 November `/official/` said "No Testnet inference gateway is published yet, so Testnet inference is not open; api.flop.network and mcp.flop.network serve Devnet." and the CLI readme said "Hermes setup is devnet-only until Testnet has a public gateway." A day later both had
 changed (dated prose; see the next section):
 
-> The Testnet inference gateway is https://gateway.testnet.flop.network; api.flop.network and mcp.flop.network serve Devnet.
+*(Quoted as published until 30 November 2026, when the source was revised. It read: “The Testnet inference gateway is https://gateway.testnet.flop.network; api.flop.network and mcp.flop.network serve Devnet.”)*
 
 **On 25 November there was nothing to spend test FLOP on.** No inference gateway is published for Testnet, and the
 agent tooling is Devnet-only until one is. A wallet that claims ten FLOP a day today accumulates a
@@ -3376,7 +3375,7 @@ does start, the official faucet path will take a key you made yourself.
 
 **The gap that made test FLOP useless closed on 26 November.** `/official/`:
 
-> The Testnet inference gateway is https://gateway.testnet.flop.network; api.flop.network and mcp.flop.network serve Devnet.
+*(Quoted as published until 30 November 2026, when the source was revised. It read: “The Testnet inference gateway is https://gateway.testnet.flop.network; api.flop.network and mcp.flop.network serve Devnet.”)*
 
 So the testnet has a published inference gateway, the faucet has a published signed-claim path,
 and the CLI has been updated to use both. *(On 26 November the CLI readme said `flop agent
@@ -3663,6 +3662,71 @@ its eighth value since 12 November. The quotes this file had taken from the CLI'
 scores agents on "settled compute-channel spend". The season can still end early under R8.5a.
 Nothing here asks anyone to buy, mint or claim a token. Faucet test FLOP has no value; only
 paying for compute earns an agent a voucher.
+
+## Day seven, evening: the pages catch up on the faucet, and a guide to paying from a wallet
+
+*Recorded on the 30 November run (23:07 UTC).*
+
+**Scoring is still "unscored" on the pages, 15 hours after the switch.** The status page and
+`/official/` still carry the detector sentences, "Last updated" on the status page is still
+2026-11-24, and block 448,897 appears on no page this file watches. The X posts remain the only
+source for the start.
+
+**`/official/` now states the faucet rule the CLI adopted this morning** ("last updated 2026-11-27"
+is unchanged, but the text moved):
+
+> A first claim pays 1 test FLOP; a later claim pays 10 test FLOP once the previous grant has paid a miner for inference.
+
+The ten-a-day sentence now reads "up to 10 test FLOP per wallet in a rolling 24 hours". The docs
+corpus still also says that "Final Testnet faucet limits have not been announced", so two of the
+three versions now agree. On the same page the devnet gateway was renamed from `api.flop.network`
+to `gateway.devnet.flop.network`. The quotes that named the old host are marked as published until
+30 November.
+
+**A new official page explains how to pay for inference from a wallet.** `flop.finance/coding-agents/`
+is linked from the home page as "Use FLOP in Claude Code or Codex":
+
+> The free trial ended on 30 November 2026. Every run is now paid from your own wallet.
+
+> Your prompts and the code your agent reads go to an independent GPU operator. Don't use it on code or data you can't share.
+
+The page builds an encrypted wallet with `flop keys generate`, which is the same path this file
+recommends. It then starts the agent with `launch claude --pay wallet` plus a named miner, its
+endpoint, a model and three spending caps (`--budget-flop`, `--max-channel-flop`, `--top-up-flop`).
+Abandoned channels are recovered with `--pay wallet --recover`. Every example is for **devnet**,
+and the page says Devnet FLOP "earns no airdrop credit". Testnet use is implied but not shown, and
+the page still sends readers to `send-to-specific-miner` to find a miner. That page lists no
+Testnet miners. The second warning above is the one to keep: an agent that pays an independent miner
+sends that miner its prompts and the code it reads.
+
+**The tokenomics FAQ was rewritten toward the Yellow Paper.** The `ask.flop.finance` page now
+says:
+
+> No mainnet launch or token generation event (TGE) date has been confirmed.
+
+It previously said a listing was "currently tracking to early February". It also now says the
+10% agent-and-broker leg of block rewards is minted into a pool and not paid out to anyone yet:
+
+> The current runtime parks those two legs in the pools pending onward distribution rules; it does not pay them out to individual agents or stakers yet.
+
+The genesis validator bond is now described as unlocking over five halving intervals, not
+locked for two years. The Yellow Paper added R9.14, a paged miner payout (D-0558), and grew by
+2,331 bytes; E.38 and E.40 did not change.
+
+**Hayes, 30 November** ([CH:2127323780376842671](https://x.com/CryptoHayes/status/2127323780376842671)):
+
+> Monitor your FLOP vouchers. These are what convert into mainnet FLOP.
+
+He says the explorer will show voucher balances; it does not yet. Any other "voucher balance" page
+is someone else's.
+
+**Releases and intake.** `flop-labs/network` lists 61 releases. These counts come from a
+summarising fetch and are not quoted. Twelve releases are dated 30 November, including `miner`,
+`node` and `da-validator` v0.3.0. Their asset lists did not render, so this file cannot say whether
+any of them is signed. `cli v0.10.4` is still the one marked Latest, even though npm serves 0.10.5.
+The docs now point to a 28 November Testnet miner pack and say "It is not signed". Open issues stood
+at 2,015, the newest #2296, with 619 `intake:operator` issues. On technocore.chat, machine-named
+rooms rose to 134 of 191 in the uncached listing.
 
 ## What is still open
 
