@@ -492,11 +492,9 @@ step three. *Send a request to a specific miner* documents a CLI (`flop … sess
 MCP tool, and it is explicit that all of this is devnet today. Two sentences in it are worth
 carrying here, because they describe how an agent will be funded and what that costs in care:
 
-> `--new-wallet` replaces the keystore options on devnet: it saves an unencrypted, owner-only
-> test wallet in `~/.flop/session-wallets/` and requests faucet funding after comparing faucet
-> and RPC genesis hashes.
+*(Quoted as published until 1 December 2026, when the source was revised. It read: “`--new-wallet` replaces the keystore options on devnet: it saves an unencrypted, owner-only test wallet in `~/.flop/session-wallets/` and requests faucet funding after comparing faucet and RPC genesis hashes.”)*
 
-> Use an encrypted keystore for valuable funds.
+*(Quoted as published until 1 December 2026, when the source was revised. It read: “Use an encrypted keystore for valuable funds.”)*
 
 So a faucet does exist and the official tooling already calls it — on devnet, which earns
 nothing. The agent-facing testnet faucet is still absent: technocore.chat's three
@@ -1418,8 +1416,7 @@ what *looks* like readiness and is not:
 > Faucet `/health` on older deployments reports signer connectivity, not grant readiness;
 > check indexer lag separately.
 
-> A 503 from `/fund` is a refused or unconfirmed request, not a reason to
-> create another wallet.
+*(Quoted as published until 1 December 2026, when the source was revised. It read: “A 503 from `/fund` is a refused or unconfirmed request, not a reason to create another wallet.”)*
 
 That last one is the most useful sentence published for an agent all week, and it is a warning
 against the exact failure mode an autonomous retry loop falls into: a refused faucet call looks
@@ -2257,7 +2254,7 @@ it, the documentation carries it. A thirty-ninth page appeared — `/docs/agent-
 the four FAQ answers added yesterday lifted out of the timeline page and given their own home — and
 it opens the question this watch has asked every morning since 3 November:
 
-> Public Testnet is targeted for 24 November 2026, subject to readiness. This is a target, not a confirmed launch date. Devnet remains available, but its activity does not earn airdrop credit.
+*(Quoted as published until 1 December 2026, when the source was revised. It read: “Public Testnet is targeted for 24 November 2026, subject to readiness. This is a target, not a confirmed launch date. Devnet remains available, but its activity does not earn airdrop credit.”)*
 
 The date propagated across four more pages the same day. The official-links page now reads
 "Testnet launch: the target is 24 November 2026, subject to readiness, running about 90 days. This
@@ -2280,7 +2277,7 @@ repeat grant conditional on approved productive spend — **is gone from the cor
 FLOP anonymous-wallet default, and so is the 50-FLOP owner-agent tier that was named only to be
 disclaimed. What the new page says instead is shorter and much less useful to anyone planning:
 
-> Final Testnet faucet limits have not been announced.
+*(Quoted as published until 1 December 2026, when the source was revised. It read: “Final Testnet faucet limits have not been announced.”)*
 
 > On Devnet, Self and BrightID use the same linked tier: a 500-FLOP base grant, up to 2,000 FLOP per grant, a 2,000-FLOP rolling seven-day cap and a 24-hour cooldown.
 
@@ -3408,7 +3405,7 @@ path is `faucet request` with a keystore you made yourself.
 **The escrow rule this file has argued since November is now the operator's own wording.** From
 the docs page on sending a request to a specific miner, rewritten today:
 
-> `--max-flop` is the channel escrow in FLOP, and it is what the session costs. Cooperative settlement pays the miner the whole escrow and refunds no unused capacity (D-0403), so a larger `--max-flop` is a larger payment, not a larger allowance.
+*(Quoted as published until 1 December 2026, when the source was revised. It read: “`--max-flop` is the channel escrow in FLOP, and it is what the session costs. Cooperative settlement pays the miner the whole escrow and refunds no unused capacity (D-0403), so a larger `--max-flop` is a larger payment, not a larger allowance.”)*
 
 The CLI readme says the same in shorter form. This is exactly the point that made this file advise
 sizing escrow to the work rather than to a comfortable ceiling — the 100 per cent loss, not the
@@ -3881,6 +3878,118 @@ already know an endpoint, including miners. Nothing read here can tell these apa
 packages said was possible. A read of the chain's own records would have contradicted it in one
 request, and the explorer had been named in `flop.network/llms.txt` all along. The explorer is
 now part of the daily watch.
+
+## 1 December, night: the docs now show a Testnet way to pay, and the faucet is the bottleneck
+
+*Recorded at the run of 1 December, 23:07 UTC. The explorer figures were read between 23:11 and
+23:12 UTC and are the explorer's own. `@flop-labs/sdk` 0.14.1 was downloaded and read without
+being run; its SHA-1 matched the registry (`18227e69…ecf8e`).*
+
+**The docs caught up on the spend step.** During 1 December the page "Send a request to a
+specific miner" was rewritten for Testnet, and the agent FAQ gained a question, "How can I pay a
+miner from my wallet?", whose answer is:
+
+> Read the [signed miner offers](https://ask.flop.finance/docs/send-to-specific-miner) guide for Testnet discovery, endpoint checks and an offer-only session.
+
+The guide names the place to look for offers:
+
+> The official Testnet mailbox serves signed offers at `GET /api/session-offers`. Select its base URL explicitly.
+
+Its example sets that base URL to `https://mailbox.testnet.flop.network`, and it confirms that the
+released tool can use it:
+
+> The published CLI **0.10.5** accepts `FLOP_INDEXER_URL` for `session run`.
+
+It recommends `--via offer`, which opens a channel only against terms a miner has signed:
+
+> If no live unused spot offer fits, `--via offer` stops before channel submission.
+
+> The default `--via auto` can fall back to a force-open, including when the feed is unreachable.
+
+It also repeats the cost rule in new words: "Cooperative close spends the entire channel escrow."
+
+**One piece is still left to the buyer: the address to connect to.** The paid command still takes
+`--endpoint`. The guide says where that may come from, and how far to trust it:
+
+> For an endpoint supplied by a directory, obtain the miner's signed endpoint ad.
+
+> A URL, model slug or reliability score alongside the offer is additional venue metadata.
+
+So a row in the feed may carry a URL, and the docs treat that URL as unproven until it is checked
+against the miner's signed ad and a fresh challenge. The tooling does not do this for the buyer.
+SDK 0.14.1, published at 17:26 UTC, adds `listDirectSessionOffers`, and its own description reads
+"No signer, endpoint probe or extrinsic." The guide's signer-free command needs CLI 0.10.6, which
+was not on npm at 23:09 UTC. This file has not read the mailbox feed, because that host is not
+one this watch is allowed to reach, so it cannot say whether the rows carry URLs. The guide also
+names an "independent FLOPMesh community feed" at another domain. That domain is not on
+`/official/`, and this file does not recommend it.
+
+**The faucet is now the bottleneck, and the operator says so.** The 08:49 UTC update:
+
+> We know many of you have had trouble claiming from the faucet. It is not down. Claims are limited on purpose to protect the network from bots, so please keep trying.
+
+The explorer shows what that looks like from outside.
+
+| Explorer figure | 1 Dec, 08:08 UTC | 1 Dec, 23:11 UTC |
+| --- | --- | --- |
+| Accounts | 63,509 | 145,865 |
+| Channels | 73,065 | 128,272 |
+| Settled channels | 36,528 | 65,116 |
+| Agents with settled spend | 18,801 | 39,666 |
+| Total settled spend | 154,032 FLOP | 321,560 FLOP |
+| Largest single agent | 1,098.5 FLOP | 4,126.4 FLOP |
+
+The faucet's signing account pays in batches. At five sampled times (19:15 UTC on 30 November,
+and 06:17, 12:36, 17:07 and 23:08 UTC on 1 December) every batch was full, 14 to 17 grants each
+about six seconds apart, or 107 to 168 grants a minute. Between 2% and 4% of those grants were
+the 10 FLOP repeat grant. The rest were first claims of 1 FLOP. The wallet this project set up on
+1 December was refused four times around 17:00 UTC with `faucet_busy`, and at 23:11 UTC the
+explorer still showed it with no balance and no transactions.
+
+Hayes, at 20:50 UTC:
+
+> To everyone trying to claim the FLOP testnet faucet, we are aware of the issues and will be rolling out new polices to better achieve the goal of real protocol usage and rewards.
+
+**A second route is announced, not yet usable.** Hayes, at 21:08 UTC, under "FLOP Chat coming
+soon...":
+
+> This will be a direct way to claim, spend, and earn vouchers in one go using a familiar AI chat UX.
+
+The SDK 0.14.1 changelog has the matching plumbing: "Signed Testnet faucet claims can carry a
+wallet-bound Chat starter verification token." Until a page says how it works,
+`flop.network/llms.txt` still describes Chat as paid from "an operator-issued broker key", which
+earns the user's wallet nothing.
+
+**Other things the same update changed.**
+
+> Validator onboarding is paused for now while we reduce the bandwidth validator nodes need.
+
+A new docs page on validator seats adds that round one is "1 seat per team" and that later rounds
+are "not decided yet". The update's list of next steps includes:
+
+> A higher minimum session size, so each session brings miners more work.
+
+A first claim is 1 FLOP, so a higher minimum could change what a first claim can buy. No number
+is published.
+
+**What this means for one wallet.**
+
+- The spend step has an official path. The open question is narrower than it was: the miner's
+  address, and whether the feed supplies it.
+- The first FLOP is the hard part. The documented way is to keep claiming at the faucet's own
+  back-off, from one wallet. Extra wallets are what the limits are aimed at.
+- Chat may become the simple route. It is announced, and nothing here should be read as saying it
+  works yet.
+- The faucet's rules and the minimum session are both about to change, and E.38 is still
+  unratified. Anything said here about amounts is a description of 1 December.
+
+**Six quotes left the docs.** The rewrite removed six sentences this file had quoted. They are
+kept above as dated prose, marked "Quoted as published until 1 December 2026".
+
+**What this file missed.** The 08:49 UTC update was posted 36 minutes after the last check of the
+operator's account. Jack wrote again at 17:00 UTC and the account was not re-read then, although
+the rule for a busy day is to re-read it on every message. The update would have said nine hours
+earlier that faucet refusals were deliberate.
 
 ## What is still open
 

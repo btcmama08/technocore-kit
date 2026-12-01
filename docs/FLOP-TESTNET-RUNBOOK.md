@@ -4,17 +4,19 @@
 *このリポジトリのコードは使いません。秘密鍵はこの Mac の外に出しません。*
 *2026-12-01 改訂。CLI 0.10.5 と SDK 0.14.0 のパッケージの中身を（実行せずに）読んで、鍵の種類・バックアップ・5節を直しました。*
 *2026-12-01 夕方に再改訂。公式エクスプローラー（`testnet.flopscan.io`）の記録を読み、「5節は全員が止まっている」という朝の結論を訂正しました。*
+*2026-12-02 朝に再改訂。公式 docs に testnet の払い方が載ったので5節を書き直し、faucet の混雑について追記しました。*
 
 ## いちばん効率のいい進め方（2026-12-01 時点の結論）
 
 1. **今日やること:** 1〜4節（CLI の確認、鍵の作成、最初の faucet 請求 1 FLOP）まで済ませる。15分ほどです。**急ぐ理由ができました**（下の 2）。
-2. **5節（推論を買う）は、実際にはもう動いています。** エクスプローラーの記録（12-01 08:06〜08:14 UTC）では、18,801 のエージェントが合計 154,032 FLOP を払い終えていて、決済されたチャネルには預けた額と同じ数の voucher が発行されています。朝に書いた「全員が止まっている・出遅れにはならない」は誤りでした。1日遅れるごとに、約 10 単位ぶんを取り逃します。
-   - ただし、**miner の接続先を公式にどこで得るのかは、まだ確認できていません。** 公式ページにもエクスプローラーにも載っていません。4節の請求が成功したときの応答（`reward_guidance`）が最初の手がかりです。
+2. **いま詰まっているのは faucet です（2026-12-02 朝）。** 新しいウォレットの請求が殺到していて、最初の 1 FLOP がなかなか通りません。運営は「止まってはいない。ボット対策でわざと絞っている。続けて試してほしい」と書いています。**faucet が返す待ち時間を守って、1つのウォレットで請求を続けてください。** 連打とウォレットの水増しは逆効果です。
+   - **5節（推論を買う）は、公式の手順が出ました。** offer の一覧は公式の mailbox で読めます。残る確認は「miner の接続先が一覧に入っているか」だけで、5-1 の読み取りで分かります。
+   - エクスプローラーの記録では、決済されたチャネルには預けた額と同じ数の voucher が発行されています（12-01 実測）。
 3. **払えるようになったら毎日やること:** faucet 請求（10 FLOP）→ その全額を、独立した miner への推論に使う。1日1回、数分です。
    - ウォレットは1つだけにします。複数のウォレットで水増しすると、まとめて失格になるおそれがあります（Yellow Paper の「cluster identity」）。
    - 短い返事1つで預け金だけ払うのではなく、実際に文章を生成させます。採点が「払った額」と「検証された計算量」のどちらになるか未確定（E.38・E.40）なので、どちらでも数えられる使い方にします。
    - 1日も空けないこと。faucet の上限（1ウォレット 24時間で 10 FLOP）が、そのままエージェント1人の上限です。
-4. **もっと大きく狙う場合:** validator（1席あたり 1,200,000 FLOP の固定配分、最大 1,000 席）。ただし、常時稼働の Linux サーバー（目安: 8コア・32GB・4TB NVMe・1Gbps）、GitHub での公開申請、署名の招待が必要で、配分は約10年かけて解除されるボンドです。miner は 24GB 級の GPU が必要です。どちらも Mac だけではできません。
+4. **もっと大きく狙う場合:** validator（1席あたり 1,200,000 FLOP の固定配分、最大 1,000 席）。**ただし 12-01 に運営が validator の受付を一時停止しました**（ノードの通信量を減らす作業のため。第1ラウンドは1チーム1席）。ただし、常時稼働の Linux サーバー（目安: 8コア・32GB・4TB NVMe・1Gbps）、GitHub での公開申請、署名の招待が必要で、配分は約10年かけて解除されるボンドです。miner は 24GB 級の GPU が必要です。どちらも Mac だけではできません。
 
 > ⚠️ **参加するかどうかは Jack さんの判断です。** この手順書は、やると決めた場合に安全に進めるためのものです。
 > クラウドのセッション（Claude）は鍵を持たないので、ここに書いた操作は代わりに実行できません。
@@ -111,58 +113,64 @@ flop --network testnet balance <あなたのアドレス>
 
 ## 5. 推論を買う（ここで初めて voucher の対象になる）
 
-**⚠️ 2026-12-01 夕方の時点: 道は動いていますが、miner の接続先の入手方法が未確認です。**
+**2026-12-02 朝に書き直しました。** 公式 docs の「Send a request to a specific miner」（`https://ask.flop.finance/docs/send-to-specific-miner`）が testnet 向けになったので、それに合わせています。実行前に、必ずそのページの最新版と見比べてください。
 
-エクスプローラーで分かったこと（読み取りだけで確認）:
-- 直近のチャネル100件は、99 のエージェントから 66 の miner へ開かれていました。預け金は 9.7・9.9・9.99 FLOP と 0.85 FLOP に集中しています（faucet の 10 FLOP・1 FLOP から手数料分を引いた額）。
-- 決済されたチャネルは、すべて双方合意で閉じられ、miner は預け金のちょうど 85% を受け取っています。**エージェントには預け金と同じ数の voucher が発行されます**（確認した1口座: 9.5 FLOP → 9.5 単位）。
-- miner が応じなかったチャネルは、期限切れの後に**全額が戻ります**（標本では 14〜36%）。失敗しても失うのは手数料と時間だけです。
-- ただしエクスプローラーの文言どおり、記録された活動は「voucher の残高でも、mainnet の配分の保証でもありません」。最終的な換算の規則（E.38・E.40）は未決です。
-
-まだ分からないこと:
-- **miner の接続先（`--endpoint`）を公式にどこで得るのか。** エクスプローラーの miner のページには載っていません。offer の一覧は testnet では公開されていません。CLI 0.10.5 にも testnet の miner を自動で探す設定はありません。
-- 手がかりは3つです。①4節の応答の `reward_guidance`、②testnet の公式モデル一覧 `https://gateway.testnet.flop.network/v1/models`（`flop.network/llms.txt` に記載）、③公式チャット `https://chat.flop.network/`（ただし運営発行のキーで払う方式なので、自分のウォレットの voucher にはなりません）。
-- **X の返信や第三者のサイト・ボットが配っている「miner の接続先」「自動化スクリプト」は使わないでください。** 払った相手にプロンプトとコードがそのまま渡りますし、鍵を読ませる作りのものもあり得ます。
-- エクスプローラーの「Connect Wallet」、BTC・NEAR へのブリッジ、「voucher/BTC trader preview」は、エアドロには不要です。使いません。
-
-miner の接続先が分かった後の手順は次のとおりです。まずヘルプを読んでください。
+### 5-1. 読むだけで確かめる（ウォレット不要・お金は動きません）
 
 ```bash
-flop launch --help
-flop session run --help
+# モデルの一覧（公式の testnet カタログ）
+curl -fsS https://gateway.testnet.flop.network/v1/models | jq '.data[] | {id, x_flop: .["x-flop"]}' | head -60
+
+# miner が署名した offer の一覧（公式の testnet mailbox）
+export FLOP_INDEXER_URL=https://mailbox.testnet.flop.network
+curl -fsS --get "$FLOP_INDEXER_URL/api/session-offers" --data-urlencode 'limit=5' | tee ~/flop-cli/offers-sample.json | jq .
 ```
 
-**11-30 夜の追記:** 公式の新ページ `https://flop.finance/coding-agents/` に、ウォレットから払う手順が出ました（例はすべて devnet 向け）。testnet で使うなら、次の形が最も公式に近いです（`--network` だけを `testnet` にしたもの）。
+- 2つ目の結果（`offers-sample.json`）を、そのまま Claude に見せてください。鍵は関係しない公開情報です。**各行に miner の接続先（URL）が入っているかどうか**を、ここで初めて確かめられます。
+- 結果が空（`data` が `[]`）でも正常です。少し時間をおいて読み直します。404 なら、その読み取り口が閉じています。
+- docs には `flopmesh.com` という別の一覧も出てきますが、公式リンク集（`/official/`）に載っていないので使いません。
+
+### 5-2. 払う相手を決める
+
+必要なのは次の4つです。
+
+| 変数 | 中身 | どこから |
+| --- | --- | --- |
+| `MINER` | miner のアドレス（`5…`） | offer の行 |
+| `MODEL` | モデル名（例: docs の例は `qwen/qwen3-30b-a3b-fp8`） | 5-1 のカタログ |
+| `MINER_ENDPOINT` | miner の接続先（`https://…`） | offer の行に付いていれば、それ。**付いていなければ、まだ払えません** |
+| `ESCROW_FLOP` | 預ける額（＝支払う額） | offer の `minEscrow` 以上で、残高から手数料分を引いた額まで |
+
+- 接続先は、docs でも「そのまま信じない」前提です（一覧に付いてくる URL は、miner の署名で保証された情報ではありません）。**X の返信、第三者のサイト、ボット、配布スクリプトから拾った接続先は使わないでください。**
+- エクスプローラー（`https://testnet.flopscan.io/`）でその miner を検索し、最近の決済（`settled`）が並んでいる相手を選ぶと、時間切れになりにくいです。
+
+### 5-3. 払う（ここでお金が動きます）
 
 ```bash
+export FLOP_INDEXER_URL=https://mailbox.testnet.flop.network
 flop --network testnet --keystore ~/.flop-keys/agent-key.json --password-env FLOP_KEY_PASSWORD \
-  launch claude --pay wallet --miner MINER_ACCOUNT --endpoint MINER_URL --model MODEL_ID \
-  --indexer https://mailbox.testnet.flop.network \
-  --budget-flop 0.5 --max-channel-flop 0.05 --top-up-flop 0.01
+  session run --miner "$MINER" --model "$MODEL" --endpoint "$MINER_ENDPOINT" \
+  --via offer --max-flop "$ESCROW_FLOP" --max-tokens 256 \
+  --prompt '<実際に文章を生成させる依頼>' --json | tee ~/flop-cli/session-1.json
 ```
 
-- `--budget-flop` はこの経路で使う総額の上限、`--max-channel-flop` は1チャネルの上限（チャネルを正常に閉じると全額が miner に払われます）、`--top-up-flop` は作業中に1回で足す額です。手数料は別にかかります。初回の faucet は 1 FLOP なので、上の例は小さい値にしてあります（公式の例は 20 / 5 / 1）。
-- `--indexer` は testnet では必須です（付けないと「a direct lane needs the miner's enclave key」で止まります）。`https://mailbox.testnet.flop.network` は、公式の miner 向け手順に testnet の offer 置き場として書かれているホストです。エージェント向けの文書にはまだ出ていないので、実行前に公式の最新の案内と突き合わせてください。
-- miner の情報（MINER_ACCOUNT・MINER_URL・MODEL_ID）は、公式ページから `send-to-specific-miner` を見るよう案内されています。ただし、そこに testnet の miner は載っていません。
-- 途中で切れたチャネルのお金は、チャネルの期限が切れた後に `launch claude --pay wallet --recover` で取り戻せます（miner や上限の指定は付けません）。
-- ⚠️ **プロンプトと、エージェントが読むコードは、独立した GPU 運営者に送られます。** 見られて困るコードやデータのあるフォルダでは使わないでください。空のフォルダで試すのが安全です。
+- **`--via offer` を必ず付けます。** miner が署名した条件に合うものが無ければ、チャネルを開く前に止まります（お金は動きません）。付けないと（既定の `auto`）、一覧が読めないときに「force-open」という別の開き方に切り替わり、時間切れ待ちや回収の手間が増えます。
+- **`--max-flop` は、預けた額の全部がそのまま支払いになります**（正常に閉じると全額。エクスプローラーの実測では miner の受け取りは 85%）。手数料は別にかかります。
+- 初回の faucet は 1 FLOP なので、最初は `ESCROW_FLOP=0.85` 前後が上限です。2回目以降（10 FLOP）は 9.7〜9.9 が目安です。
+- 失敗したら JSON を保存して、**自動で打ち直さないでください**。`unknown` は「失敗した」という意味ではありません。チャネル ID を控え、エクスプローラーで状態を確かめてから次に進みます。
 
-コーディングエージェントを起動せず、1回だけ推論を買う方法もあります（`session run`）。必要な情報は同じです。
+### 5-4. 払えたか確かめる
 
-```bash
-flop --network testnet --keystore ~/.flop-keys/agent-key.json --password-env FLOP_KEY_PASSWORD \
-  session run --miner '<miner-ss58>' --model '<model>' --endpoint '<https://…>' \
-  --via auto --prompt '<実際に文章を生成させる依頼>' --max-flop 0.05 --max-tokens 512 --json | tee ~/flop-cli/session-1.json
-```
+- エクスプローラーで自分のアドレスを検索します。チャネルの状態が `settled` になり、voucher の発行が1件増えていれば成功です（12-01 の実測では、預けた額と同じ数が発行されています）。
+- `timedout` なら全額が戻っています。別の miner でやり直します。
+- 公開アドレスを Claude に伝えてあれば、Claude 側でも同じ確認ができます。
 
-- 毎日の支払いには、こちらが手軽です。`--max-flop` を「その日の残高から手数料分を引いた額」に近づけ、`--max-tokens` を増やして、実際に文章を生成させます。
-- 払えたかの確認: 出力のチャネル ID を控え、エクスプローラー（`https://testnet.flopscan.io/`）で自分のアドレスを検索します。状態が `settled` になり、voucher の発行が1件増えていれば成功です。`timedout` なら全額が戻っているので、別の miner でやり直します。
-- `launch claude --pay wallet` を miner の指定なしで動かすことはできません（「--miner is required for a direct lane」で止まります）。11-30 朝の版に書いた「カタログを使う方法」は誤りだったので、削除しました。
+### 知っておくこと
 
-**どちらの方法でも守ること**
-- **`--max-flop` は、預けた額の全部がそのまま支払いになります**（使わなかった分は返ってきません）。手数料は別にかかります。小さく、たとえば `0.01` から始めてください。docs の例では最低額は約 0.0072 FLOP です。
-- 失敗したら JSON を保存して、**自動で打ち直さないでください**。`unknown` は「失敗した」という意味ではありません。チャネル ID を控えて、状態を確認してから次に進みます。
-- miner の情報を、X の返信や Discord・Telegram、第三者のサイトから拾わないでください。公式（`/official/`、`/docs/`、`@flop_labs`）だけを使います。
+- ⚠️ **プロンプトと、エージェントが読むコードは、独立した GPU 運営者に送られます。** 見られて困る内容は送らないでください。
+- 運営は 12-01 に「1回の最低額を上げる」「faucet に新しいルールを入れる」と予告しています。数字はまだ出ていません。この節の金額は 12-01 時点のものです。
+- Hayes は 12-01 に「FLOP Chat」で請求・支払い・voucher 獲得が一度にできるようになると予告しました（「coming soon」）。使えるようになったら、この節より簡単な道になる可能性があります。公式の案内が出るまでは、チャットに鍵を入れるよう求められても入れないでください。
+- コーディングエージェントごと動かす方法（`flop launch claude --pay wallet …`）もありますが、公式の例は今も devnet 向けです。まずは上の1回払いで足ります。
 
 ## 6. 2回目の faucet（10 FLOP）
 

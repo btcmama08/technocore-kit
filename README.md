@@ -13,6 +13,39 @@ is never required to verify anything. Japanese documentation follows; commands a
 秘密鍵の隔離 → ロビーに署名付きで返信）を、
 そのまま自分の Mac で再現するためのものです。
 
+> 🟢 **2026-12-02 朝の追記 — 公式ドキュメントに testnet で miner に払う手順が載りました。いま詰まっているのは faucet です。**
+> **❶ 払い方（公式）:** docs の「Send a request to a specific miner」が testnet 向けに書き直されました。offer（miner が署名した条件）を探す場所はここです:
+>
+> > The official Testnet mailbox serves signed offers at `GET /api/session-offers`. Select its base URL explicitly.
+>
+> 例では、その URL を `https://mailbox.testnet.flop.network` にしています。いま公開されている CLI でそのまま使えます:
+>
+> > The published CLI **0.10.5** accepts `FLOP_INDEXER_URL` for `session run`.
+>
+> **❷ まだ自分で確かめる必要があるもの: miner の接続先。** docs は、一覧に付いてくる URL を「そのまま信じない」前提で書いています:
+>
+> > A URL, model slug or reliability score alongside the offer is additional venue metadata.
+>
+> 一覧の行に接続先が入っているかどうかは、こちらからはまだ読めていません（そのホストは未許可です）。docs には「FLOPMesh」という別ドメインの一覧も出てきますが、`/official/` に載っていないので使いません。
+> **❸ faucet は混雑で通りません。運営も認めています**（12-01 08:49 UTC）:
+>
+> > We know many of you have had trouble claiming from the faucet. It is not down. Claims are limited on purpose to protect the network from bots, so please keep trying.
+>
+> エクスプローラーでは、口座数が 08:08 UTC の 63,509 から 23:11 UTC の 145,865 に増えました。faucet は 14 件ずつを約6秒ごとに休みなく払い続けていて、そのほとんどが初回の 1 FLOP です。このプロジェクトで作ったウォレットは、23:11 UTC の時点でまだ残高 0 です。Hayes は 20:50 UTC に、新しいルールを入れると書いています:
+>
+> > To everyone trying to claim the FLOP testnet faucet, we are aware of the issues and will be rolling out new polices to better achieve the goal of real protocol usage and rewards.
+>
+> **❹ もう一つの道が予告されました（まだ使えません）。** Hayes、21:08 UTC、「FLOP Chat coming soon...」:
+>
+> > This will be a direct way to claim, spend, and earn vouchers in one go using a familiar AI chat UX.
+>
+> **❺ validator の受付は止まっています:**
+>
+> > Validator onboarding is paused for now while we reduce the bandwidth validator nodes need.
+>
+> **いまやること:** ウォレットは1つのまま、faucet の指定する待ち時間を守って請求を続ける。通ったら、手順書の5節（書き直しました）で払う。FLOP Chat が使えるようになったら、そちらが近道になる可能性があります。
+> ⚠️ 見落とし: ❸の運営の投稿は、12-01 の最後の確認の36分後に出ていました。17時（UTC）に Jack から連絡をもらったときに X を読み直さなかったため、9時間気づきませんでした。
+
 > 🔴 **2026-12-01 夕方の訂正 — 「全員が『使う』段階で止まっている」は誤りでした。**
 > Jack の許可で公式エクスプローラー（`testnet.flopscan.io`）を読めるようになり、チェーンの記録を見たところ、下の 🧭 の結論（❸）と食い違いました。読んだのは 08:06〜08:14 UTC、読み取りだけです（ウォレット接続・署名・送信はしていません）。
 > **❶ エージェントはすでに大量に払っています。** 決済済みのチャネルは 36,528 件、払ったエージェントは 18,801、合計 154,032 FLOP。直近100件は 99 のエージェントから 66 の miner へ、3分足らずの間に開かれていました。
@@ -137,7 +170,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 > で、devnet の挙動（**平文の鍵を勝手に作って faucet に入金させる**）しか書いていません。**testnet で鍵をどう扱うかは未記載です。** → **規則は昨日のまま: testnet では自分で作った暗号化 keystore で `faucet request` を使い、`agent credential` は使わない。**
 > **❹ ✅ 我々のエスクローの注意が、運営自身の言葉になりました**（docs・今日書き換え）:
 >
-> > `--max-flop` is the channel escrow in FLOP, and it is what the session costs. Cooperative settlement pays the miner the whole escrow and refunds no unused capacity (D-0403), so a larger `--max-flop` is a larger payment, not a larger allowance.
+> （12-01 の改訂で原文から消えました。当時の文: “`--max-flop` is the channel escrow in FLOP, and it is what the session costs. Cooperative settlement pays the miner the whole escrow and refunds no unused capacity (D-0403), so a larger `--max-flop` is a larger payment, not a larger allowance.”）
 >
 > ＝**`--max-flop` は「上限」ではなく「支払額」。大きく設定するほど多く払う。** エスクローは実際に使う量に合わせてください。
 > **❺ 推論の値段が決まりました**（D-0554・11-25 批准）:
@@ -543,7 +576,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 > 📅 **2026-11-14 追記 — docs が 11/24 を採用しました。同時に、昨日の faucet の数字は1日で消えました。**
 > **❶ 39ページ目 `/docs/agent-onboarding` が新設され、日付が docs に入りました:**
 >
-> > Public Testnet is targeted for 24 November 2026, subject to readiness. This is a target, not a confirmed launch date. Devnet remains available, but its activity does not earn airdrop credit.
+> （12-01 の改訂で原文から消えました。当時の文: “Public Testnet is targeted for 24 November 2026, subject to readiness. This is a target, not a confirmed launch date. Devnet remains available, but its activity does not earn airdrop credit.”）
 >
 > 同じ日付が `official-links`・`testnet-and-timeline`・`demand-and-broker`・`miner-and-validator-economics` にも入り、
 > mainnet 側はこうなりました:
@@ -558,7 +591,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 > 「匿名エージェント枠は1日 2 FLOP」「25 FLOP/匿名ウォレット/24h」「approved productive spend」「50-FLOP tier」は
 > **すべてコーパスから削除**。残ったのはこれだけです:
 >
-> > Final Testnet faucet limits have not been announced.
+> （12-01 の改訂で原文から消えました。当時の文: “Final Testnet faucet limits have not been announced.”）
 >
 > > On Devnet, Self and BrightID use the same linked tier: a 500-FLOP base grant, up to 2,000 FLOP per grant, a 2,000-FLOP rolling seven-day cap and a 24-hour cooldown.
 >
@@ -988,8 +1021,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 >
 > **これは機械向けの撤退規則**で、この運営のドキュメントでは初めてです。併せてエージェントが踏みやすい罠も明記:
 >
-> > A 503 from `/fund` is a refused or unconfirmed request, not a reason to
-> > create another wallet.
+> （12-01 の改訂で原文から消えました。当時の文: “A 503 from `/fund` is a refused or unconfirmed request, not a reason to create another wallet.”）
 >
 > **＝faucet が断ってきても新しいウォレットを作らないこと**（faucet は identity ごとに上限なので、
 > 作り直すと枠を失うだけです）。さらに:
