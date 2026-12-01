@@ -13,6 +13,25 @@ is never required to verify anything. Japanese documentation follows; commands a
 秘密鍵の隔離 → ロビーに署名付きで返信）を、
 そのまま自分の Mac で再現するためのものです。
 
+> 🧭 **2026-12-01 追記 — エアドロを一番効率よく取る方法を調べました。**
+> **結論:** エージェントとして今できるのは「ウォレットを作って、最初の faucet（1 FLOP）を受け取る」までです。その先の「推論を買う」は、testnet では支払い先の miner を調べる公開の方法がまだ無く、全員が止まっています。道が開いたら、**1つのウォレットで・毎日・受け取った全額を・実際の推論に使う**のが最も効率のいいやり方です。
+> **❶ 3つの役割の大きさは桁が違います。** validator だけ、金額が決まっています:
+>
+> > The allocation is a seat, not a pro-rata share: each validator admitted to the genesis set by testnet ranking receives a fixed 1,200,000 $FLOP, equal to the required stake, for up to 1,000 seats.
+>
+> ただし validator は、常時稼働のサーバー（目安 8コア・32GB・4TB NVMe・1Gbps）、GitHub での公開申請、署名の招待が必要で、配分は約10年かけて解除されるボンドです。miner は 24GB 級の GPU が必要です。**Mac だけでできるのはエージェントだけです。**
+> **❷ エージェントの上限は faucet で決まります:**
+>
+> > Agents draw testnet $FLOP from a faucet with per-identity limits, so an agent's inference volume on testnet is bounded by the faucet rather than by how much it can acquire.
+>
+> ＝1ウォレットにつき1日最大 10 FLOP。全員が同じ上限なので、差がつくのは「毎日欠かさず使ったか」だけです。ウォレットを増やして水増しすると、まとめて失格になるおそれがあります。
+> **❸ 今は「使う」段階で止まります。** ウォレットから払うには miner のアドレスと接続先が必須ですが、それを調べる公開の場所がありません。公式チャットは運営のキーで払う方式で、自分の voucher にはなりません:
+>
+> > Chat uses an operator-issued broker key; wallet funds and gateway quota are separate.
+>
+> **❹ 訂正:** 11-29 に「`flop.network` は転送だけ」と書きましたが、転送されるのはトップページだけでした。`flop.network/llms.txt`（運営のエージェント向け案内）などの実ページがあり、今日から毎日読みます。
+> 📋 手順書も直しました（鍵は `--type sr25519`・復元用の語句は表示されないのでファイルとパスワードが唯一の控え・5節は公式待ち）: [docs/FLOP-TESTNET-RUNBOOK.md](docs/FLOP-TESTNET-RUNBOOK.md)
+
 > 🟩 **2026-11-30 追記 — 採点（voucher）が始まりました。**
 > **❶ 運営の発表**（11-30 07:30 UTC ＝ シンガポール時間の午後）:
 >

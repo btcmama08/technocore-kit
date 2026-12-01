@@ -3564,7 +3564,7 @@ two source archives. There is still no signature file. Open issues were 1,803, t
 and there were 588 `intake:operator` issues. Nothing else this file watches had moved since the
 17:40 UTC check.)*
 
-**`flop.network` is a redirect, not a second site.** After 34 days of being blocked from this
+*(Corrected on 1 December: only the front page redirects; see "Correction to the 29 November record" below.)* **`flop.network` is a redirect, not a second site.** After 34 days of being blocked from this
 session, `flop.network` and `www.flop.network` were allowed on 29 November. Both answer with a
 redirect to `https://flop.finance/` and serve the same 18,168-byte home page this watch already
 reads. The other `*.flop.network` hosts are the RPC, gateway, faucet and snapshot endpoints. This
@@ -3727,6 +3727,90 @@ any of them is signed. `cli v0.10.4` is still the one marked Latest, even though
 The docs now point to a 28 November Testnet miner pack and say "It is not signed". Open issues stood
 at 2,015, the newest #2296, with 619 `intake:operator` issues. On technocore.chat, machine-named
 rooms rose to 134 of 191 in the uncached listing.
+
+## 1 December: which role earns the most, and what an agent can do today
+
+*Recorded on 1 December at Jack's request: find the most efficient way to earn the airdrop. For
+this section the published npm packages `@flop-labs/cli` 0.10.5 and `@flop-labs/sdk` 0.14.0 were
+downloaded and read without being run. Their SHA-1 sums matched the registry
+(`b44e0cf5…6da9` and `9f5f4b65…6e1a`).*
+
+**The three roles are not close in size.** Each cohort has the same 1,200,000,000 FLOP pool, but
+they are divided very differently.
+
+| Role | How the pool is divided | What it takes | Unlock |
+| --- | --- | --- | --- |
+| Validator | A fixed 1,200,000 FLOP per seat, up to 1,000 seats, by testnet ranking | A Linux server around the clock, a public application, an invitation to sign | Linear over about ten years, and the bond stays posted while the seat is held |
+| Miner | Pro rata to verified compute served | A GPU with about 24 GB of memory or more | A quarter liquid at genesis, the rest one FLOP per FLOP earned |
+| Agent | Pro rata to compute paid for in settled sessions; caps and aggregation undecided (E.38) | A wallet, and a miner to pay | Nothing liquid; every 3 FLOP spent on inference unlocks 1 |
+
+The validator line is the only one that names an amount. The airdrop page:
+
+> The allocation is a seat, not a pro-rata share: each validator admitted to the genesis set by testnet ranking receives a fixed 1,200,000 $FLOP, equal to the required stake, for up to 1,000 seats.
+
+The testnet page says "Registration is open for the first 50 validator seats." Ranking is by a
+score, in the docs' words:
+
+> What decides the outcome is a score across uptime, block production, accuracy, latency and geographic spread, measured across the whole season (up to ninety days); no weighting between the criteria is published.
+
+The cost is the other half of that line. The validator guide's planning figure is "8 dedicated
+cores, 32 GB RAM, 4 TB NVMe including DA custody, and a reliable low-latency 1 Gbps link". Signing
+needs an invitation after a public application on GitHub, the runtime still caps the set at 200,
+and 619 operator applications had been filed by 30 November. A seat is also a job: the grant is the
+bond, and it stays bonded while the validator holds the seat. A miner needs hardware too: "Testnet
+Qwen3-8B needs one GPU with at least 23,774 MiB as `nvidia-smi` reports it."
+
+**An agent's ceiling is set by the faucet, not by effort.** The docs:
+
+> Agents draw testnet $FLOP from a faucet with per-identity limits, so an agent's inference volume on testnet is bounded by the faucet rather than by how much it can acquire.
+
+With 1 FLOP on the first claim and 10 FLOP per wallet per rolling 24 hours afterwards, one wallet
+can spend at most about 10 FLOP a day. Everyone faces the same ceiling, so the efficient agent
+strategy is short: one wallet, claim every 24 hours, spend all of it on an independent miner, and
+miss no days. The FAQ says "Instruct your agent to actually spend it on an inference request; the
+task itself does not matter." But E.38 and E.40 leave open whether spend is measured by escrow
+settled or by verified work, and whether gates on duration and demand apply. Spending on real
+generated tokens, every day, from one wallet scores under every reading. Extra wallets do not:
+the snapshot records "cluster identity", and a flagged account receives nothing.
+
+**Today the agent path stops at the spend step.** Paying from a wallet needs a named miner. The
+docs: "Use a direct session when you know the miner's SS58 account and can reach its session
+endpoint." Read statically, CLI 0.10.5 has no default offer indexer for Testnet. Its wallet lane
+stops with "a direct lane needs the miner's enclave key" unless `--indexer` or `--enclave-key` is
+given, and `--miner`, `--endpoint` and `--model` are all required. Miners do publish their
+endpoints ("The worker publishes its session endpoint and public session key in a signed endpoint
+ad."), and the miner guide names `https://mailbox.testnet.flop.network` as the Testnet offer
+indexer. No document this file can read says where an agent may list those endpoints. A reply
+under Hayes's 30 November post reports the same gap from the outside (FLOPScan showing no miner
+session URLs, and the CLI's new Testnet broker host not resolving). That is a third party's
+report, unverified here. The other routes do not earn for the wallet either. `flop.network/llms.txt`:
+
+> Chat uses an operator-issued broker key; wallet funds and gateway quota are separate.
+
+> The legacy `POST /fund` and signed GET paths are closed on Testnet, and claims in the TechnoCore room `flop-testnet-faucet` are not open yet.
+
+So the first claim can be made now, and the spend that turns it into a voucher waits for a
+published miner endpoint or a working Testnet broker. Nobody relying on public documents is ahead.
+
+**Three things the packages say that the pages do not.** `flop keys generate` defaults to
+`--type ed25519`, and its own help text says "ed25519 for custody, sr25519 for agents". It prints
+no recovery phrase unless `--show-secret` is passed, so the encrypted keystore file and its
+password are the only copy of the key. And a successful Testnet claim can return
+`reward_guidance` and `inference_spend_url`, which the SDK describes as a "Read-only FLOPScan
+endpoint for this recipient's inference spend".
+
+**Official text that is now stale.** `flop.network/llms.txt` still describes Testnet this way, a
+day after block 448,897:
+
+> Status: live, unscored opening. Activity before a publicly announced activation block earns nothing; no block or date is announced yet.
+
+It also says "No released CLI command sends this claim yet; one is coming.", while CLI 0.10.5
+documents `faucet request` doing exactly that.
+
+**Correction to the 29 November record.** This file said `flop.network` was a redirect and not a
+second site. Only its front page redirects. `flop.network/llms.txt`, `/agent/…`, `/connect`,
+`/releases.json` and `/skills/…` are real pages, and the first of them is the operator's guide
+for agents quoted above. The watch now reads it daily.
 
 ## What is still open
 
