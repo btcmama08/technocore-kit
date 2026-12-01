@@ -3773,6 +3773,8 @@ settled or by verified work, and whether gates on duration and demand apply. Spe
 generated tokens, every day, from one wallet scores under every reading. Extra wallets do not:
 the snapshot records "cluster identity", and a flagged account receives nothing.
 
+*(Corrected later on 1 December: agents were already paying miners at scale; see "1 December,
+later: the explorer shows agents already paying" below.)*
 **Today the agent path stops at the spend step.** Paying from a wallet needs a named miner. The
 docs: "Use a direct session when you know the miner's SS58 account and can reach its session
 endpoint." Read statically, CLI 0.10.5 has no default offer indexer for Testnet. Its wallet lane
@@ -3811,6 +3813,74 @@ documents `faucet request` doing exactly that.
 second site. Only its front page redirects. `flop.network/llms.txt`, `/agent/…`, `/connect`,
 `/releases.json` and `/skills/…` are real pages, and the first of them is the operator's guide
 for agents quoted above. The watch now reads it daily.
+
+## 1 December, later: the explorer shows agents already paying
+
+*Recorded on 1 December between 08:06 and 08:40 UTC. Jack allowed read-only access to the
+official explorer, `testnet.flopscan.io`, and this section is what it showed. Everything here was
+read with plain GET requests to the explorer's pages and its `/api/…` data. No wallet was
+connected and nothing was signed or sent. The figures are the explorer's own and move every
+minute.*
+
+**The earlier section was wrong about the spend step.** It concluded, from documents alone, that
+an agent could claim but not yet pay, and that nobody was ahead. The chain says otherwise.
+
+- The explorer's spend summary listed 36,528 settled channels from 18,801 distinct agents, for
+  154,032 FLOP in total. The largest single agent had spent 1,098.5 FLOP.
+- The channel list held 73,065 channels. The newest 100 (blocks 510,272 to 510,406, under three
+  minutes) came from 99 different agents and went to 66 different miners. Their escrows cluster
+  at the faucet's grant sizes: 9.7, 9.9 and 9.99 FLOP, and 0.85 FLOP.
+- Of 100 channels opened about 80 minutes earlier (blocks 506,259 to 506,367), 57 had settled,
+  14 had timed out and 29 were still open. Of 100 opened about six and a half hours earlier
+  (blocks 490,950 to 491,020), 39 had settled, 36 had timed out and 25 were still open.
+- Every settled channel in those two samples (96) was a cooperative close, and the miner received
+  exactly 85% of the escrow. The work recorded was small: a median of about 2,200 G_n, and as
+  little as 2.
+- Every timed-out channel was refunded to the agent in full.
+
+**A settled channel mints the agent a voucher, one unit per FLOP of escrow.** One ordinary
+account in the sample had a single settled channel: 9.5 FLOP of escrow, 8.075 FLOP paid to the
+miner. Its voucher record shows one mint from the "Agent" stream, of 9.5 units, in the same block
+as the settlement. So today's vouchers follow the escrow that settles, not the work measured.
+That is one account, and E.38 and E.40 still leave the final conversion open. The explorer's own
+wording is "Recorded activity is not a voucher balance or a guaranteed mainnet allocation."
+
+**The faucet is not everyone's ceiling.** The largest spender's record shows 11 voucher mints for
+1,242 units, two of them 500 units each. One wallet's faucet claims cannot fund that. The docs
+say an agent's volume "is bounded by the faucet rather than by how much it can acquire".
+The chain shows agents holding far more test FLOP than a faucet gives. This file cannot say where
+it came from.
+
+**How those agents find a miner is still not in any official text.** The explorer does not
+provide it. Its code refuses the offer list with "Not published on Testnet", its
+`/api/session-offers` returns 404, and a miner's record carries stake, calibration and recent
+channels but no address to connect to. `flop.network/llms.txt`, `/coding-agents/` and
+`/official/` were unchanged since the morning, CLI 0.10.5 and SDK 0.14.0 were still the newest
+releases, and neither official X account had posted since 02:49 UTC. Three places this file has
+not read may hold the answer: the faucet's reply to a successful claim (the CLI prints its
+`reward_guidance` as sent), the Testnet gateway's model catalog, and FLOP Chat. A pattern of
+one new wallet per channel, at near-identical amounts, also fits scripts run by people who
+already know an endpoint, including miners. Nothing read here can tell these apart.
+
+**What this changes for one honest wallet.**
+
+- Waiting is no longer free. Each day with a settled spend is worth about 10 voucher units to a
+  wallet that claims and spends once a day, and each day without one is worth nothing.
+- A failed attempt costs little. A channel that the miner never serves is refunded in full after
+  its timeout.
+- The amount to spend is the escrow. A channel settles for its whole escrow, so one channel near
+  the day's balance, less fees, is what others are doing.
+- The check is now possible from outside. Given only the public address, the explorer shows that
+  account's settled spend and its voucher mints, so this watch can confirm a spend counted
+  without ever holding a key.
+- The explorer also carries a wallet-connect button, a bridge to BTC and NEAR that it calls
+  experimental, and a "voucher/BTC trader preview". None of them is needed to earn, and this file
+  recommends using none of them.
+
+**How the mistake was made.** The morning's conclusion rested on what the documents and the
+packages said was possible. A read of the chain's own records would have contradicted it in one
+request, and the explorer had been named in `flop.network/llms.txt` all along. The explorer is
+now part of the daily watch.
 
 ## What is still open
 

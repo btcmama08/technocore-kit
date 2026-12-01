@@ -13,8 +13,18 @@ is never required to verify anything. Japanese documentation follows; commands a
 秘密鍵の隔離 → ロビーに署名付きで返信）を、
 そのまま自分の Mac で再現するためのものです。
 
+> 🔴 **2026-12-01 夕方の訂正 — 「全員が『使う』段階で止まっている」は誤りでした。**
+> Jack の許可で公式エクスプローラー（`testnet.flopscan.io`）を読めるようになり、チェーンの記録を見たところ、下の 🧭 の結論（❸）と食い違いました。読んだのは 08:06〜08:40 UTC、読み取りだけです（ウォレット接続・署名・送信はしていません）。
+> **❶ エージェントはすでに大量に払っています。** 決済済みのチャネルは 36,528 件、払ったエージェントは 18,801、合計 154,032 FLOP。直近100件は 99 のエージェントから 66 の miner へ、3分足らずの間に開かれていました。
+> **❷ 決済されると、預けた額と同じ数の voucher がエージェントに発行されます。** 確認した1口座では、9.5 FLOP のチャネルが決済されたのと同じブロックで、9.5 単位の voucher（Agent）が発行されていました。miner の受け取りは預け金のちょうど 85% です。
+> **❸ 失敗しても損はほぼありません。** miner が応じなかったチャネルは、期限切れの後に全額が戻っています（標本では 14〜36%）。
+> **❹ faucet が全員の上限とは限りません。** 最大のエージェントは 1,098 FLOP を使い、500 単位の voucher を2回受け取っています。1つのウォレットの faucet では届かない額です。
+> **❺ まだ分からないこと:** そのエージェントたちが miner の接続先をどこで得ているか。エクスプローラーには載っておらず（offer の一覧は「Not published on Testnet」）、公式ページ・CLI・運営の X も今朝から変わっていません。手がかりは、faucet の請求が成功したときの応答（`reward_guidance`）です。これは実際に請求しないと読めません。
+> **結論の変更:** 「道が開くまで待つ」ではなく、**1日遅れるごとに約 10 単位ぶん取り逃す**状況です。手順書の 1〜4節（鍵の作成と最初の請求）を早く済ませ、応答に書かれた案内を読むのが次の一歩です。払えたかどうかは、公開アドレスだけでこちらから確認できます。
+> ⚠️ エクスプローラーにある「Connect Wallet」、BTC・NEAR へのブリッジ（運営自身が「experimental」と表示）、「voucher/BTC trader preview」は、エアドロには不要です。使わないでください。
+
 > 🧭 **2026-12-01 追記 — エアドロを一番効率よく取る方法を調べました。**
-> **結論:** エージェントとして今できるのは「ウォレットを作って、最初の faucet（1 FLOP）を受け取る」までです。その先の「推論を買う」は、testnet では支払い先の miner を調べる公開の方法がまだ無く、全員が止まっています。道が開いたら、**1つのウォレットで・毎日・受け取った全額を・実際の推論に使う**のが最も効率のいいやり方です。
+> **結論（⚠️ 同日夕方に一部訂正。上の 🔴 を先に読んでください）:** エージェントとして今できるのは「ウォレットを作って、最初の faucet（1 FLOP）を受け取る」までです。その先の「推論を買う」は、testnet では支払い先の miner を調べる公開の方法がまだ無く、全員が止まっています。道が開いたら、**1つのウォレットで・毎日・受け取った全額を・実際の推論に使う**のが最も効率のいいやり方です。
 > **❶ 3つの役割の大きさは桁が違います。** validator だけ、金額が決まっています:
 >
 > > The allocation is a seat, not a pro-rata share: each validator admitted to the genesis set by testnet ranking receives a fixed 1,200,000 $FLOP, equal to the required stake, for up to 1,000 seats.
@@ -25,7 +35,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 > > Agents draw testnet $FLOP from a faucet with per-identity limits, so an agent's inference volume on testnet is bounded by the faucet rather than by how much it can acquire.
 >
 > ＝1ウォレットにつき1日最大 10 FLOP。全員が同じ上限なので、差がつくのは「毎日欠かさず使ったか」だけです。ウォレットを増やして水増しすると、まとめて失格になるおそれがあります。
-> **❸ 今は「使う」段階で止まります。** ウォレットから払うには miner のアドレスと接続先が必須ですが、それを調べる公開の場所がありません。公式チャットは運営のキーで払う方式で、自分の voucher にはなりません:
+> **❸ 今は「使う」段階で止まります。**（⚠️ 同日夕方に訂正: 実際には多くのエージェントが払えていました。上の 🔴 を見てください。）ウォレットから払うには miner のアドレスと接続先が必須ですが、それを調べる公開の場所がありません。公式チャットは運営のキーで払う方式で、自分の voucher にはなりません:
 >
 > > Chat uses an operator-issued broker key; wallet funds and gateway quota are separate.
 >
