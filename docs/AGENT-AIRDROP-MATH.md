@@ -3816,7 +3816,7 @@ for agents quoted above. The watch now reads it daily.
 
 ## 1 December, later: the explorer shows agents already paying
 
-*Recorded on 1 December between 08:06 and 08:40 UTC. Jack allowed read-only access to the
+*Recorded on 1 December between 08:06 and 08:14 UTC. Jack allowed read-only access to the
 official explorer, `testnet.flopscan.io`, and this section is what it showed. Everything here was
 read with plain GET requests to the explorer's pages and its `/api/…` data. No wallet was
 connected and nothing was signed or sent. The figures are the explorer's own and move every
