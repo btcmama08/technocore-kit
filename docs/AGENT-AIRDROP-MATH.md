@@ -3991,6 +3991,42 @@ operator's account. Jack wrote again at 17:00 UTC and the account was not re-rea
 the rule for a busy day is to re-read it on every message. The update would have said nine hours
 earlier that faucet refusals were deliberate.
 
+## 2 December: the official offer feed carries no addresses
+
+*Recorded on 2 December, about 07:20 UTC. The feed was read on Jack's own machine, with plain GET
+requests and no wallet, and the counts below are from that reading. This file still has not read
+the feed itself.*
+
+The question left open the night before was whether a row in the official mailbox feed carries
+the miner's address to connect to. It does not.
+
+- The whole feed was read, 100 rows at a time: 4,116 rows, 3,615 after removing duplicates, from
+  1,353 miners. The feed's own total moved between 4,075 and 4,226 during the read.
+- Every row had the same six fields, among them `venue` and `venueVerified`. `venue` was null in
+  every row, and `venueVerified` was false in every row.
+- 1,954 rows asked for a minimum escrow of 0.85 FLOP or less, so a first claim of 1 FLOP would be
+  enough for many miners. One of them had settled 140 sessions and timed out on 27, for a model
+  the Testnet catalog lists as `qwen/qwen3-4b`, which 91 miners price.
+- The Testnet catalog lists eight models, each with the miners that price it. It lists no
+  addresses either.
+
+So the terms, the miner and the model can all be found from official sources, and the address
+cannot. The miner guide says each worker publishes "its session endpoint and public session key
+in a signed endpoint ad" to the same mailbox every five minutes. No page this file can read gives
+a public way to read those ads. The only directory of addresses the docs name is the "independent
+FLOPMesh community feed", which is not on `/official/`.
+
+The explorer shows that small payments do go through. Of the 500 most recent channels sampled at
+07:05 UTC, 59 had an escrow of 1 FLOP or less, and of those that had finished, 26 settled and 7
+timed out. The agents behind them reached a miner somehow. This file cannot say how.
+
+**Where that leaves one wallet.** The faucet has not yet paid this project's wallet: eight spaced
+claims overnight were all refused with "The claim queue is full", each reply saying to retry in
+one second, and a tighter run is under way. Until that first FLOP arrives there is nothing to
+spend, so the missing address costs nothing today. If the FLOP arrives before an official route
+to an address does, the choice is between waiting for FLOP Chat and reading the community feed.
+That choice is Jack's, and this file will set out the risks when it comes.
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:

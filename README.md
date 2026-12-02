@@ -26,7 +26,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 >
 > > A URL, model slug or reliability score alongside the offer is additional venue metadata.
 >
-> 一覧の行に接続先が入っているかどうかは、こちらからはまだ読めていません（そのホストは未許可です）。docs には「FLOPMesh」という別ドメインの一覧も出てきますが、`/official/` に載っていないので使いません。
+> **（12-02 追記）Jack の Mac で公式の一覧を全件（重複を除いて 3,615 件・miner 1,353）読みました。接続先が入った行は 0 件でした。** 条件・miner・モデルは公式の情報で選べますが、接続先だけは公式の一覧からは手に入りません。最初の 1 FLOP がまだ届いていないので、いまは実害はありません。docs には「FLOPMesh」という別ドメインの一覧も出てきますが、`/official/` に載っていないので使いません。
 > **❸ faucet は混雑で通りません。運営も認めています**（12-01 08:49 UTC）:
 >
 > > We know many of you have had trouble claiming from the faucet. It is not down. Claims are limited on purpose to protect the network from bots, so please keep trying.
