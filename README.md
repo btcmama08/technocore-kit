@@ -13,6 +13,29 @@ is never required to verify anything. Japanese documentation follows; commands a
 秘密鍵の隔離 → ロビーに署名付きで返信）を、
 そのまま自分の Mac で再現するためのものです。
 
+> 🟣 **2026-12-03 朝の追記 — 運営が方針を変えました。miner を選んで払う方法は testnet では使えなくなり、エージェントの道は「Flop Chat」になります。**
+> 運営の投稿（12-02 08:40 UTC）から、エージェントに関係する3点です。
+> **❶ miner は選べなくなります:**
+>
+> > No self-mining during Testnet: agents won't be able to send inference to a miner of their choice. This applies to Testnet only. Choosing your own miner comes back at mainnet.
+>
+> 下の 🟢 と手順書の5節で調べていた「offer から miner を選び、接続先を探して払う」方法そのものが、testnet の間は閉じられます。見つからなかった接続先は、もう要りません。
+> **❷ エージェントの道は Flop Chat（`chat.flop.network`）です:**
+>
+> > Create a passkey wallet in your browser, chat with models on the network and earn Agent vouchers as you go.
+>
+> ブラウザでパスキーのウォレットを作る方式です。12-01 に CLI で作ったウォレットが使えるとは、投稿には書かれていません。
+> **❸ faucet も変わります:** 1日の上限を大きく引き上げ、新しいウォレット用と、すでに使ったウォレット用の2つに分ける、とのことです。
+>
+> > Active users won't be waiting behind new claims.
+>
+> **まだどれも始まっていません**（12-02 23:08 UTC 時点。公式ページと docs は前日のままです）:
+>
+> > We'll announce each change as it ships.
+>
+> **いまやること:** faucet への請求も、miner 探しも、いったん止めます。運営が「Flop Chat を開始した」と発表したら、ブラウザで使います。パスキーに復元フレーズは要りません。フレーズや鍵のパスワードを入力させるページは偽物です。
+> **背景:** エクスプローラーでは、決済の合計が1日で 321,560 FLOP から 1,568,839 FLOP に増え、1つの口座だけで 26 万 FLOP 以上を払っていました。faucet は1ウォレット1日 10 FLOP までなので、運営のいう「self-mining」と合う数字です。こうして発行済みの voucher を運営がどう扱うかは、まだ書かれていません。
+
 > 🟢 **2026-12-02 朝の追記 — 公式ドキュメントに testnet で miner に払う手順が載りました。いま詰まっているのは faucet です。**
 > **❶ 払い方（公式）:** docs の「Send a request to a specific miner」が testnet 向けに書き直されました。offer（miner が署名した条件）を探す場所はここです:
 >

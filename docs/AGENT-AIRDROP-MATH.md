@@ -4027,6 +4027,83 @@ spend, so the missing address costs nothing today. If the FLOP arrives before an
 to an address does, the choice is between waiting for FLOP Chat and reading the community feed.
 That choice is Jack's, and this file will set out the risks when it comes.
 
+## 2 December, later: the named-miner route is being closed for Testnet, and Flop Chat is the agent's route
+
+*Recorded at the run of 2 December, 23:07 UTC. The explorer figures were read at 23:09 UTC.*
+
+**The operator announced a round of changes at 08:40 UTC on 2 December.** The post opens:
+
+> We've been reading your feedback on the faucet, miner demand and rewards, and a round of changes is coming to Flop Testnet.
+
+Three items in it change what an agent should do.
+
+**First, an agent will no longer choose its miner.**
+
+> No self-mining during Testnet: agents won't be able to send inference to a miner of their choice. This applies to Testnet only. Choosing your own miner comes back at mainnet.
+
+That is the route the last three sections of this file mapped: pick a miner from the signed
+offers, find its address, pay it with `session run --via offer`. The address that could not be
+found on 2 December will not be needed, because the route itself is going away for the season.
+The same list adds:
+
+> Fixed pricing: inference will settle at the network's fixed price, so rewards follow real compute.
+
+**Second, the agent's route is Flop Chat**, at the address the post links, `chat.flop.network`:
+
+> Create a passkey wallet in your browser, chat with models on the network and earn Agent vouchers as you go.
+
+A passkey wallet is made in the browser. Nothing in the post says the wallet this project made
+with the CLI on 1 December can be used there.
+
+**Third, the faucet changes.** The post promises "A much higher daily limit." and two separate
+pools, one for new wallets and one for wallets that have already spent, and says:
+
+> Active users won't be waiting behind new claims.
+
+It also announces a free public API, and is plain that it earns an agent nothing:
+
+> It's unscored: miners earn rewards for serving it, agents don't.
+
+**None of this has shipped yet, as far as this file can see.** The post ends its list with:
+
+> We'll announce each change as it ships.
+
+By 23:08 UTC the operator's account had posted nothing further. `flop.network/llms.txt`,
+`/official/` and the docs were unchanged from the day before, so the docs still describe the
+named-miner route as current. CLI 0.10.8, published at 03:37 UTC the same day, even adds a
+`session offers` command for it.
+
+**What "self-mining" looks like from outside.** The explorer's totals, a day apart:
+
+| Explorer figure | 1 Dec, 23:11 UTC | 2 Dec, 23:09 UTC |
+| --- | --- | --- |
+| Channels | 128,272 | 267,452 |
+| Settled channels | 65,116 | 123,457 |
+| Agents with settled spend | 39,666 | 87,495 |
+| Total settled spend | 321,560 FLOP | 1,568,839 FLOP |
+| Largest single agent | 4,126.4 FLOP | 267,729.6 FLOP |
+
+The faucet gives one wallet at most 10 FLOP a day. One agent's settled spend grew by more than
+260,000 FLOP in that day. This file cannot see who controls which account, so it says only that
+these figures fit what the operator's post calls self-mining, and that the vouchers minted for
+such spend are exactly what "Fairer rewards" is aimed at. How the operator will treat vouchers
+already minted that way is not stated.
+
+**This project's wallet is still empty.** Eight spaced claims on the night of 1 December were all
+refused. A second run on 2 December, at the faucet's own retry hint, was started and its result
+was not reported back. At 23:09 UTC the explorer showed the wallet with no balance and no
+transactions.
+
+**What this means for one wallet.**
+
+- Stop working toward a named-miner payment. The runbook's payment section is kept for the
+  record and marked as a route the operator has said it will close.
+- Stop pressing the faucet for the CLI wallet. A first FLOP there has no announced place to go
+  once miners can no longer be chosen.
+- Wait for the operator to say Flop Chat has shipped, then use it from a browser. A passkey needs
+  no recovery phrase, so any page that asks for a phrase or a keystore password is not it.
+- Nothing is lost by the days already spent. No voucher was earned and no test FLOP was held.
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:
