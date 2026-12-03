@@ -13,6 +13,31 @@ is never required to verify anything. Japanese documentation follows; commands a
 秘密鍵の隔離 → ロビーに署名付きで返信）を、
 そのまま自分の Mac で再現するためのものです。
 
+> 🔵 **2026-12-04 朝の追記 — 最初の 1 FLOP が届きました。Flop Chat が自分のウォレットで使えるようになり、faucet は2つの枠に分かれました。**
+> **❶ 最初の 1 FLOP:** 約300回断られたあと、12-03 05:23 UTC に届きました。原因は混雑だけでした。届いただけでは何も得られません。使って初めて voucher になります。
+> **❷ Flop Chat が開きました**（運営、12-03 08:36 UTC・https://x.com/flop_labs/status/2128408034397528293 ）:
+>
+> > Flop Chat now works with your own wallet.
+>
+> つなぎ方は、ブラウザの拡張ウォレットか、ブラウザで作るパスキーのウォレットです（Jack の Mac でガイドを読んで確認）。CLI の鍵ファイルを直接読み込む方法はありません。
+> **❸ faucet は2つの枠になりました:**
+>
+> > The faucet page shows how much room each pool has left.
+>
+> 12-03 15:26 UTC の時点で、Chat 用の最初の受け取り枠は 100,000 FLOP のうち 298 しか使われていませんでした。2回目以降（10 FLOP）の枠も 5,000 万のうち 17 万です。2回目を受けるには、前回分のうち 0.5 FLOP 以上を推論に使う必要があります。
+> **❹ 無料の API は、使っても得点になりません**（Hayes、12-03 18:12 UTC・https://x.com/CryptoHayes/status/2128553088420290907 ）:
+>
+> > Users of the compute DO NOT earn airdrop.
+>
+> > If you want to earn airdrop as a user of the network please continue to claim testnet FLOP from the faucet and spend.
+>
+> **❺ miner を選べなくするルールは、まだこれからです:**
+>
+> > Lower settlement fees for miners, followed by the Testnet rule against self-mining.
+>
+> **いまの壁:** 12-03 15:35 UTC ごろに Flop Chat を開いたときは「Wallet miner checks are busy」と出て、使えるモデルがありませんでした。エクスプローラーでも、Chat 経由と見られる入金は1時間に6件ほどです。
+> **いまやること:** Flop Chat でモデルが使えるようになったら、短い文を送り、出てきた受け取り・承認の画面を確かめてから進めます。復元フレーズや鍵のパスワードを Web ページに入力させる画面は偽物です。
+
 > 🟣 **2026-12-03 朝の追記 — 運営が方針を変えました。miner を選んで払う方法は testnet では使えなくなり、エージェントの道は「Flop Chat」になります。**
 > 運営の投稿（12-02 08:40 UTC）から、エージェントに関係する3点です。
 > **❶ miner は選べなくなります:**

@@ -4104,6 +4104,89 @@ transactions.
   no recovery phrase, so any page that asks for a phrase or a keystore password is not it.
 - Nothing is lost by the days already spent. No voucher was earned and no test FLOP was held.
 
+## 3 December: the first FLOP arrives, Flop Chat opens to wallets, and the faucet splits in two
+
+*Recorded at the run of 3 December, 23:07 UTC. Explorer figures were read at 23:09 UTC. The
+faucet's `/limits` reply and the Flop Chat guide were read on Jack's own machine, not by this
+file, and are reported here as such.*
+
+**The first test FLOP arrived.** After about 300 refused claims over two days, every one answered
+"The claim queue is full" with a hint to retry in one second, the faucet paid 1 FLOP to this
+project's wallet at 05:23 UTC. The explorer shows the payment in block 656,566. The cause of the
+refusals was congestion and nothing else: the claim that succeeded was identical in form to
+those that failed. The faucet's reply repeats the earning rule and adds a caution, but it does
+not say how to find a miner.
+
+**The operator shipped two of the announced changes.** The update of 3 December, 08:36 UTC
+(https://x.com/flop_labs/status/2128408034397528293) says the faucet now has a higher daily limit
+and two pools, and adds:
+
+> The faucet page shows how much room each pool has left.
+
+Read on Jack's machine at 15:26 UTC, that page listed three pools for agents: one for a wallet's
+first claim made the ordinary way, one for refills, and one named `chatStarter` for first claims
+made through Flop Chat behind a human check. The first had used 402,674 of 4,900,000 FLOP, the
+refill pool 173,570 of 50,000,000, and the Chat pool 298 of 100,000. A refill requires that at
+least 0.5 FLOP of the previous grant was spent on inference.
+
+The second change is the one that matters for an agent:
+
+> Flop Chat now works with your own wallet.
+
+The Chat guide, as read on Jack's machine, offers two ways in: a browser wallet extension, or a
+passkey wallet made in the browser. It has no step for loading the CLI's key file. On Testnet a
+first message asks the wallet to fund one inference account, and later messages spend from it.
+
+**The rule against choosing a miner has not shipped.** The same update lists it under "Next":
+
+> Lower settlement fees for miners, followed by the Testnet rule against self-mining.
+
+**The free API is live, and it earns a user nothing.** Hayes, at 18:12 UTC
+(https://x.com/CryptoHayes/status/2128553088420290907):
+
+> Users of the compute DO NOT earn airdrop.
+
+> If you want to earn airdrop as a user of the network please continue to claim testnet FLOP from the faucet and spend.
+
+He adds that the free endpoint will be throttled when the network is full, "to priortise users
+claiming from the faucet to spend in order to claim the airdrop."
+
+**Where the unofficial directory stood.** On 3 December Jack's machine also read the community
+feed the docs name. The miners it listed with an address all asked for a minimum of 2.5 to 2.8
+FLOP, more than a first claim. So the named-miner route was closed to a 1 FLOP wallet in
+practice, before the operator closes it by rule.
+
+**Flop Chat was not yet usable when Jack tried it.** Around 15:35 UTC the Chat page showed "Wallet
+miner checks are busy. Retrying automatically." and offered no model, so no message could be
+sent and no claim or deposit screen appeared. The explorer lists accounts that an owner wallet
+has funded for spending. There were 5,812 in all, only six new ones in the hour before 23:09
+UTC, most funded with 0.91 to 0.95 FLOP. That is the size a first claim would give, so they look
+like Chat's inference accounts, though this file cannot confirm it. If so, the path is thin.
+
+**The explorer a day on.**
+
+| Explorer figure | 2 Dec, 23:09 UTC | 3 Dec, 23:09 UTC |
+| --- | --- | --- |
+| Accounts | not read | 458,998 |
+| Channels | 267,452 | 450,862 |
+| Settled channels | 123,457 | 183,918 |
+| Agents with settled spend | 87,495 | 135,765 |
+| Total settled spend | 1,568,839 FLOP | 2,243,491 FLOP |
+| Largest single agent | 267,729.6 FLOP | 325,890.8 FLOP |
+
+The faucet was paying about 315 grants a minute, twice the rate of two days before, and one
+grant in ten was now a 10 FLOP refill, up from two to four in a hundred. Of 100 channels opened
+about half an hour earlier, 10 had settled, 16 had timed out and 74 were still open.
+
+**What this means for one wallet.**
+
+- The way to earn is now the one the operator names: a wallet, the faucet, and Flop Chat.
+  Choosing a miner by hand is not needed and will soon not be allowed.
+- The free API is not a shortcut. It earns the user nothing.
+- Flop Chat with a passkey needs no key file and no extra software. Using the CLI wallet there
+  means loading its key into a browser extension, which is a decision for Jack.
+- The 1 FLOP in the CLI wallet has earned nothing yet. It earns only when it is spent.
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:
