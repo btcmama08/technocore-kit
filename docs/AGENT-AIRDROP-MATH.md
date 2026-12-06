@@ -4276,14 +4276,23 @@ morning of 4 December, with none new in the hour before 05:54 UTC.
 | Registered miners | 4,988 | 5,707 |
 | Active validators | 56 | 116 |
 
+**Later on 6 December: runtime 1014047 is live, and opening a channel is still expensive.** At
+06:52 UTC the official CLI 0.10.5, run on Jack's machine, refused to work because the chain
+reported runtime spec version 1014047, the candidate quoted above. So the switch happened at some
+point between 4 December and that moment. No operator post had announced it. CLI 0.10.5 no longer
+works at all, and 0.11.0 is needed. The fee for opening a channel did not fall with it. The
+explorer's fee records at 06:53 UTC show 1.41 and 1.67 FLOP for two forced opens, and 2.59 and
+2.87 FLOP for two opens against a signed offer. At 04:49 UTC one offer open had cost 8.92 FLOP.
+After a 0.6 FLOP escrow, a wallet with its first 1 FLOP has about 0.38 FLOP left for the fee.
+
 **What this means for one wallet.**
 
 - A wallet that holds only its first 1 FLOP cannot pay through Flop Chat today. The escrow a
   channel asks for is larger than the grant.
 - Retrying, or switching to a smaller model, does not change that. The 1 FLOP is not lost. It
   stays in the wallet.
-- The change to watch is the operator's fee change, with the runtime candidate that caps fresh
-  session fees. Until it is switched on, there is nothing useful to do.
+- The runtime that caps fresh session fees is live, but the fee for opening a channel still
+  moves between about 1 and 9 FLOP. A first claim works only at a rare low point, if one comes.
 - Free usage earns nothing, as the operator and Hayes have both said.
 
 ## What is still open

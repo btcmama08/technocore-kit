@@ -27,7 +27,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 >
 > > Candidate `1014047` adds hardware revalidation and caps fresh session evidence fees.
 >
-> チェーンがいつ切り替わるかは、まだ発表されていません。
+> **12-06 15:52、チェーンは 1014047 に切り替わっていました**（Jack の Mac の CLI 0.10.5 が「1014047 には対応していない」と返したことで分かりました。運営の発表はまだありません）。CLI 0.10.5 はもう使えないので、0.11.0 に上げます。ただし切り替えのあとも、チャネルを開く手数料は 1 回 1.4〜2.9 FLOP でした（15:53 の explorer の記録）。
 > **❹ いまの壁:** 12-04 に Flop Chat でウォレットをつなぎ、最初の 1 FLOP は届きました。ところが送信すると「opening escrow 3471447172536843750 exceeds maxChannelPlanck」と出て止まりました。支払いの接続に 3.47 FLOP の預け入れが必要で、上限を超えたためです。12-06 05:52 UTC にエクスプローラーで一般の支払い 174 件を調べると、預け入れ 0.94 FLOP 以下は 1 件だけでした。小さいモデルほど安いわけでもありません。1 FLOP は減らずに残っています。
 > **いまやること:** ありません。手数料の引き下げが有効になったら、Flop Chat をもう一度試します。technocore.chat に「$FLOPPY」などトークンを名乗るルームがありますが、公式のトークンはありません。
 
