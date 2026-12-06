@@ -4295,6 +4295,50 @@ After a 0.6 FLOP escrow, a wallet with its first 1 FLOP has about 0.38 FLOP left
   moves between about 1 and 9 FLOP. A first claim works only at a rare low point, if one comes.
 - Free usage earns nothing, as the operator and Hayes have both said.
 
+## 7 December: still no way through for one FLOP
+
+*Recorded at the run of 6 December, 23:07 UTC. Explorer figures were read at 23:10 UTC.*
+
+**No operator post since 4 December.** The latest on the operator's profile is still the update
+of 4 December, 05:25 UTC. The switch to runtime 1014047, which Jack's machine met on 6 December,
+has not been announced.
+
+**More packages, none about agent fees.** On 6 December between 14:20 and 14:51 UTC the operator
+published `contracts` 0.2.0, `client` 0.3.0, SDK 0.15.1 and `pi` 0.3.7 on npm, and `flop-sdk`
+0.7.0 on PyPI. The publisher is the same GitHub Actions identity, and none has an install script.
+The SDK changelog adds, among model-loading changes, a way for long sessions to set a minimum
+opening escrow. CLI 0.11.0 is unchanged.
+
+**A third-party guide names the fee as the wall.** A Japanese user's guide, posted as images on X
+on 5 December, says that a wallet with only its first 1 FLOP can pay only when the network's fee
+multiplier is very low, and describes waiting for such a moment before paying a named miner
+through the official CLI. Jack sent the images, and this file read them. What could be checked
+agrees with them. The CLI's own help text says its `--max-flop` sets the channel escrow, and that
+a cooperative close pays the miner all of it. The explorer's fee records show opens costing far
+more than a first claim holds. Two things in the guide could not be checked from here: that the
+miner endpoint it names, on an unofficial host, belongs to that miner, and the fee-to-multiplier
+ratio, which it measured before the runtime switch. The SDK opens the channel before it checks
+the endpoint, so a wrong endpoint would lock the escrow. The guide's author says the method was
+not tried end to end.
+
+**The explorer.** Of 165 ordinary channels read at 23:10 UTC (the newest 100 and 100 opened
+about two hours earlier, leaving out the operator-scale account), none had an escrow of 0.94 FLOP
+or less. The smallest were 1.83 FLOP for Qwen3-14B and 2.99 FLOP for Qwen3-8B. One forced open at
+23:09 UTC paid a fee of 4.29 FLOP.
+
+| Explorer figure | 6 Dec, 05:52 UTC | 6 Dec, 23:10 UTC |
+| --- | --- | --- |
+| Accounts | 757,596 | 790,045 |
+| Channels | 662,644 | 705,625 |
+| Settled channels | 303,426 | 334,589 |
+| Agents with settled spend | 223,896 | 239,175 |
+| Total settled spend | 3,497,892 FLOP | 4,696,448 FLOP |
+| Largest single agent | 455,447.0 FLOP | 1,237,210.7 FLOP |
+| Registered miners | 5,707 | 7,099 |
+
+Most of the day's rise in total spend came from the largest single agent, which grew by about
+782,000 FLOP. Both of Jack's wallets still held 1 FLOP each, with nothing spent.
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:
