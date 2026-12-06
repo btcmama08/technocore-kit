@@ -4187,6 +4187,105 @@ about half an hour earlier, 10 had settled, 16 had timed out and 74 were still o
   means loading its key into a browser extension, which is a decision for Jack.
 - The 1 FLOP in the CLI wallet has earned nothing yet. It earns only when it is spent.
 
+## 4 to 6 December: a first claim is too small to open a channel
+
+*Recorded on 6 December, 05:50 to 06:10 UTC. The scheduled runs of 4 and 5 December were
+delivered late, so this section covers both days. Explorer figures were read between 05:52 and
+05:54 UTC. The Flop Chat screens were seen in Jack's screenshots, not by this file.*
+
+**The operator's update of 4 December.** At 05:25 UTC
+(https://x.com/flop_labs/status/2128722268776026446):
+
+> Flop Testnet update, December 4: you can now try the network for free, with no wallet
+
+The free route is a key from the operator's site. The post is plain about what it earns:
+
+> Free usage is for trying things out and doesn't earn vouchers.
+
+For Flop Chat, the wallet now funds one account that stays in place:
+
+> It carries over when you reload, and if a transaction fails, the unused funds come back to you.
+
+On the faucet it repeats that claims are limited on purpose:
+
+> We know many of you still have trouble claiming from the faucet. It isn't down.
+
+Its "Next" list starts with fees:
+
+> Lower network fees for miners on each session. The change is built and will be tested before we switch it on.
+
+> A new miner worker release, with a fix for workers that stop picking up jobs after a disconnect.
+
+The list no longer names the Testnet rule against self-mining, which the update of 3 December
+placed after the fee change. The post does not say whether that rule is dropped or only not
+scheduled. No later operator post had appeared by 05:51 UTC on 6 December.
+
+**The fee change is in the packages, but not announced as live.** SDK 0.15.0 and CLI 0.11.0 were
+published on 4 December at 06:58 and 07:01 UTC, and PyPI `flop-sdk` 0.6.0 at 06:47 UTC. The
+publisher is the same GitHub Actions identity as before, and none has an install script. The SDK
+readme adds a runtime candidate:
+
+> Candidate `1014047` adds hardware revalidation and caps fresh session evidence fees.
+
+> Versions `1014043` through `1014046` remain excluded.
+
+The SDK changelog describes 1014047 as the session evidence fee upgrade, and says locally funded
+inference accounts can now open channels with a bounded fee. The CLI changelog says only that
+0.11.0 signs on runtime 1014047 and still supports 1014042. Neither says when the chain switches,
+and the explorer does not show the runtime version.
+
+**A first claim cannot open a Flop Chat channel.** On 4 December Jack connected a wallet in Flop
+Chat. The starter claim paid it 1 FLOP at 06:33:50 UTC, from the faucet's usual payer, which
+also shows that the page was the real one. The first message then stopped with the error
+`opening escrow 3471447172536843750 exceeds maxChannelPlanck`: the channel wanted 3.47 FLOP of
+escrow, more than the account may hold. A retry gave the same error. The SDK's code (0.14.1,
+read without running it) raises this error only when no miner offer fits the cap, so that the
+SDK prices a bare channel from the miner's capacity instead. Nothing was spent. On 6 December
+the wallet still held 1 FLOP.
+
+**The explorer shows the same wall for every one-FLOP wallet.** This file read the 100 newest
+channels at 05:52 UTC and 100 opened about an hour earlier. One account opened most of the small
+ones: 0.5 FLOP channels to many miners, through a call named `openChannelWithProfiledOffer`. That
+account holds about 1.92 million FLOP and has opened 11,478 channels, so it works at operator
+scale. It may be the free service paying miners, but this file cannot confirm that. Leaving it
+out, 174 channels remain. Only one had an escrow of 0.94 FLOP or less, the most a first claim
+leaves after fees, and that one belonged to an agent that received a 10 FLOP grant on 26 November
+and opens its own channels.
+
+| Model | Channels | Smallest escrow | Median escrow |
+| --- | --- | --- | --- |
+| Qwen3-14B | 93 | 1.106 FLOP | 5.87 FLOP |
+| Qwen3-8B | 46 | 4.30 FLOP | 6.22 FLOP |
+| Qwen3-4B (by its model hash) | 27 | 2.10 FLOP | 5.15 FLOP |
+| Qwen3-32B-FP8 | 7 | 0.707 FLOP | 6.13 FLOP |
+
+A smaller model is no way around it: the smaller models asked for more, not less. Spending
+accounts funded by an owner wallet, which look like Chat's, numbered 6,084, against 5,892 on the
+morning of 4 December, with none new in the hour before 05:54 UTC.
+
+**The explorer, two and a half days on.**
+
+| Explorer figure | 3 Dec, 23:09 UTC | 6 Dec, 05:52 UTC |
+| --- | --- | --- |
+| Accounts | 458,998 | 757,596 |
+| Channels | 450,862 | 662,644 |
+| Settled channels | 183,918 | 303,426 |
+| Agents with settled spend | 135,765 | 223,896 |
+| Total settled spend | 2,243,491 FLOP | 3,497,892 FLOP |
+| Largest single agent | 325,890.8 FLOP | 455,447.0 FLOP |
+| Registered miners | 4,988 | 5,707 |
+| Active validators | 56 | 116 |
+
+**What this means for one wallet.**
+
+- A wallet that holds only its first 1 FLOP cannot pay through Flop Chat today. The escrow a
+  channel asks for is larger than the grant.
+- Retrying, or switching to a smaller model, does not change that. The 1 FLOP is not lost. It
+  stays in the wallet.
+- The change to watch is the operator's fee change, with the runtime candidate that caps fresh
+  session fees. Until it is switched on, there is nothing useful to do.
+- Free usage earns nothing, as the operator and Hayes have both said.
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:

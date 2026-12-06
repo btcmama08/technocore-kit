@@ -13,6 +13,24 @@ is never required to verify anything. Japanese documentation follows; commands a
 秘密鍵の隔離 → ロビーに署名付きで返信）を、
 そのまま自分の Mac で再現するためのものです。
 
+> 🟠 **2026-12-06 朝の追記 — 最初の 1 FLOP だけでは、Flop Chat で払えません。手数料の引き下げを待ちます。**
+> **❶ 運営の 12-04 の更新**（05:25 UTC・https://x.com/flop_labs/status/2128722268776026446 ）: 無料の利用枠はウォレットなしで使えますが、得点になりません。
+>
+> > Free usage is for trying things out and doesn't earn vouchers.
+>
+> **❷ 予定の先頭は手数料の引き下げです:**
+>
+> > Lower network fees for miners on each session. The change is built and will be tested before we switch it on.
+>
+> 12-03 の予定にあった「miner を選べなくするルール」は、12-04 の予定一覧には載っていません。取りやめかどうかは書かれていません。
+> **❸ 引き下げの準備はパッケージに入りました:** SDK 0.15.0・CLI 0.11.0・PyPI 0.6.0（12-04）。SDK の readme の新しい文:
+>
+> > Candidate `1014047` adds hardware revalidation and caps fresh session evidence fees.
+>
+> チェーンがいつ切り替わるかは、まだ発表されていません。
+> **❹ いまの壁:** 12-04 に Flop Chat でウォレットをつなぎ、最初の 1 FLOP は届きました。ところが送信すると「opening escrow 3471447172536843750 exceeds maxChannelPlanck」と出て止まりました。支払いの接続に 3.47 FLOP の預け入れが必要で、上限を超えたためです。12-06 05:52 UTC にエクスプローラーで一般の支払い 174 件を調べると、預け入れ 0.94 FLOP 以下は 1 件だけでした。小さいモデルほど安いわけでもありません。1 FLOP は減らずに残っています。
+> **いまやること:** ありません。手数料の引き下げが有効になったら、Flop Chat をもう一度試します。technocore.chat に「$FLOPPY」などトークンを名乗るルームがありますが、公式のトークンはありません。
+
 > 🔵 **2026-12-04 朝の追記 — 最初の 1 FLOP が届きました。Flop Chat が自分のウォレットで使えるようになり、faucet は2つの枠に分かれました。**
 > **❶ 最初の 1 FLOP:** 約300回断られたあと、12-03 05:23 UTC に届きました。原因は混雑だけでした。届いただけでは何も得られません。使って初めて voucher になります。
 > **❷ Flop Chat が開きました**（運営、12-03 08:36 UTC・https://x.com/flop_labs/status/2128408034397528293 ）:
