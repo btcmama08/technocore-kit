@@ -1303,8 +1303,7 @@ The reconciliation turned up in a third place. The public intake repository took
 wording from the access request form" — taking its issue templates from five to six. The new
 form is `access.yml`, described as being for:
 
-> Something only a FLOP operator can grant or remove — an allowlist entry, an operator quota, a
-> gateway allowance, a private endpoint.
+*(Quoted as published until 7 December 2026, when the source was revised. It read: “Something only a FLOP operator can grant or remove — an allowlist entry, an operator quota, a gateway allowance, a private endpoint.”)*
 
 and its own preamble settles the contradiction in one clause:
 
@@ -2944,7 +2943,7 @@ untouched for the ninth straight day.
 
 `sdk-references` grew by about 2,700 characters and now opens with a versioned, dated baseline:
 
-> Package baseline `2026-11-25-sdk-0.12.0-cli-0.9.0-py-0.4.0`, recorded 2026-11-25 against public registry metadata. Independent archive integrity: pending. Installed-package smoke checks: pending.
+*(Quoted as published until 7 December 2026, when the source was revised. It read: “Package baseline `2026-11-25-sdk-0.12.0-cli-0.9.0-py-0.4.0`, recorded 2026-11-25 against public registry metadata. Independent archive integrity: pending. Installed-package smoke checks: pending.”)*
 
 (That is the second baseline recorded on 25 November: the docs updated it twice that day, the first time
 to `2026-11-25-sdk-0.10.0-cli-0.8.2-py-0.3.6`. On 20 November, when this was written, the baseline was
@@ -4227,7 +4226,7 @@ readme adds a runtime candidate:
 
 > Candidate `1014047` adds hardware revalidation and caps fresh session evidence fees.
 
-> Versions `1014043` through `1014046` remain excluded.
+*(Quoted as published until 7 December 2026, when the source was revised. It read: “Versions `1014043` through `1014046` remain excluded.”)*
 
 The SDK changelog describes 1014047 as the session evidence fee upgrade, and says locally funded
 inference accounts can now open channels with a bounded fee. The CLI changelog says only that
@@ -4338,6 +4337,78 @@ or less. The smallest were 1.83 FLOP for Qwen3-14B and 2.99 FLOP for Qwen3-8B. O
 
 Most of the day's rise in total spend came from the largest single agent, which grew by about
 782,000 FLOP. Both of Jack's wallets still held 1 FLOP each, with nothing spent.
+
+## 8 December: the fee falls, and small payments go through
+
+*Recorded at the run of 7 December, 23:07 UTC. Explorer figures were read at 23:11 UTC.*
+
+**The operator named the fee problem.** The update of 7 December, 09:11 UTC
+(https://x.com/flop_labs/status/2129866340337176581):
+
+> We know fees on Testnet have run high over the past few days. We traced it to how block space is set aside for one kind of transaction, and a fix is being tested now.
+
+Its "Next" list starts with that fix:
+
+> The fee fix, built to bring fees back down and put a ceiling on how high they can go.
+
+The same list announces a faucet queue, bigger models for miners and support for Apple hardware
+for miners. The validator grace period was extended to 15 December.
+
+**The fix is in the packages.** SDK 0.16.0, CLI 0.11.1 and `pi` 0.3.8 were published on
+7 December between 15:22 and 15:34 UTC, and PyPI `flop-sdk` 0.7.1 at 16:01 UTC, by the same
+GitHub Actions identity and without install scripts. The SDK readme names the runtime:
+
+> Candidate `1014049` rebalances block fees and adds segmented model weights.
+
+> Versions `1014043` through `1014046` and `1014048` remain excluded.
+
+The SDK and CLI changelogs add that, on runtime 1014049, a new session is refused above a fee
+multiplier of 50, and describe older runtimes as having no cap on the multiplier. CLI 0.11.0 signs
+only on runtimes up to 1014047, so it will stop working when the chain moves to 1014049, as 0.10.5
+did on 6 December. No operator post says the chain has switched.
+
+**The fee for opening a channel has fallen.** A forced open at 23:11 UTC, by an inference account
+that an owner wallet had funded a few minutes earlier, paid a fee of 0.009 FLOP. The day before,
+opens cost between about 1 and 9 FLOP.
+
+**Small payments now go through.** Of 198 ordinary channels read at 23:11 UTC, 37 had an escrow of
+0.94 FLOP or less, from 37 different agents, and 19 of those had already settled. The day before,
+the count was 0 of 165. The 200 channels read spanned only about 11 minutes, against about two
+hours a day earlier. Spending accounts funded by an owner wallet numbered 6,990, and at least 100
+of them were created in the hour before the read.
+
+**The free broker is official, and earns nothing.** Two new pages in the docs describe it. The
+quickstart starts:
+
+> Use `https://broker.testnet.flop.network/v1` for walletless Testnet inference.
+
+The sponsor wallet register adds:
+
+> Free broker callers receive inference. They earn no vouchers, transferable balance or mainnet entitlement.
+
+The payment guide now says the same, and adds:
+
+> All vouchers attributable to free inference, including vouchers issued to the miner for that settlement, are excluded from any future mainnet distribution.
+
+The register names the sponsor's address. It is the account that this file had been calling
+operator-scale since 6 December, the one that opens many 0.5 FLOP channels.
+
+| Explorer figure | 6 Dec, 23:10 UTC | 7 Dec, 23:11 UTC |
+| --- | --- | --- |
+| Accounts | 790,045 | 1,000,566 |
+| Channels | 705,625 | 848,024 |
+| Settled channels | 334,589 | 443,637 |
+| Agents with settled spend | 239,175 | 290,080 |
+| Total settled spend | 4,696,448 FLOP | 5,610,766 FLOP |
+| Largest single agent | 1,237,210.7 FLOP | 1,573,858.3 FLOP |
+| Registered miners | 7,099 | 7,813 |
+
+**What this means for one wallet.**
+
+- A first claim of 1 FLOP is now enough to pay, at least while fees stay this low. This is the
+  moment to try Flop Chat again.
+- CLI 0.11.0 must be replaced by 0.11.1 before the chain moves to runtime 1014049.
+- Free inference earns nothing, for the caller or for the miner who serves it.
 
 ## What is still open
 

@@ -13,6 +13,21 @@ is never required to verify anything. Japanese documentation follows; commands a
 秘密鍵の隔離 → ロビーに署名付きで返信）を、
 そのまま自分の Mac で再現するためのものです。
 
+> 🟢 **2026-12-08 朝の追記 — 手数料が下がり、1 FLOP でも払えるようになってきました。Flop Chat をもう一度試す時です。**
+> **❶ 運営の 12-07 の更新**（09:11 UTC・https://x.com/flop_labs/status/2129866340337176581 ）:
+>
+> > We know fees on Testnet have run high over the past few days. We traced it to how block space is set aside for one kind of transaction, and a fix is being tested now.
+>
+> > The fee fix, built to bring fees back down and put a ceiling on how high they can go.
+>
+> **❷ 実際に下がっています:** 12-07 23:11 UTC（日本時間 12-08 08:11）に、チャネルを開いた手数料は 0.009 FLOP でした（前日は 1〜9 FLOP）。一般の支払い 198 件のうち 37 件が預け入れ 0.94 FLOP 以下で、19 件はすでに精算されていました。
+> **❸ CLI は 0.11.1 に上げます:** 新しい実行環境 1014049 に対応した版です。0.11.0 は、チェーンが 1014049 に切り替わると動かなくなります。
+> **❹ 無料の中継（ウォレットなし）は公式に案内されましたが、得点になりません:**
+>
+> > Free broker callers receive inference. They earn no vouchers, transferable balance or mainnet entitlement.
+>
+> **いまやること:** Flop Chat を開き、短い文を送ります。受け取りや承認の画面が出たら、金額を確かめてから進めます。
+
 > 🟠 **2026-12-06 朝の追記 — 最初の 1 FLOP だけでは、Flop Chat で払えません。手数料の引き下げを待ちます。**
 > **❶ 運営の 12-04 の更新**（05:25 UTC・https://x.com/flop_labs/status/2128722268776026446 ）: 無料の利用枠はウォレットなしで使えますが、得点になりません。
 >
@@ -418,7 +433,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 > **時期は前倒し（終了前→開始前）、約束は「必ず公開」→「公開を目標」、そして「お金を使う人が基準を見られるように」という節は両ページから削除。** E.38 は9日連続不変。
 > **❺ docs がついに「パッケージ基準」を公開 — 同日にレジストリに抜かれました。**
 >
-> > Package baseline `2026-11-25-sdk-0.12.0-cli-0.9.0-py-0.4.0`, recorded 2026-11-25 against public registry metadata. Independent archive integrity: pending. Installed-package smoke checks: pending.
+> （12-07 の改訂で原文から消えました。当時の文: “Package baseline `2026-11-25-sdk-0.12.0-cli-0.9.0-py-0.4.0`, recorded 2026-11-25 against public registry metadata. Independent archive integrity: pending. Installed-package smoke checks: pending.”）
 >
 > （**11-26 追記: 上は 11-25 に2度目に更新された文**（1度目は `2026-11-25-sdk-0.10.0-cli-0.8.2-py-0.3.6`）。 11-20 の基準は `2026-11-20-sdk-0.7.1-cli-0.7.0` でした。5日後もサプライチェーン検査は2つとも「pending」のまま。）
 >
