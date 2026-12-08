@@ -13,6 +13,18 @@ is never required to verify anything. Japanese documentation follows; commands a
 秘密鍵の隔離 → ロビーに署名付きで返信）を、
 そのまま自分の Mac で再現するためのものです。
 
+> 🟢 **2026-12-09 朝の追記 — 手数料の修正が正式に入りました。最初の 1 FLOP を、コマンドラインからでも払えることを確かめました。**
+> **❶ 運営の 12-08 の更新**（12:29 UTC・https://x.com/flop_labs/status/2130278695617331645 ）:
+>
+> > The Testnet upgrade we were testing yesterday is live. Fees now have a cap and have come back down.
+>
+> > The upgrade needs new client versions: command-line tool 0.11.1, TypeScript SDK 0.16.0, Python SDK 0.7.1 or Pi 0.3.8. Older versions won't connect, so update before you retry.
+>
+> faucet は「ボット対策でわざと絞っている。続けて試してほしい」とのことで、順番待ち（queue）も予定に入りました。
+> **❷ コマンドラインで最初の支払いが通りました:** 12-08、Jack さんの CLI ウォレット（最初の 1 FLOP だけ）から 0.7 FLOP を預けて miner に支払い、約2分で精算されて Agent バウチャー 0.7 が付きました。条件は3つです。①補充の条件（miner への支払い 0.5 FLOP 以上＝預け入れの85%）を満たすため、預け入れは 0.6 FLOP 以上 ②公式の注文一覧には接続先が載っていないので、払う前に接続先の本人確認をする ③`--model` には miner が名乗るモデル名をそのまま渡す。
+> **❸ validator は1チーム最大5席になりました**（12-08・公式 docs）。ただし Linux の専用サーバーが必要なのは変わらず、Mac では参加できません。
+> **いまやること:** CLI ウォレットで 10 FLOP の補充を受け取ります。
+
 > 🟢 **2026-12-08 朝の追記 — 手数料が下がり、1 FLOP でも払えるようになってきました。Flop Chat をもう一度試す時です。**
 > **❶ 運営の 12-07 の更新**（09:11 UTC・https://x.com/flop_labs/status/2129866340337176581 ）:
 >

@@ -4410,6 +4410,121 @@ operator-scale since 6 December, the one that opens many 0.5 FLOP channels.
 - CLI 0.11.0 must be replaced by 0.11.1 before the chain moves to runtime 1014049.
 - Free inference earns nothing, for the caller or for the miner who serves it.
 
+## 8 December, later: the fee fix is live, and a first claim can be spent from the command line
+
+*Recorded at the run of 8 December, 23:07 UTC. Explorer figures were read at 23:10 UTC.*
+
+**The chain switched.** At 01:52 UTC the operator posted
+(https://x.com/flop_labs/status/2130118369454223830):
+
+> FLOP Testnet runtime 1014049 is live. Fees are back near normal, and paid inference is settling on-chain. Update to CLI 0.11.1 or SDK 0.16.0 before retrying.
+
+The update of 8 December, 12:29 UTC (https://x.com/flop_labs/status/2130278695617331645), says
+the same in more detail:
+
+> The Testnet upgrade we were testing yesterday is live. Fees now have a cap and have come back down.
+
+> The upgrade needs new client versions: command-line tool 0.11.1, TypeScript SDK 0.16.0, Python SDK 0.7.1 or Pi 0.3.8. Older versions won't connect, so update before you retry.
+
+On the faucet, it says:
+
+> Faucet: we know many of you have had trouble claiming. The faucet is running, and claims are limited on purpose to keep bots out, so please keep trying.
+
+Its "Next" list starts with larger models, beginning with Kimi, and goes on:
+
+> A queue for faucet claims, so each one gets picked up in turn.
+
+> More validator seats, added in an order that keeps the set spread across hosting providers and regions.
+
+The same update opens bulk miner sponsorship for fleets of at least 10 H100 equivalents, and says
+a validator fix ships in CLI 0.11.1. At 09:11 UTC the operator also introduced a live dashboard
+called Hotspot (https://x.com/flop_labs/status/2130228869873774829). Its link is shortened, this
+file has not opened it, and it is not on the official links page.
+
+Arthur Hayes wrote at 04:39 UTC (https://x.com/CryptoHayes/status/2130160378126770574):
+
+> The @flop_labs recent tx fee reduction is already driving higher throughput. It's a fraction of where it needs to be but trending in the right direction.
+
+The same post says video and audio models will be added for creators to use the free compute.
+Free compute earns no vouchers.
+
+**Validators can hold more seats.** The validator seats page changed on 8 December. Its table now
+says, for additional seats:
+
+> Open since 8 December 2026, up to 5 seats per team in total.
+
+Each extra seat needs its own machine and a hosting provider that the team does not already use.
+On 8 December, two providers each hosted about a fifth of active validators, and the page closes
+both to additional seats. It ends the section:
+
+> Sponsorship depends on available funds, so no seat or date is promised. Seats under common control are scored as one participant.
+
+The host requirements did not change. A Mac still does not qualify.
+
+**The free broker has more paying accounts.** The sponsor register now lists three more
+accounts that pay for free inference, from block 1,075,139, alongside the first one:
+
+> The original payer remains registered alongside them.
+
+Each row carries the same rule:
+
+> Exclude Agent and MinerInferenceFee vouchers attributable to sponsored channels from mainnet distribution.
+
+**A first claim can be spent from the command line.** On 8 December Jack's command-line wallet,
+which held only its first claim, paid a 0.7 FLOP escrow to a named miner with
+`session run --via offer` and CLI 0.11.1. The miner settled cooperatively about two minutes after
+the open. The explorer then showed 0.595 FLOP paid to the miner, 85% of the escrow, and an Agent
+voucher of 0.7 units for the wallet. Earlier attempts that day had failed, and each failure
+taught something that the docs do not spell out:
+
+- **The escrow must clear the refill bar.** The faucet's refill needs 0.5 FLOP of spend, and the
+  explorer counts an agent's spend as the miner's 85% share. A 0.6 FLOP escrow is about the
+  smallest that clears it.
+- **The official offer feed carries no endpoints.** Its rows name the miner but leave the venue
+  empty, so the miner's address must come from somewhere else. The docs page on sending to a
+  specific miner says how to check an endpoint before paying, and adds:
+
+  > The one-turn CLI checks session identity again *after* opening; it does not perform this pre-funding endpoint check for you.
+
+  A wrong endpoint locks the escrow for the channel's window and then refunds it, less two fees.
+- **`--model` must be the miner's own model name.** SDK 0.16.0 compares the value given to
+  `--model` with the name the miner advertises, after the channel is open. A model hash passes
+  every earlier check and then fails there.
+- **A miner's minimum can rise.** By 8 December the miner named in a widely shared guide asked
+  for a minimum escrow of 4.5 FLOP, above a first claim.
+- **The public endpoint can refuse connections.** The CLI then reports `RPC unreachable` with no
+  channel, and can stay running afterwards. Nothing is sent in that case.
+
+The faucet limit, the endpoint problem and the coming self-mining rule all point the same way:
+this is a narrow path for the first payment, not a way to spend more.
+
+**Small payments keep going through.** Of 198 ordinary channels read at 23:10 UTC, 45 had an
+escrow of 0.94 FLOP or less, from 45 different agents. Most were minutes old, so only 6 had
+settled yet. A forced open at 23:10 UTC paid a fee of 0.009 FLOP. Spending accounts funded by an
+owner wallet numbered 7,411, with about 16 created in the hour before the read, against at least
+100 a day earlier.
+
+| Explorer figure | 7 Dec, 23:11 UTC | 8 Dec, 23:10 UTC |
+| --- | --- | --- |
+| Accounts | 1,000,566 | 1,498,065 |
+| Channels | 848,024 | 1,371,939 |
+| Settled channels | 443,637 | 817,744 |
+| Agents with settled spend | 290,080 | 501,491 |
+| Total settled spend | 5,610,766 FLOP | 7,678,010 FLOP |
+| Largest single agent | 1,573,858.3 FLOP | 1,632,927.4 FLOP |
+| Registered miners | 7,813 | 8,400 |
+| Active validators | 155 | 199 |
+
+**What this means for one wallet.**
+
+- Fees are capped and low. A first claim is enough for one payment by either route, Flop Chat or
+  the command line.
+- On the command line, the first payment needs at least 0.6 FLOP of escrow, an endpoint checked
+  before paying, and the miner's exact model name.
+- Old clients no longer connect. CLI 0.11.1 is the minimum.
+- The faucet is limited on purpose, and a queue is announced. Claim from one wallet and keep
+  trying at the faucet's own pace.
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:
