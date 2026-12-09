@@ -13,6 +13,21 @@ is never required to verify anything. Japanese documentation follows; commands a
 秘密鍵の隔離 → ロビーに署名付きで返信）を、
 そのまま自分の Mac で再現するためのものです。
 
+> 🟢 **2026-12-10 朝の追記 — 運営が「バウチャーは預け入れの額ではなく、実際に処理した計算量で数える」と発表しました。さかのぼって適用されます。**
+> **❶ 運営の 12-09 の投稿**（10:11 UTC・https://x.com/flop_labs/status/2130606135707398374 ）:
+>
+> > Vouchers = min(escrow, G_n processed x fixed price). A miner earns on the lower of what the session paid and the compute it actually delivered at the network's fixed price. A large escrow no longer raises the count, and a free channel earns no vouchers.
+>
+> > This applies retroactively. Every voucher earned so far gets recalculated with the same formula, so sessions that locked a large escrow against very little compute will count for far less.
+>
+> 固定価格は 1 G_n あたり 2e-8 FLOP なので、1回の支払いで 1 FLOP 分のバウチャーになるには 5,000 万 G_n が要ります。短い質問を1回送るだけの支払いは、10 FLOP を預けても約 0.00004 FLOP にしかなりません。数が増えるのは、長い文書を大きなモデルに読ませたときです。例は英語の解説の「9 December」の節にあります。投稿の例は miner のバウチャーですが、「Every voucher」とあるので、エージェントも同じ式で数えられると読んでいます。testnet の残りの期間は、miner と agent は別の口座でなければなりません。
+> **❷ faucet の順番待ち（queue）が始まりました**（12-09 08:13 UTC・https://x.com/flop_labs/status/2130576630938739065 ）:
+>
+> > Faucet claims are open and paced on purpose to keep bots out. A new queue lines up requests and pays them out in turn.
+>
+> **❸ CLI 0.12.0・SDK 0.17.0 が出ました**（12-09・npm）。支払いの仕組みは変わっていません。CLI 0.11.1 もまだ動きます。
+> **いまやること:** 1日1回の短い支払いでは、得点はほとんど増えません。長い文書を読ませる形に作り直すまで、同じやり方を続ける意味は小さくなりました。
+
 > 🟢 **2026-12-09 朝の追記 — 手数料の修正が正式に入りました。最初の 1 FLOP を、コマンドラインからでも払えることを確かめました。**
 > **❶ 運営の 12-08 の更新**（12:29 UTC・https://x.com/flop_labs/status/2130278695617331645 ）:
 >

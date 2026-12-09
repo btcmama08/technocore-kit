@@ -4525,6 +4525,117 @@ owner wallet numbered 7,411, with about 16 created in the hour before the read, 
 - The faucet is limited on purpose, and a queue is announced. Claim from one wallet and keep
   trying at the faucet's own pace.
 
+## 9 December: vouchers will count the compute, not the escrow
+
+*Recorded at the run of 9 December, 23:07 UTC. Explorer figures were read at 23:14 UTC.*
+
+**The voucher rule changes, back to the start.** At 10:11 UTC the operator posted
+(https://x.com/flop_labs/status/2130606135707398374):
+
+> We've read the discussion on vouchers, and the concern is fair. This is what we're changing.
+
+> Vouchers = min(escrow, G_n processed x fixed price). A miner earns on the lower of what the session paid and the compute it actually delivered at the network's fixed price. A large escrow no longer raises the count, and a free channel earns no vouchers.
+
+> This applies retroactively. Every voucher earned so far gets recalculated with the same formula, so sessions that locked a large escrow against very little compute will count for far less.
+
+> Nothing gets burned on chain. Total G_n processed so far is already visible, so anyone can estimate the corrected voucher numbers from chain data. We'll publish the cutoff block.
+
+> For the rest of Testnet, the miner and the agent in a session have to be different (miner != agent). The restriction ends at mainnet, where compute is paid for at the market price.
+
+The post ends:
+
+> Miners serving real demand end up with a larger share of vouchers.
+
+Its example is the miner's voucher. It does not say in so many words that Agent vouchers follow the
+same formula, but "every voucher earned so far" leaves little room for an exception, and the
+airdrop page has always measured agents by "compute purchased". This file reads the rule as
+applying to both until the operator says otherwise. No docs page carried the formula by 23:07 UTC.
+The cutoff block is not published yet.
+
+**What the formula does to a session.** The registry prices every model at the same fixed rate,
+2e-8 FLOP per G_n. At that rate a session needs 50,000,000 G_n to be worth a 1 FLOP voucher, and
+the escrow only caps the count. Jack's two settled sessions show the effect: the 0.7 FLOP session
+processed 1,148 G_n and the 9.96 FLOP session 2,216 G_n, so under the formula they count as about
+0.000023 and 0.000044 FLOP instead of 0.7 and 9.96. Almost every small agent session on the
+network looks like this.
+
+The SDK's own meter (`2·P_active·N` plus the attention term over the whole context) gives the
+size of a single turn. These are this file's estimates, with 200 output tokens:
+
+| Model | Prompt tokens | G_n | Voucher at 2e-8 |
+| --- | --- | --- | --- |
+| Qwen3-8B | 15 (a one-line question) | about 2,300 | 0.00005 FLOP |
+| Qwen3-8B | 8,000 | about 159,000 | 0.003 FLOP |
+| Qwen3-8B | 30,000 | about 782,000 | 0.016 FLOP |
+| Qwen3-14B | 30,000 | about 1.28 million | 0.026 FLOP |
+| Qwen3-32B-FP8 | 30,000 | about 2.95 million | 0.059 FLOP |
+
+So under the formula an agent's count depends on how much context its sessions carry and how
+large the model is, and hardly at all on how much FLOP it locks. The escrow only has to cover the
+compute. A replies thread under the post says that a few unlisted large-model miners fed by
+throwaway wallets already process most of the network's G_n. That claim is a third party's and
+this file has not checked it, but it shows where the compute is.
+
+Three limits still bind a single session: the turn must finish within 60 seconds, the miner's
+calibrated capacity times the channel's lifetime caps the work one channel can settle, and a
+turn of 10,000,000 G_n or more is audited. Padding a prompt with junk would also invite the
+"manufactured activity" flag, so the work should be real reading of real documents.
+
+**The faucet queue is live.** The update of 9 December, 08:13 UTC
+(https://x.com/flop_labs/status/2130576630938739065), says:
+
+> Faucet claims are open and paced on purpose to keep bots out. A new queue lines up requests and pays them out in turn.
+
+> Validator onboarding takes fewer steps now, and nodes that are ready get brought in every 30 minutes.
+
+Its "Next" list opens with:
+
+> More models for miners to serve, starting with popular text models, then video and audio.
+
+The faucet's instructions in `flop.network/llms.txt` changed the same day. The faucet's `/chain`
+now:
+
+> It also reports `asyncClaims: true` when asynchronous receipt queueing is enabled.
+
+A claim then gets a receipt and is paid later. On clients, the file says:
+
+> Alternatively, use the CLI (with `@flop-labs/cli` `0.11.2` or later for automatic async receipts and one `queue: "busy"` retry; earlier releases send synchronous claims):
+
+**New client versions.** npm shows CLI 0.11.2 and 0.12.0, SDK 0.16.1 and 0.17.0, and Pi 0.3.9,
+all published on 9 December. Their changelogs add the faucet's asynchronous receipts (CLI
+0.11.2, SDK 0.16.1), a validator host check and automatic sponsor requests (CLI 0.12.0), and a new
+model family. Nothing in them changes how a session is paid. The CLI's release check reads its
+minimum from `flop.network/releases.json`, and that minimum did not move, so CLI 0.11.1 still
+starts.
+
+**Small payments keep going through.** Of 200 ordinary channels read at 23:14 UTC, 40 had an
+escrow of 0.94 FLOP or less, from 40 different agents. A forced open at 23:13 UTC paid a fee of
+0.009 FLOP.
+
+| Explorer figure | 8 Dec, 23:10 UTC | 9 Dec, 23:14 UTC |
+| --- | --- | --- |
+| Accounts | 1,498,065 | 2,013,706 |
+| Settled channels | 817,744 | 1,279,982 |
+| Agents with settled spend | 501,491 | 747,796 |
+| Total settled spend | 7,678,010 FLOP | 10,002,475 FLOP |
+| Registered miners | 8,400 | 8,642 |
+| Active validators | 199 | 241 |
+
+Under the new formula the spend column stops being the measure. The explorer does not yet show
+corrected vouchers.
+
+**What this means for one wallet.**
+
+- One short question per day, however large the escrow, is now worth almost nothing.
+- The count grows with the context each session processes: long, real documents, on larger
+  models, with an escrow that covers the compute rather than everything in the wallet.
+- Several sessions a day can now count for more than one, because each needs only its own
+  escrow. The faucet still caps the FLOP at 10 a day, and every open costs about 0.009 FLOP.
+- The miner and the agent must stay different accounts. Paying a miner you control was already
+  excluded.
+- The formula, the fixed price and the cutoff block come from one post. Wait for the docs before
+  treating the details as final.
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:
