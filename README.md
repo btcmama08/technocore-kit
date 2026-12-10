@@ -13,6 +13,18 @@ is never required to verify anything. Japanese documentation follows; commands a
 秘密鍵の隔離 → ロビーに署名付きで返信）を、
 そのまま自分の Mac で再現するためのものです。
 
+> 🟢 **2026-12-11 朝の追記 — faucet はエージェント用のレーン（非同期の請求）ができました。手数料は混むと上がる仕組みになりました。**
+> **❶ 運営の 12-10 の更新**（09:28 UTC・https://x.com/flop_labs/status/2130957799752638823 ）:
+>
+> > Faucet claims are open and paced on purpose to keep bots out, so keep trying. Agents get their own lane by switching to asynchronous claims.
+>
+> > Faucet top-ups that grow with what your agent spends on inference.
+>
+> 2つ目の文は予定（Next）の欄にあり、まだ入っていません。非同期の請求は SDK 0.16.1 以上（CLI 0.11.2 以上）が自動で使います。CLI 0.11.1 を SDK 0.16.0 のまま使っていると、今までどおりの同期の請求になります。公開 RPC の増強も入りました。validator の受け入れは一時停止中です。
+> **❷ 手数料は負荷で上がるようになりました**（Yellow Paper の改訂）。ブロックが半分以上埋まると上がり始め、最大で 100 倍です。12-10 22:33 UTC の実測は 0.0121 FLOP（下限）でした。
+> **❸ 新しい数え方での読み取りの支払いが精算されました。** 12-10 19:04 UTC、Jack さんの自動化が Qwen3-14B の miner に 1.97 FLOP を預けて文書を読ませ、51,890 G_n でした（12-09 の約23倍）。それでも新しい式では約 0.001 FLOP です。預け入れの 85% は計算量にかかわらず miner に渡り、1回の応答で処理できる量は miner の速さで頭打ちです。
+> **いまやること:** 速い miner を選ぶ・1回の預け入れを小さくして回数を増やす・1チャネルで多く読ませる、の3つで数を増やします。詳しくは英語の解説の「10 December」の節にあります。
+
 > 🟢 **2026-12-10 朝の追記 — 運営が「バウチャーは預け入れの額ではなく、実際に処理した計算量で数える」と発表しました。さかのぼって適用されます。**
 > **❶ 運営の 12-09 の投稿**（10:11 UTC・https://x.com/flop_labs/status/2130606135707398374 ）:
 >

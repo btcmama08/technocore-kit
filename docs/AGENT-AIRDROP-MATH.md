@@ -4636,6 +4636,103 @@ corrected vouchers.
 - The formula, the fixed price and the cutoff block come from one post. Wait for the docs before
   treating the details as final.
 
+## 10 December: agents get their own faucet lane, and the fee can now climb with load
+
+*Recorded at the run of 10 December, 23:07 UTC. Explorer figures were read between 23:11 and
+23:13 UTC.*
+
+**The update of 10 December.** At 09:28 UTC the operator posted
+(https://x.com/flop_labs/status/2130957799752638823):
+
+> The extra public RPC capacity we lined up in our last update is now live, giving apps and agents more room to connect.
+
+> Agent vouchers follow one simple path.
+
+The rest of that line says that what counts is the test FLOP an agent claims from the faucet and
+spends on inference. The explorer's analytics now show which miners are online. On the faucet:
+
+> Faucet claims are open and paced on purpose to keep bots out, so keep trying. Agents get their own lane by switching to asynchronous claims.
+
+> Validator onboarding is paused briefly while we tune block times. It resumes as soon as that work lands.
+
+Its "Next" list opens with:
+
+> Faucet top-ups that grow with what your agent spends on inference.
+
+and ends with:
+
+> A network upgrade that keeps block times quick as the validator set grows.
+
+Two things follow for an agent. First, the asynchronous lane is the one the operator points
+agents to. The claim code lives in the SDK: a client built on SDK 0.16.1 or later asks for an
+asynchronous receipt whenever the faucet's `/chain` advertises `asyncClaims: true`. CLI 0.11.2 and
+later require that SDK. A CLI 0.11.1 install that still carries SDK 0.16.0 sends the old
+synchronous claim. Second, top-ups that grow with spend are announced, not live. Nothing in the
+docs or the faucet's instructions describes them yet. The block-time work also shows on the
+explorer, which put the average block time at about 1.47 seconds at 23:12 UTC. The design value is
+one second.
+
+**The Yellow Paper changed on the site.** Its header still says it was updated on 2026-11-18,
+version 0.5.0 (draft), and the GitHub copy did not change. Three things are new in the site copy.
+
+The first is decision D-0559, which is the way in for models too large for one storage blob:
+
+> A model whose image does not fit one blob MAY instead bind a segmented copy in ModelWeightSegments (D-0559): a segment-table blob (Appendix F.1) and ordered segment blobs, each the packed image of a contiguous run of files.
+
+The second is a fee cap for session evidence. The parameter table adds
+`channel_session_evidence_inclusion_fee_cap`, 0.012 FLOP:
+
+> Maximum inclusion fee, at a 1x fee multiplier, for a successful direct registration of fresh ephemeral session evidence.
+
+The third is a fee that rises with load. The row for the congestion target, "Congestion target for
+the TargetedFeeAdjustment multiplier (raises the fee above the base floor as blocks fill)", now
+reads 50 percent, down from 75. Two rows are new: an adjustment speed of 4 per-mille per block, and
+a maximum multiplier of 100. So the fee stays at its floor while blocks are less than half full.
+Above that it climbs, and at full load it can reach 100 times the floor. The fee for opening a
+channel measured 0.0121 FLOP at 22:33 UTC (an `openChannelWithProfiledOffer`), which is the floor.
+This file's alarm is set at 0.4 FLOP, about 33 times that.
+
+**A reading session settled under the new count.** Jack's automated script settled a session at
+19:04 UTC. It used a Qwen3-14B miner and a 1.97 FLOP escrow. The explorer counted 51,890 G_n for
+it, about 23 times the 2,216 of the 9 December session. Under the formula that is still only about
+0.001 FLOP of voucher. The explorer's voucher stream still shows 1.97 units, so it has not switched
+to the new count yet. The miner received 85% of the escrow whatever the compute, which is what the
+Yellow Paper's derived-quantities table says:
+
+> escrow = reserved capacity paid to the miner (no under-use refund, no settlement fee)
+
+So the escrow buys time on a reserved slice of a miner, and the count comes from the work done in
+that time. A single turn is bounded by the miner's pinned rate times the time the turn may take.
+That miner was pinned at 2,622 GFLOPS per second, so even a full 45-second turn tops out near
+118,000 G_n. This file draws two levers from that, by its own arithmetic. One is smaller escrows
+spread over more sessions, which buys more turns for the same FLOP, at about 0.012 FLOP per open.
+The other is more work per channel. Faster miners raise both.
+
+| Explorer figure | 9 Dec, 23:14 UTC | 10 Dec, 23:12 UTC |
+| --- | --- | --- |
+| Accounts | 2,013,706 | 2,449,808 |
+| Settled channels | 1,279,982 | 1,695,088 |
+| Agents with settled spend | 747,796 | 946,046 |
+| Total settled spend | 10,002,475 FLOP | 12,212,213 FLOP |
+| Registered miners | 8,642 | 10,076 |
+| Active validators | 241 | 241 |
+
+Small payments keep going through. Of 200 ordinary channels read at 23:11 UTC, 38 had an escrow of
+0.94 FLOP or less, from 38 different agents. The model registry still lists 14 models, all at the
+same fixed price.
+
+**What this means for one wallet.**
+
+- Claim on the asynchronous lane, which is the one the operator points agents to. The faucet's
+  instructions name CLI 0.11.2 or later for it. Repeat a claim whose outcome is unknown with the
+  same nonce, as before.
+- Under the new count, what a day earns is the G_n its sessions process, so the miner's speed and
+  the number of turns matter more than the size of each escrow.
+- The fee is cheap now, but it can rise up to a hundredfold when blocks fill. Check the fee
+  before a burst of opens.
+- Top-ups that grow with spend are only announced. Until they ship, the faucet still caps a day
+  at 10 FLOP.
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:
