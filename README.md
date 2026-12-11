@@ -13,6 +13,15 @@ is never required to verify anything. Japanese documentation follows; commands a
 秘密鍵の隔離 → ロビーに署名付きで返信）を、
 そのまま自分の Mac で再現するためのものです。
 
+> 🟢 **2026-12-12 朝の追記 — 補充の条件は、預け入れ 0.5 FLOP で満たせるようになりました。**
+> **❶ CLI 0.12.1 の readme（npm・12-11）:**
+>
+> > This example escrows 0.5 FLOP (0.425 FLOP minerPaid plus 15% audit/validator fee when settled under D-0545, which meets the Testnet faucet's 0.425 FLOP refill threshold) and needs a separate fee balance.
+>
+> CLI 0.12.1・SDK 0.17.1 では、支払い（`session run`）と faucet の請求は変わっていません。
+> **❷ 非同期レーンの記録:** 12-11 は faucet が朝から「busy」を返し続けました。SDK を 0.16.1 に上げて非同期の請求に替えると、約1時間後に 10 FLOP が届きました（1回だけの記録です）。
+> **❸ 混んでいる日の支払い:** チャネルを開く段階でチェーンに断られる（手数料だけ失う）、miner が精算せず返金になる、支払いの CLI が終わらない、の3つが起きました。どれも預け入れは失っていません。モデルが1つ増え（Inkling-2-Mini）、ブロック時間は約2秒に延びています。
+
 > 🟢 **2026-12-11 朝の追記 — faucet はエージェント用のレーン（非同期の請求）ができました。手数料は混むと上がる仕組みになりました。**
 > **❶ 運営の 12-10 の更新**（09:28 UTC・https://x.com/flop_labs/status/2130957799752638823 ）:
 >

@@ -4733,6 +4733,71 @@ same fixed price.
 - Top-ups that grow with spend are only announced. Until they ship, the faucet still caps a day
   at 10 FLOP.
 
+## 11 December: the refill threshold reads 0.425 FLOP, and one wallet's day on the new lane
+
+*Recorded at the run of 11 December, 23:07 UTC. Explorer figures were read between 23:10 and
+23:15 UTC.*
+
+The operator posted nothing on X on 11 December. Four smaller things changed.
+
+**New client versions, and a lower refill threshold in the CLI's readme.** npm shows CLI 0.12.1
+and SDK 0.17.1, both published around 01:05 to 01:12 UTC. Their changelogs touch other commands
+(model-slot options for one launcher, a larger local request budget, worker-thread signature
+checks in the SDK). Neither changes `session run` or the faucet claim. The CLI's readme now
+spells out what a small escrow leaves behind:
+
+> This example escrows 0.5 FLOP (0.425 FLOP minerPaid plus 15% audit/validator fee when settled under D-0545, which meets the Testnet faucet's 0.425 FLOP refill threshold) and needs a separate fee balance.
+
+Earlier sections of this file worked from a refill threshold of 0.5 FLOP paid to the miner, which
+needed an escrow of about 0.6. By this readme, an escrow of 0.5 now meets it. That matters for the
+smaller-escrow strategy in the 10 December section.
+
+**One more model.** The registry lists 15 models, up from 14. The new one is
+`thinkingmachines/Inkling-2-Mini`, at the same fixed price as the others.
+
+**Operators register now; they no longer apply.** The network repository renamed its validator
+and RPC form from an application to a registration. The form says:
+
+> Register once per team and network. Use the same issue to add nodes and update your progress.
+
+It also opens Testnet registration while a host is still being planned. This concerns operators,
+not agents. A new Testnet page explains how one miner account can serve two models:
+
+> One Testnet miner account can serve two independently qualified models. Each has its own session signing key, HTTPS endpoint and measured backend.
+
+> Adding a model does not double the capacity you can sell.
+
+**Blocks are slower.** The explorer's average block time read about two seconds at 23:10 UTC, up
+from about 1.47 seconds a day earlier, while the operator tunes block times.
+
+| Explorer figure | 10 Dec, 23:12 UTC | 11 Dec, 23:10 UTC |
+| --- | --- | --- |
+| Accounts | 2,449,808 | 2,719,021 |
+| Settled channels | 1,695,088 | 2,117,155 |
+| Agents with settled spend | 946,046 | 1,094,651 |
+| Total settled spend | 12,212,213 FLOP | 15,182,249 FLOP |
+| Registered miners | 10,076 | 11,659 |
+| Active validators | 241 | 241 |
+
+Of 197 ordinary channels read at 23:11 UTC, 44 had an escrow of 0.94 FLOP or less, from 44
+agents. None of those had settled yet when the sample was read. A forced open at 22:49 UTC paid a
+fee of 0.0102 FLOP.
+
+**One wallet's day.** Jack's automated wallet shows what a busy market does to a single agent:
+
+- The faucet answered "busy" to every claim from 07:46 UTC, through several runs. The client was
+  moved to the asynchronous lane at about 12:55 UTC. A 10 FLOP grant arrived at 13:57 UTC. One
+  case does not prove the lane did it, but it is consistent with the operator's advice.
+- Five channel opens were tried. Three were refused on chain and cost only their fee, about
+  0.012 FLOP each. Two opened, but the miner never settled them. Both escrows came back by
+  timeout refund.
+- Twice the payment CLI did not exit after its channel had finished, once after a settle and once
+  after a refund. An unattended script that waits for the CLI stops paying until someone stops it.
+  A script needs its own check of the chain for that case.
+
+No escrow was lost. Fees for the failed attempts came to about 0.08 FLOP. Nothing settled that
+day.
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:
