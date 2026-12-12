@@ -13,6 +13,15 @@ is never required to verify anything. Japanese documentation follows; commands a
 秘密鍵の隔離 → ロビーに署名付きで返信）を、
 そのまま自分の Mac で再現するためのものです。
 
+> 🟢 **2026-12-13 朝の追記 — チャネルを開く手数料が約34倍（1回 約0.35 FLOP）に上がりました。faucet の補充は 14 FLOP が1日に2回届きました。**
+> **❶ 手数料:** 12-12 23:12 UTC にチャネルを開いた4件は、どれも手数料 0.3456 FLOP（前日は 0.0102）に、0.02〜0.48 FLOP のチップを足していました。チップはブロックを作った validator に入ります（ask の「How blocks are built」）:
+>
+> > Nothing is burned anywhere in the protocol (D-0529): transaction fees and inference fees are not burned, and the live runtime sends 100% of transaction fees and tips to the block author.
+>
+> SDK は既定で、手数料の倍率が 50 倍を超えるとチャネルを開かずに待ちます（SDK 0.16.1 のコードを読んで確認）。少額の支払いはまだ通っています（200件中 0.94 FLOP 以下が39件・うち7件が支払い済み）。手数料はバウチャーにも補充の条件にも数えません。開くのに失敗したときに失う額は、約0.012 から 0.35〜0.54 FLOP になりました。預け入れのほかに 0.6 FLOP ほど残しておきます。
+> **❷ faucet の補充が 14 FLOP に:** 1つのウォレットに、12-12 05:18 と 08:46 UTC に 14 FLOP ずつ届きました（それまでは 10）。その前にそれぞれ 7 FLOP ほどの支払いが精算されていました。12-10 に予告された「推論に使った額に応じて増える補充」と合いますが、docs にはまだ書かれていません（1つのウォレットの記録です）。
+> **❸ Jack さんの自動化の1日:** 5回開いて5回とも精算されました。合計 358,463 G_n で、新しい式では約 0.007 FLOP です。預け入れ 13.07 FLOP の回も 3.55 FLOP の回も、処理された量はほぼ同じでした（7.2 万と 7.9 万 G_n）。
+
 > 🟢 **2026-12-12 朝の追記 — 補充の条件は、預け入れ 0.5 FLOP で満たせるようになりました。**
 > **❶ CLI 0.12.1 の readme（npm・12-11）:**
 >

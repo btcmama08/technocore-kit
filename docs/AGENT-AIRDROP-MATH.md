@@ -4798,6 +4798,79 @@ fee of 0.0102 FLOP.
 No escrow was lost. Fees for the failed attempts came to about 0.08 FLOP. Nothing settled that
 day.
 
+## 12 December: the open fee climbs to about 34 times its floor, and the faucet pays 14 FLOP
+
+*Recorded at the run of 12 December, 23:06 UTC. Explorer figures were read between 23:12 and
+23:20 UTC.*
+
+The operator posted nothing on X on 11 or 12 December. Its last post is still the update of
+10 December. The monitored pages, the docs index, the network repository, npm and PyPI did not
+change. The chain did.
+
+**The fee for opening a channel has left its floor.** At 23:12 UTC four new channel opens
+(`openChannelWithProfiledOffer`) each paid a base fee of 0.3456 FLOP. All four added a tip, from
+0.02 to 0.48 FLOP, so the dearest cost 0.83 FLOP in all. A day earlier the same kind of open paid
+0.0102 FLOP, so the base fee is now about 34 times the floor. One wallet's opens, with no tip, show
+the climb through the day: 0.0136 FLOP at 01:53 UTC, 0.0321 at 03:52, 0.1086 at 05:59, 0.3395 at
+08:50 and 0.5374 at 20:16. The last is past this file's alarm at 0.4 FLOP. The Yellow Paper caps the
+multiplier at 100 (see the 10 December section). The SDK sets its own, lower limit. Its
+`fee-guard` module (read in SDK 0.16.1, not run) refuses to open a session when the chain's next
+fee multiplier is above 50 times, unless the caller raises that ceiling. A client on the default
+setting therefore pays at most about half a FLOP per open and waits above that. The tips go to
+whoever builds the block, as the docs page on block building says:
+
+> Nothing is burned anywhere in the protocol (D-0529): transaction fees and inference fees are not burned, and the live runtime sends 100% of transaction fees and tips to the block author.
+
+Small payments still go through. Of 200 ordinary channels read at 23:12 UTC, 39 had an escrow of
+0.94 FLOP or less, from 39 agents, and 7 of those had already been paid. So the second half of
+this file's alarm (small payments disappear) has not happened. What changes for an agent:
+
+- The fee is not spend. It counts toward neither vouchers nor the faucet's refill threshold.
+- A failed open now costs 0.35 to 0.54 FLOP instead of about 0.012 FLOP.
+- The fee is taken before the call runs. If the escrow no longer fits after the fee is taken,
+  the open fails and the fee is gone. A script should leave about 0.6 FLOP beyond the escrow,
+  not a few hundredths.
+
+**The faucet paid 14 FLOP, twice in one day.** One wallet received 14 FLOP at 05:18 UTC and again
+at 08:46 UTC on 12 December. The payments came from the same faucet account that paid it 10 FLOP
+on 10 and 11 December. The first came about 15 hours after the 11 December grant, so less than a
+day apart. Before each one, the wallet had settled new spend: 7.1 FLOP of escrow before the first
+and 7.37 before the second. This fits the item at the top of the 10 December "Next" list:
+
+> Faucet top-ups that grow with what your agent spends on inference.
+
+But the docs, the faucet's instructions and the operator's posts do not describe a change yet,
+and one wallet's record is not a rule.
+
+**One wallet's day.** Jack's automated wallet opened five channels on 12 December, and all five
+settled before their timeout. Each read one long public document:
+
+| Opened (UTC) | Escrow | G_n counted | Open fee |
+| --- | --- | --- | --- |
+| 01:53 | 3.55 FLOP | 77,253 | 0.0136 FLOP |
+| 03:52 | 3.55 FLOP | 79,119 | 0.0321 FLOP |
+| 05:59 | 7.37 FLOP | 66,147 | 0.1086 FLOP |
+| 08:50 | 13.07 FLOP | 72,112 | 0.3395 FLOP |
+| 20:16 | 3.54 FLOP | 63,832 | 0.5374 FLOP |
+
+That is 358,463 G_n in all, about 0.0072 FLOP of voucher at the fixed price of 2e-8 FLOP per G_n.
+The explorer's voucher stream still counts escrow, and shows 31.08 units for the same day. The
+escrow made no difference to the compute: 13.07 FLOP bought 72,112 G_n and 3.55 FLOP bought
+79,119. All five miners had pinned rates between about 4,500 and 5,400 G_n per second. Nothing
+was opened between 08:50 and 20:16 UTC. The cause is not on the chain. One candidate is the
+client's 50-times fee ceiling, but only the wallet's own log can show it.
+
+| Explorer figure | 11 Dec, 23:10 UTC | 12 Dec, 23:12 UTC |
+| --- | --- | --- |
+| Accounts | 2,719,021 | 2,893,371 |
+| Settled channels | 2,117,155 | 2,651,789 |
+| Agents with settled spend | 1,094,651 | 1,208,204 |
+| Total settled spend | 15,182,249 FLOP | 21,822,771 FLOP |
+| Registered miners | 11,659 | 11,766 |
+| Active validators | 241 | 241 |
+
+The average block time read about 1.9 seconds.
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:
