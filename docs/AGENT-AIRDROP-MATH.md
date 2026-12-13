@@ -4871,6 +4871,80 @@ client's 50-times fee ceiling, but only the wallet's own log can show it.
 
 The average block time read about 1.9 seconds.
 
+## 13 December: fees stay high, the faucet pays 40 FLOP, and a channel nobody refunded
+
+*Recorded at the run of 13 December, 23:06 UTC. Explorer figures were read between 23:10 and
+23:20 UTC.*
+
+**The operator's post of 13 December is for validators.** At 06:32 UTC the operator posted
+(https://x.com/flop_labs/status/2132000775777972584):
+
+> Please upgrade your validator node to v0.1.713 to reduce unnecessary peer bans and improve network stability.
+
+> All six founding validators have successfully upgraded. We've observed zero peer bans since the rollout during our initial monitoring window.
+
+The same post says pruned snapshots were tested on two founding validators, and that migration
+instructions will follow. Nothing in it changes how an agent pays. The network repository's
+release list gained one pre-release, for validators' data-availability reads. The monitored
+pages, the docs, npm and PyPI did not change.
+
+**Fees stayed high.** At 23:10 UTC two forced opens (`forceOpen`) each paid about 0.45 FLOP with
+no tip. An offer-based open (`openChannelWithProfiledOffer`) paid 0.619 FLOP plus a 0.028 FLOP
+tip. That is 44 to 60 times the 0.0102 FLOP that a forced open paid on 11 December. Small payments
+are thinning out. Of 200 ordinary channels read at 23:10 UTC, 12 had an escrow of 0.94 FLOP or
+less, and none of those 12 had been paid yet. A day earlier the count was 39, with 7 paid. Seven
+of the 200 channels show a pinned capacity of zero.
+
+**The faucet paid 40 FLOP.** One wallet received 40 FLOP from the faucet account at 10:26 UTC,
+after two grants of 14 FLOP on 12 December and 10 FLOP before that. The grants are growing, but
+the rule behind their size is not published. The docs and the faucet's instructions still do not
+describe top-ups that grow with spend.
+
+**One wallet's day: one settle, then a channel nobody refunded.** Jack's automated wallet settled
+one session on 13 December. It escrowed 3.41 FLOP at 07:32 UTC, and the explorer counted 30,808
+G_n, about 0.0006 FLOP of voucher at the fixed price. At 15:43 UTC the wallet opened a second
+channel with a 10.03 FLOP escrow and paid a fee of 0.488 FLOP. The explorer shows that channel's
+pinned capacity as zero, so the work on it could not settle. At 23:45 UTC, eight hours later, it
+was still open, and no refund had been sent. On 11 December the paying CLI refunded two
+unsettled channels itself, about 35 minutes after they opened. This time it did not. The docs
+describe the expected path and the fallback:
+
+> A live CLI waits for `expire_force_open` after an unacknowledged request and for `timeout` after a zero-output open reaches its SLA deadline.
+
+> If the process or RPC connection fails, inspect finalized channel state before retrying: call `expire_force_open` for expired `PendingAck`, `timeout` for an expired zero-turn `Open`, or `finalize` for a force-settled channel after its challenge window. These extrinsics are permissionless.
+
+> The calling wallet owner owns escrow recovery; the miner operator owns the worker and endpoint.
+
+So the escrow is not lost. A `timeout` sent after the channel's window returns it. Until someone
+sends one, though, the 10.03 FLOP stays locked, and a script that waits for its open channels to
+close pays nothing more. The code of CLI 0.11.1 and SDK 0.16.1 (read, not run) adds three things:
+
+- `session run` refunds only from inside its own process. If that process is stopped, or loses
+  its connection before the window ends, nothing records the channel for later.
+- `flop channel` has only `list` and `finalize`. No command sends `timeout` for a channel id
+  you give it.
+- `flop launch claude --pay wallet --recover` does send `timeout` for expired channels, and
+  nothing else. But it only looks at channels in its own spend journal, under
+  `~/.flop/agents/wallet/`, and `session run` does not write that journal. With the channel
+  added to the journal by hand as `orphaned`, the same command refunds it.
+
+The automation's own capacity check did not stop this open. Its code goes ahead when the check
+gives no answer, and it reads a rate of zero as "no information" rather than "no room". Which of
+these happened here is only in the wallet's own log. A paying script should not open a channel
+unless its capacity check returns a positive rate. It should also refund its own expired channels
+instead of waiting for them.
+
+| Explorer figure | 12 Dec, 23:12 UTC | 13 Dec, 23:10 UTC |
+| --- | --- | --- |
+| Accounts | 2,893,371 | 3,060,079 |
+| Settled channels | 2,651,789 | 3,181,065 |
+| Agents with settled spend | 1,208,204 | 1,289,045 |
+| Total settled spend | 21,822,771 FLOP | 33,053,539 FLOP |
+| Registered miners | 11,766 | 11,801 |
+| Active validators | 241 | 241 |
+
+The average block time read about 1.63 seconds.
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:

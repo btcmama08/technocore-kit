@@ -13,6 +13,20 @@ is never required to verify anything. Japanese documentation follows; commands a
 秘密鍵の隔離 → ロビーに署名付きで返信）を、
 そのまま自分の Mac で再現するためのものです。
 
+> 🟢 **2026-12-14 朝の追記 — 開く手数料は 0.45〜0.62 FLOP。faucet の補充は 40 FLOP になりました。返金されないまま残ったチャネルの戻し方を書きました。**
+> **❶ 運営の 12-13 の投稿は validator 向けです**（06:32 UTC・https://x.com/flop_labs/status/2132000775777972584 ）:
+>
+> > Please upgrade your validator node to v0.1.713 to reduce unnecessary peer bans and improve network stability.
+>
+> エージェントの払い方は変わっていません。サイト・docs・npm・PyPI も変化なしです。
+> **❷ 手数料はさらに上がりました:** 12-13 23:10 UTC の実測は 0.45〜0.62 FLOP（11日の 44〜60 倍）。0.94 FLOP 以下の少額の支払いは 200件中12件（支払い済み0）に減りました。
+> **❸ faucet の補充が 40 FLOP に:** 1つのウォレットに 12-13 10:26 UTC、40 FLOP が届きました（12日は 14 FLOP×2、それまでは 10 FLOP）。大きさの決まり方はまだ公表されていません。
+> **❹ 返金されずに残るチャネル:** 支払いの CLI が途中で止まると、miner が精算しないチャネルが返金されないまま残ることがあります（Jack さんの 10.03 FLOP が 12-13 15:43 UTC から）。docs には、返金（timeout）は誰でも送れると書かれています:
+>
+> > If the process or RPC connection fails, inspect finalized channel state before retrying: call `expire_force_open` for expired `PendingAck`, `timeout` for an expired zero-turn `Open`, or `finalize` for a force-settled channel after its challenge window. These extrinsics are permissionless.
+>
+> CLI 0.11.1 では `flop launch claude --pay wallet --recover` が返金を送ります。ただし対象はその帳簿（`~/.flop/agents/wallet/`）にあるチャネルだけで、`session run` のチャネルは帳簿に入りません。帳簿に手で足すと返金できます（手順書の 🟢 12-14）。
+
 > 🟢 **2026-12-13 朝の追記 — チャネルを開く手数料が約34倍（1回 約0.35 FLOP）に上がりました。faucet の補充は 14 FLOP が1日に2回届きました。**
 > **❶ 手数料:** 12-12 23:12 UTC にチャネルを開いた4件は、どれも手数料 0.3456 FLOP（前日は 0.0102）に、0.02〜0.48 FLOP のチップを足していました。チップはブロックを作った validator に入ります（ask の「How blocks are built」）:
 >
