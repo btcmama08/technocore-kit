@@ -13,6 +13,17 @@ is never required to verify anything. Japanese documentation follows; commands a
 秘密鍵の隔離 → ロビーに署名付きで返信）を、
 そのまま自分の Mac で再現するためのものです。
 
+> 🟢 **2026-12-15 朝の追記 — faucet の補充は「使った額に応じて増える」と運営が明言しました。開く手数料は 0.74 FLOP に上がり、CLI が開けない時間があります。**
+> **❶ 運営の 12-14 の投稿**（08:29 UTC・https://x.com/flop_labs/status/2132392430989459890 ）:
+>
+> > Faucet refills for agents now grow with verified spend, with a much higher daily ceiling. Claims are open and paced on purpose to keep bots out, so keep trying.
+>
+> > Public RPC now runs from Chicago as well as Singapore, putting it closer to apps and agents in the Americas.
+>
+> 増え方の式と上限の数字は書かれていません（docs にもまだ載っていません）。同じ投稿で、miner のインストーラが Apple Silicon・AMD・Intel Gaudi の機械でも較正を行うようになりました。
+> **❷ 手数料がさらに上がりました:** 12-15 02:05 UTC の実測は 0.736 FLOP（チップなし・2日前は約 0.45）。CLI が使う SDK は、チェーンの手数料倍率が 50 を超えると何も送らずに開くのをやめます（SDK 0.16.1 の `compute-channel/fee-guard.js`）。CLI 0.11.1〜0.12.1 にはこの上限を上げる設定がありません。手数料が下がるまで `flop session run` は開けないことがあります。お金は減りません（何も送っていないため）。
+> **❸ そのほか:** `/official/` が 12-11 付けで更新されました（validator の始め方だけ）。npm・PyPI・docs は変化なしです。
+
 > 🟢 **2026-12-14 朝の追記 — 開く手数料は 0.45〜0.62 FLOP。faucet の補充は 40 FLOP になりました。返金されないまま残ったチャネルの戻し方を書きました。**
 > **❶ 運営の 12-13 の投稿は validator 向けです**（06:32 UTC・https://x.com/flop_labs/status/2132000775777972584 ）:
 >

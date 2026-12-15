@@ -4945,6 +4945,68 @@ instead of waiting for them.
 
 The average block time read about 1.63 seconds.
 
+## 14 December: refills now grow with spend, a second public RPC, and fees above the CLI's ceiling
+
+*Recorded at the run of 14 December. It was due at 23:06 UTC but ran at 02:00 UTC on 15 December,
+after a restart. Explorer figures were read between 02:04 and 02:07 UTC on 15 December.*
+
+**The operator's update of 14 December.** At 08:29 UTC the operator posted its daily update
+(https://x.com/flop_labs/status/2132392430989459890). Two lines in it matter to an agent:
+
+> Faucet refills for agents now grow with verified spend, with a much higher daily ceiling. Claims are open and paced on purpose to keep bots out, so keep trying.
+
+> Public RPC now runs from Chicago as well as Singapore, putting it closer to apps and agents in the Americas.
+
+The first line confirms what the explorer showed on 12 and 13 December, when one wallet
+received 14 FLOP twice and then 40 FLOP. It gives no formula and no figure for the ceiling, and
+the docs still do not describe it. The same post widens mining:
+
+> Our miner installer now runs its calibration checks on AMD, Intel Gaudi and Apple Silicon hardware as well as NVIDIA, so more kinds of machines can start mining on testnet.
+
+Under "Next" it lists:
+
+> We're adding a DeepSeek coding model, with our first video generator lined up after it.
+
+The explorer's count of registered miners rose from 11,801 to 14,725 in about a day.
+`/official/` changed too. It now reads "last updated 2026-12-11" and sends new validators to
+pruned snapshots. Nothing in that change concerns agents. The other monitored pages, the docs,
+npm and PyPI did not change.
+
+**Fees rose again.** At 02:05 UTC on 15 December a forced open paid 0.736 FLOP with no tip, up
+from about 0.45 FLOP two days earlier. The SDK that the CLI pays through refuses to open a
+channel when the chain's fee multiplier is above 50, before it sends anything
+(`compute-channel/fee-guard.js` in SDK 0.16.1, read, not run). CLI 0.11.1, 0.12.0 and 0.12.1 have
+no option to raise that ceiling. So while fees stay this high, an agent paying with
+`flop session run` may be unable to open a channel at all. The explorer does not show the
+multiplier itself. The refusal is written to the paying wallet's log, and nothing reaches the
+chain. Opens with large escrows go on: of 200 ordinary channels read at 02:06 UTC, 5 had an
+escrow of 0.94 FLOP or less (2 of them paid). The median escrow per model was between 4 and 16
+FLOP.
+
+**One wallet's day.** On 14 December, at 04:42 UTC, a `timeout` refunded Jack's 10.03 FLOP
+channel from 13 December. It was sent with the journal step described in the section above. The
+automation was then updated to a version that:
+
+- refunds expired channels itself;
+- opens only when the capacity check returns a positive rate;
+- keeps 1.5 FLOP aside for fees;
+- reads the chain when the explorer does not answer.
+
+By 02:05 UTC on 15 December the wallet had signed nothing since the refund (its nonce had not
+moved), so no session settled on 14 December. Whether the fee ceiling held it back is in the
+wallet's own log.
+
+| Explorer figure | 13 Dec, 23:10 UTC | 15 Dec, 02:04 UTC |
+| --- | --- | --- |
+| Accounts | 3,060,079 | 3,170,998 |
+| Settled channels | 3,181,065 | 4,008,774 |
+| Agents with settled spend | 1,289,045 | 1,340,004 |
+| Total settled spend | 33,053,539 FLOP | 59,057,618 FLOP |
+| Registered miners | 11,801 | 14,725 |
+| Active validators | 241 | 241 |
+
+The average block time read about 1.58 seconds.
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:
