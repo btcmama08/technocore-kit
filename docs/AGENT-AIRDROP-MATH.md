@@ -3571,9 +3571,9 @@ nothing about them is reported as verified.
 `/official/` (now "last updated 2026-11-27") no longer says the Testnet archive feed "awaits
 publication". It now says:
 
-> A new Testnet archive node, RPC or validator, starts from the daily database snapshot described at https://snapshots.flop.network/testnet/archive/latest.json rather than syncing from genesis.
+*(Quoted as published until 15 December 2026, when the source was revised. It read: “A new Testnet archive node, RPC or validator, starts from the daily database snapshot described at https://snapshots.flop.network/testnet/archive/latest.json rather than syncing from genesis.”)*
 
-> The manifest gives the genesis hash, finalized block and every part's sha256; the validator package's PUBLIC-TESTNET.md has the restore steps.
+*(Quoted as published until 15 December 2026, when the source was revised. It read: “The manifest gives the genesis hash, finalized block and every part's sha256; the validator package's PUBLIC-TESTNET.md has the restore steps.”)*
 
 This snapshot is a copy of the chain database for node operators. It is not the airdrop snapshot
 of R8.5, and the word now means two different things on the same site. A page offering to "check
@@ -5006,6 +5006,81 @@ wallet's own log.
 | Active validators | 241 | 241 |
 
 The average block time read about 1.58 seconds.
+
+## 15 December: fees sit at the chain's cap, the refill threshold reaches the docs, and a video preview
+
+*Recorded at the run of 15 December (23:06 UTC). Explorer figures were read between 23:11 and 23:13
+UTC.*
+
+**The operator's posts of 15 December.** At 11:20 UTC the operator posted its daily update
+(https://x.com/flop_labs/status/2132798009348100341). It opens video generation on Flop Chat as a
+free testnet preview. Free inference earns no vouchers (see the broker quotes above). For miners it
+says:
+
+> The GPU test we introduced today now runs for every new miner and for miners renewing calibration.
+
+Under "Next" it lists:
+
+> We're getting DeepSeek V4.1 Flash ready to list, so apps and agents can put it to work on coding.
+
+In the same minute the operator extended the validator grace period to 18 December, 12:00 UTC
+(https://x.com/flop_labs/status/2132797841139700075). At 05:29 UTC it had told miners that first
+calibration now needs a GPU test (https://x.com/flop_labs/status/2132709583298892232). None of the
+three posts mentions fees.
+
+**The refill threshold is now in the docs.** The page on paying a named miner now gives the figure
+that the CLI readme gave on 11 December:
+
+> Here 0.5 FLOP is an example wallet budget (under D-0545's 85/15 split, settling a 0.50 FLOP channel credits `0.425 FLOP` to `minerPaid`, which meets the Testnet faucet's `0.425 FLOP` finalized `minerPaid` refill threshold).
+
+The docs also gained a page for miners that serve two models from one account. About the two
+routes it says:
+
+> Each has its own session signing key, HTTPS endpoint and measured backend.
+
+> Paid Testnet qualification of the two-model setup remains open.
+
+An agent that checks a miner's session key against the signed offer before paying is not affected.
+The key belongs to the model route, and the check already compares it per offer. The snapshot
+sentence quoted in the 29 November section was rewritten: new validators now start from a pruned
+snapshot, and archive nodes from the archive one. The other changed pages are about operators or
+the market.
+
+**Fees at the cap.** From about 11:00 UTC on 15 December the chain's fee multiplier climbed past
+50 and stayed at the runtime's cap of 100. One wallet's own log, which records the refusals, shows
+58 at 10:55 UTC, 77 at 11:25 UTC and 99.7 at 11:56 UTC. An open then costs about 1.16 FLOP without a
+tip: 1.1619 FLOP at 12:11 and again at 16:07 UTC, and 1.2663 FLOP including a 0.1089 FLOP tip at
+23:11 UTC. The SDK's default client-side ceiling is 50, and no CLI release lets a user raise it. So
+an agent on the default client opened nothing while the multiplier sat above 50. On Jack's Mac, a
+small script kept out of this repository changed that one default in the installed SDK copy to 100.
+This is not an official setting: reinstalling the SDK puts 50 back, and an open at the cap costs
+about twice what it costs at 50. Of 199 ordinary channels read at 23:11 UTC, 12 had an escrow of
+0.94 FLOP or less, and none of those had been paid yet.
+
+**One wallet's day (15 December, UTC).**
+
+- 07:31: open, escrow 9.55 FLOP; settled at 07:37 (45,011 G_n).
+- 09:00: open, escrow 9.40 FLOP; settled at 09:06 (166,754 G_n).
+- 10:23: faucet refill of 37 FLOP.
+- 13:21: open at the cap (fee 1.159 FLOP), escrow 12 FLOP; settled at 14:01 (103,716 G_n).
+- 14:55: faucet refill of 24 FLOP.
+- 15:28: an open failed on chain with a module error; its fee of 1.162 FLOP was still charged.
+- 16:07: open, escrow 12 FLOP. At 23:13 the channel was still open with no turn served. Its window
+  was 1,200 blocks, so `timeout` can refund it.
+
+The three settled sessions processed 315,481 G_n. At the fixed price of 2e-8 FLOP per G_n, that is
+about 0.0063 FLOP under the announced formula. The day's two refills brought 61 FLOP.
+
+| Explorer figure | 15 Dec, 02:04 UTC | 15 Dec, 23:11 UTC |
+| --- | --- | --- |
+| Accounts | 3,170,998 | 3,674,209 |
+| Settled channels | 4,008,774 | 4,648,561 |
+| Agents with settled spend | 1,340,004 | 1,397,247 |
+| Total settled spend | 59,057,618 FLOP | 76,276,629 FLOP |
+| Registered miners | 14,725 | 18,113 |
+| Active validators | 241 | 241 |
+
+The average block time read about 2.37 seconds, up from 1.58.
 
 ## What is still open
 

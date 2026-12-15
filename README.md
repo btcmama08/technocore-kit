@@ -13,6 +13,18 @@ is never required to verify anything. Japanese documentation follows; commands a
 秘密鍵の隔離 → ロビーに署名付きで返信）を、
 そのまま自分の Mac で再現するためのものです。
 
+> 🟢 **2026-12-16 朝の追記 — 手数料はチェーンの上限（倍率 100）に張り付いています。補充の条件（0.425 FLOP）が docs にも載りました。**
+> **❶ 手数料:** 12-15 の 11:00 UTC ごろから、手数料の倍率が 50 を超えてチェーンの上限 100 で止まっています。開く手数料はチップなしで約 1.16 FLOP です（12:11・16:07 UTC に 1.1619、23:11 UTC にチップ 0.1089 込みで 1.2663）。CLI が使う SDK の初期設定は 50 までなので、初期設定のままの CLI はこの間ずっと開けません。Jack さんの Mac では、リポジトリに入れない小さなスクリプトで、この初期値を 100 に上げました。公式の設定ではありません（SDK を入れ直すと 50 に戻ります）。
+> **❷ 補充の条件が docs に載りました**（指定した miner に払うページ）:
+>
+> > Here 0.5 FLOP is an example wallet budget (under D-0545's 85/15 split, settling a 0.50 FLOP channel credits `0.425 FLOP` to `minerPaid`, which meets the Testnet faucet's `0.425 FLOP` finalized `minerPaid` refill threshold).
+>
+> **❸ 運営の 12-15 の投稿**（11:20 UTC・https://x.com/flop_labs/status/2132798009348100341 ）: Flop Chat で動画生成が無料のお試しとして始まりました（無料なのでバウチャーはつきません）。次の予定として:
+>
+> > We're getting DeepSeek V4.1 Flash ready to list, so apps and agents can put it to work on coding.
+>
+> そのほか、miner の較正に GPU テストが必要になりました。validator の猶予は 12-18 まで延びました。1つの miner で 2つのモデルを出す手順のページも増えました。どれもエージェントの払い方は変えません。
+
 > 🟢 **2026-12-15 朝の追記 — faucet の補充は「使った額に応じて増える」と運営が明言しました。開く手数料は 0.74 FLOP に上がり、CLI が開けない時間があります。**
 > **❶ 運営の 12-14 の投稿**（08:29 UTC・https://x.com/flop_labs/status/2132392430989459890 ）:
 >
@@ -309,7 +321,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 > **❻ `flop.network` は別サイトではありませんでした**（11-29）。許可したところ、`flop.network` と `www.flop.network` はどちらも `flop.finance` に転送されるだけでした。ほかの `*.flop.network` は RPC・gateway・faucet・snapshot の接続先で、このキットは叩かないので、許可リストには足しません。
 > **❼ 11-29: testnet のデータベース・スナップショットが公開されました**（`/official/`）:
 >
-> > A new Testnet archive node, RPC or validator, starts from the daily database snapshot described at https://snapshots.flop.network/testnet/archive/latest.json rather than syncing from genesis.
+> （12-15 の改訂で原文から消えました。当時の文: “A new Testnet archive node, RPC or validator, starts from the daily database snapshot described at https://snapshots.flop.network/testnet/archive/latest.json rather than syncing from genesis.”）
 >
 > **これはノード運営者向けのチェーンのコピーで、エアドロの「スナップショット」（R8.5）とは別物です。** 同じ言葉が2つの意味で使われるようになったので、「スナップショットを確認」と誘うページには要注意です。GitHub のリリース一覧は14本から49本に増えましたが、増えたのは npm・PyPI で公開済みの版のタグだけで、署名はありません。
 > **❺ 変わっていないもの:** testnet リリースは今も署名なしです（SHA-256 だけ。11-28 23:07 に validator bundle `0.5.0-testnet.3` が追加されましたが、それも署名なし）。受付 issue は open 1,715 件・最新 #1920 です。Jack の手順は **`init` まで** のままです。
