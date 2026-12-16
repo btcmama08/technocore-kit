@@ -5082,6 +5082,92 @@ about 0.0063 FLOP under the announced formula. The day's two refills brought 61 
 
 The average block time read about 2.37 seconds, up from 1.58.
 
+## 16 December: fees fall back from the cap, clients for runtime 1014057, and a broker guide
+
+*Recorded at the run of 16 December (23:06 UTC). Explorer figures were read between 23:11 and 23:15
+UTC.*
+
+**Fees came down during the day.** Opens paid about 1.16 FLOP without a tip until mid-afternoon
+UTC: 1.1619 FLOP at 10:54 and 1.1589 FLOP at 15:12. After that the fee fell steadily: 0.5329 FLOP at
+17:40, 0.1661 FLOP for a `forceOpen` at 20:30, 0.0445 FLOP at 22:46 and 0.0241 FLOP for a
+`forceOpen` at 23:11 UTC. The fall was gradual, which looks like load easing rather than a runtime
+change. A new guide in the network repository (below) now states the client-side ceiling that this
+document had read from the SDK code:
+
+> FLOP's published clients refuse to open a channel when the multiplier is above their own limit, 50x by default.
+
+Of 200 ordinary channels read at 23:11 UTC (all opened in the five minutes before), 68 had an
+escrow of 0.94 FLOP or less, and 6 of those were already paid. The day before, it was 12 of 199,
+none paid. The channel stream itself was very busy: about 3,000 opens in five minutes.
+
+**New clients for a runtime that is not live yet.** The CLI 0.12.2 and the TypeScript SDK 0.17.2
+were published on npm between 06:41 and 06:52 UTC, and the Python SDK 0.7.2 on PyPI at 06:58 UTC.
+The SDK reference page now names them:
+
+> Package baseline `2026-12-16-sdk-0.17.2-cli-0.12.2-py-0.7.2`, recorded 2026-12-16 against public registry metadata.
+
+Each SDK adds exactly one runtime to the versions it accepts, 1014057. The SDK readme says:
+
+> Candidate `1014057` includes evidence registration weights, producer rotation and cooperative credit. Versions `1014050` through `1014056` remain excluded.
+
+The CLI's changelog says the new release connects and signs on runtime 1014057 while keeping support
+for 1014049. No operator post announced a date. Read statically, SDK 0.16.1 (the version behind CLI
+0.11.1) accepts nothing above 1014049. When the chain switches, that client refuses to connect
+before it sends anything, so it fails safe. But a session that is already running at the switch can
+be cut off with its escrow locked, and refunding it also needs a client that can connect. The fix
+is the CLI 0.12.2 with SDK 0.17.2, which accepts both runtimes, so it can be installed before the
+switch. Its `session run` flags and JSON output are the same as in 0.11.1. Its default fee ceiling
+is still 50, and there is still no CLI setting to change it. One change helps slow miners: SDK
+0.17.2 waits up to 255 seconds for a text turn, instead of 60, when the channel has time left to
+close.
+
+**A guide for running your own broker.** The network repository added "Run a Testnet broker" and
+linked it from its README and from `networks/testnet.md`. A broker is a service that pays miners
+from its own wallet and serves users who hold only an API key:
+
+> Your users hold API keys that you issue. They need no wallet.
+
+> Use a new wallet: the broker must be the only thing that signs with it.
+
+The guide does not mention vouchers. It changes nothing for an agent that pays from its own wallet
+with the CLI. A wallet that the CLI already signs with must not also be given to a broker.
+
+**Other changes.** The explorer lists 16 models. The new one, a Qwen4 35B model, had its weights
+bound on chain but no miners and no admission yet. The docs page read in full today, "Agent accounts
+and spend control", describes on-chain spend limits and proxies. It is marked as a draft whitepaper
+and gives no commands, so nothing changes for now. On GitHub, open issues rose from 3,188 to 3,251
+(newest #3894), operator applications from 915 to 926, and releases from 84 to 87; the "Latest" label
+is still on `cli/v0.10.4`. The operator posted nothing on 16 December. For several hours that day the explorer's
+account endpoint answered 503 to most requests. Its block and channel lists kept working.
+
+**One wallet's day (16 December, UTC).** The automation on Jack's Mac was updated at about 10:35
+UTC, outside this repository. A run no longer waits forever for a session CLI that does not exit, and the
+fee reserve now covers an open and a refund at the cap.
+
+- 04:41: the channel opened at 16:07 the day before was refunded by `timeout` (12 FLOP).
+- 05:28: open, escrow 12 FLOP; no turn served; refunded by the CLI's own `timeout` at 06:05.
+- 06:52: open, escrow 12 FLOP; settled at 07:20 (45,011 G_n).
+- 09:01: open, escrow 12 FLOP; refunded at 09:40.
+- 12:13: open, escrow 12 FLOP; settled at 12:17 (39,946 G_n).
+- 13:42: open, escrow 12 FLOP; refunded at 14:19.
+- 15:12: open at the cap (fee 1.159 FLOP), escrow 7.37 FLOP; settled at 15:29 (45,011 G_n).
+
+The three refunded sessions all used the same 14B model, from different miners. Each cost an open
+fee and a refund fee: at the cap about 1.16 and 1.28 FLOP. The three settled sessions processed
+129,968 G_n, about 0.0026 FLOP at the fixed price. No faucet refill arrived on 16 December. The last
+was at 14:55 UTC the day before. At 23:12 UTC the wallet held 31.47 FLOP.
+
+| Explorer figure | 15 Dec, 23:11 UTC | 16 Dec, 23:11 UTC |
+| --- | --- | --- |
+| Accounts | 3,674,209 | 4,764,281 |
+| Settled channels | 4,648,561 | 5,344,536 |
+| Agents with settled spend | 1,397,247 | 1,457,473 |
+| Total settled spend | 76,276,629 FLOP | 98,570,073 FLOP |
+| Registered miners | 18,113 | 18,232 |
+| Active validators | 241 | 241 |
+
+The average block time read about 2.21 seconds.
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:
