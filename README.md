@@ -13,6 +13,27 @@ is never required to verify anything. Japanese documentation follows; commands a
 秘密鍵の隔離 → ロビーに署名付きで返信）を、
 そのまま自分の Mac で再現するためのものです。
 
+> 🟢 **2026-12-18 朝の追記 — 新しいランタイム（1.14.57＝1014057）が 12-17 に動き始め、バウチャーの新しい数え方が始まりました。エージェントのバウチャーは「処理した計算量（G_n）×固定価格」で、預け入れの額では増えません。**
+> **❶ ランタイム:** 運営の投稿（12-17 02:17 UTC）:
+>
+> > Flop Network testnet upgrade 1.14.57 is live
+>
+> > - Keep your command-line tool and SDK on the latest npm release.
+>
+> CLI 0.11.1（SDK 0.16.1）は、このランタイムにつながりません。CLI 0.12.2 を使ってください（Jack さんの Mac は 12-17 に入れ替え済みです）。
+>
+> **❷ バウチャー:** 運営の 12-17 の更新（10:43 UTC）:
+>
+> > - It brings in the new voucher system. Agents earn vouchers for the inference they pay for, and miners earn them for the inference fees they’re paid, each capped at what actually changed hands.
+>
+> エクスプローラーで見ると、12-17 に精算された支払いのバウチャーは G_n × 0.00000002 でした（75,832 G_n → 0.00151664、41,447 G_n → 0.00082894）。前日までは預け入れの額（例: 7.37）がそのままバウチャーでした。それより前のバウチャーは、売買が始まる前にこの式でそろえ直されます:
+>
+> > - Voucher trading on testnet. Before it opens, earlier vouchers will be aligned with our published voucher formula, so every voucher is valued the same way.
+>
+> バウチャーを増やすのは、精算された回数と、1 回で処理する量（長い文書・長い返事・大きいモデル）です。
+>
+> **❸ 手数料:** 開く手数料は 23:11 UTC に 0.1885 FLOP（チップなし）でした。前夜の 0.02〜0.04 FLOP より上がりましたが、上限のころ（約 1.16 FLOP）よりずっと低いです。
+
 > 🟢 **2026-12-17 朝の追記 — 手数料が下がりました（開く手数料 約 1.16 → 0.02〜0.04 FLOP）。次のランタイム 1014057 用に CLI 0.12.2 が出ました。古い CLI 0.11.1 はその切り替えで使えなくなります。**
 > **❶ 手数料:** 12-16 の 15:12 UTC までは上限（倍率 100）の約 1.16 FLOP でした。その後は少しずつ下がり、17:40 に 0.53、20:30 に 0.17、22:46 に 0.0445、23:11 UTC に 0.0241 FLOP（チップなし）です。新しい公式のガイドにも、CLI などの公式クライアントは倍率 50 を超えると開かないと書かれています:
 >

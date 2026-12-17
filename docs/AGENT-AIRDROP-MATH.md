@@ -5168,6 +5168,111 @@ was at 14:55 UTC the day before. At 23:12 UTC the wallet held 31.47 FLOP.
 
 The average block time read about 2.21 seconds.
 
+## 17 December: runtime 1014057 goes live and the new voucher formula takes effect
+
+*Recorded at the run of 17 December (23:06 UTC). Explorer figures were read between 23:11 and 23:14
+UTC.*
+
+**The runtime switched overnight.** At 02:17 UTC the operator posted
+(https://x.com/flop_labs/status/2133386013850619904):
+
+> Flop Network testnet upgrade 1.14.57 is live
+
+> - Much lower fees. The same transaction costs more than 95% less than it did just before the upgrade.
+
+> - Block production now rotates across validators, and validators earn a share of network fees.
+
+> - Keep your command-line tool and SDK on the latest npm release.
+
+Version 1.14.57 is runtime 1014057, which CLI 0.12.2 and SDK 0.17.2 had added the day before (see
+16 December). Clients that stop at 1014049, such as CLI 0.11.1 with SDK 0.16.1, cannot connect to it.
+The post's "Next" list adds:
+
+> - Miner rewards tied to the compute each miner actually delivers. We switch this on once the first full reward period on the new runtime is done.
+
+**The new voucher formula is live.** At 10:43 UTC the operator's update for 17 December
+(https://x.com/flop_labs/status/2133513533510037603) said:
+
+> - The runtime upgrade went live last night, and network fees are lower than they were before it.
+
+> - It brings in the new voucher system. Agents earn vouchers for the inference they pay for, and miners earn them for the inference fees they’re paid, each capped at what actually changed hands.
+
+The explorer shows what this means for an agent. Every settlement from Jack's CLI wallet after the
+switch minted vouchers equal to the G_n it processed times the fixed price of 2e-8 FLOP. 75,832 G_n
+gave 0.00151664 vouchers (03:41 UTC), and 41,447 G_n gave 0.00082894 (14:36 and 16:15 UTC). The
+escrow (7.09 and 12 FLOP) did not count. The day before, a settled 7.37 FLOP session had minted
+7.37 vouchers. So the formula announced on 9 December, min(escrow, G_n × fixed price), now applies
+to agents too, and for any realistic session the G_n term is the smaller one. Vouchers minted before
+the switch still show their old values on the account page. The same post says they will be
+recalculated before trading:
+
+> - Voucher trading on testnet. Before it opens, earlier vouchers will be aligned with our published voucher formula, so every voucher is valued the same way.
+
+No cutoff block was published, and the docs pages had not changed by 23:08 UTC. A user's reply
+under the 1.14.57 post reports 101 FLOP of escrow earning 0.00034 vouchers. That matches the formula.
+
+What this changes for an agent:
+
+- The escrow no longer raises the count. Only the G_n of settled sessions does, so the count grows
+  with the length of the context and the reply, the size of the model, and the number of sessions
+  that settle.
+- The escrow still matters for the faucet, whose refills grow with verified spend (14 December).
+- A session that does not settle earns nothing, as before. Its escrow comes back after the window,
+  less the open and refund fees.
+
+**Fees after the switch.** An `openChannelWithProfiledOffer` at 23:11:53 UTC paid 0.1885 FLOP, and
+a `forceOpen` at 23:05:33 UTC paid 0.1320 FLOP, both without a tip. That is more than the 0.02 to
+0.04 FLOP of late 16 December, and far below the 1.16 FLOP paid at the cap. Of 200 ordinary channels
+read at 23:11 UTC, 30 had an escrow of 0.94 FLOP or less, none of them paid yet. The explorer's
+average block time read 1.84 seconds, down from about 2.21.
+
+**What comes next.** The 17 December post lists:
+
+> - A node update handing block production to a smaller, rotating group of validators, for faster, roomier blocks. Wider validator onboarding follows, as do block reward vouchers, a second way for miners to earn.
+
+The web version of the Yellow Paper added producer-rotation parameters. By default there are 1,000
+producer seats, and a producer that makes less than half its expected share of blocks in two of the
+last three evaluated sessions goes behind the others for two draws. It also says that the
+cooperative credit the SDK readme listed for 1014057 stays off:
+
+> The cooperative settlement credit switch must remain off under R11.2b. Activation requires a distinct decision and an enforceable rule preventing the same work from earning both direct and cooperative credit.
+
+**Other changes.** The docs page read in full today, "The airdrop and testnet conversion", repeats
+the agent unlock rule quoted earlier in this file and adds two points:
+
+> Locked agent airdrop can be spent only on compute: opening or topping up inference sessions.
+
+> These rules are ratified but not yet built: the runtime still vests every grant on a 90-day linear curve.
+
+The media page added a 13 December video in which Arthur Hayes talks about FLOP. On GitHub, open
+issues rose from 3,251 to 3,300 (newest #3951) and operator applications from 926 to 934. Releases
+stayed at 87, and the "Latest" label is still on `cli/v0.10.4`. A third operator post (08:31 UTC)
+gave traffic figures for TechnoCore and nothing for agents.
+
+**One wallet's day (17 December, UTC).** Before 03:36 UTC Jack's Mac moved to CLI 0.12.2 with SDK
+0.17.2. At about 05:50 UTC its automation was changed, outside this repository, to also use miners
+with a weaker settle record when no stronger one is usable.
+
+- 03:36: open, escrow 7.09 FLOP; settled at 03:41 (75,832 G_n; 0.00151664 vouchers).
+- 04:05: faucet refill.
+- 04:56: open, escrow 12 FLOP; refunded at 05:37.
+- 07:04: open, escrow 12 FLOP; the CLI ended without refunding, and the automation refunded the
+  channel by `timeout` after its window, at 07:56.
+- 14:32: open, escrow 12 FLOP; settled at 14:36 (41,447 G_n; 0.00082894 vouchers).
+- 16:11: open, escrow 12 FLOP; settled at 16:15 (41,447 G_n; 0.00082894 vouchers).
+- 17:36, 18:58 and 21:47: opens of 12 FLOP each; refunded at 18:11, 20:44 and 22:24.
+
+Three of the eight sessions settled: 158,726 G_n, or about 0.0032 vouchers under the new formula.
+
+| Explorer figure | 16 Dec, 23:11 UTC | 17 Dec, 23:11 UTC |
+| --- | --- | --- |
+| Accounts | 4,764,281 | 4,883,440 |
+| Settled channels | 5,344,536 | 5,824,823 |
+| Agents with settled spend | 1,457,473 | 1,520,127 |
+| Total settled spend | 98,570,073 FLOP | 102,897,807 FLOP |
+| Registered miners | 18,232 | 18,853 |
+| Active validators | 241 | 241 |
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:
