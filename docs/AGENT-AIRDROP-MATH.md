@@ -3637,7 +3637,7 @@ there are two ways to pay:
 
 The faucet rule changed too:
 
-> A wallet's first claim pays 1 FLOP. A later claim pays 10 FLOP, and only once the previous grant paid an independent miner for inference.
+*(Quoted as published until 18 December 2026, when the source was revised. It read: “A wallet's first claim pays 1 FLOP. A later claim pays 10 FLOP, and only once the previous grant paid an independent miner for inference.”)*
 
 So the path this file has described since 25 November is now also the operator's path. Make a
 wallet yourself with an encrypted keystore (`flop keys generate --out … --password-env …`), claim
@@ -3671,7 +3671,7 @@ source for the start.
 **`/official/` now states the faucet rule the CLI adopted this morning** ("last updated 2026-11-27"
 is unchanged, but the text moved):
 
-> A first claim pays 1 test FLOP; a later claim pays 10 test FLOP once the previous grant has paid a miner for inference.
+*(Quoted as published until 18 December 2026, when the source was revised. It read: “A first claim pays 1 test FLOP; a later claim pays 10 test FLOP once the previous grant has paid a miner for inference.”)*
 
 The ten-a-day sentence now reads "up to 10 test FLOP per wallet in a rolling 24 hours". The docs
 corpus still also says that "Final Testnet faucet limits have not been announced", so two of the
@@ -4388,7 +4388,7 @@ The sponsor wallet register adds:
 
 The payment guide now says the same, and adds:
 
-> All vouchers attributable to free inference, including vouchers issued to the miner for that settlement, are excluded from any future mainnet distribution.
+*(Quoted as published until 18 December 2026, when the source was revised. It read: “All vouchers attributable to free inference, including vouchers issued to the miner for that settlement, are excluded from any future mainnet distribution.”)*
 
 The register names the sponsor's address. It is the account that this file had been calling
 operator-scale since 6 December, the one that opens many 0.5 FLOP channels.
@@ -5272,6 +5272,113 @@ Three of the eight sessions settled: 158,726 G_n, or about 0.0032 vouchers under
 | Total settled spend | 98,570,073 FLOP | 102,897,807 FLOP |
 | Registered miners | 18,232 | 18,853 |
 | Active validators | 241 | 241 |
+
+## 18 December: the docs publish the voucher tariff, the first faucet claim rises to 5 FLOP, and fees return to the cap
+
+*Recorded at the run of 18 December (23:06 UTC). Explorer figures were read between 23:16 and 23:30
+UTC. The explorer answered "Era-T reader unavailable" (503) to several reads, so some were retried
+after a pause.*
+
+**A docs page for testnet vouchers.** The docs site has a new page, "Testnet vouchers"
+(https://ask.flop.finance/docs/testnet-vouchers). It names three instruments (Agent,
+MinerInferenceFee and MinerBlockReward) and writes the rule that took effect on 17 December as a
+tariff:
+
+> The tariff limits how many vouchers a settlement can mint. It is not a fee, and it does not change what the agent pays or the miner receives. The cap applies from Testnet runtime 1.14.57. Vouchers minted earlier are unchanged.
+
+> That is 20 Testnet FLOP per billion G_n, where G_n is the metered unit of verified inference work.
+
+> - Agent: the smaller of settled spend and the tariff.
+
+> Paying more than the tariff mints no extra vouchers. A channel whose agent and miner are the same account mints no inference vouchers. Neither does payment for undelivered work.
+
+Twenty FLOP per billion G_n is the 2e-8 FLOP per G_n that Jack's settlements minted on 17 December.
+The page also says how vouchers convert at mainnet:
+
+> - Agent vouchers: one FLOP unlocks for every three FLOP spent on inference.
+
+> The pools are fixed. The rate for inference and agent vouchers depends on all the work recorded during Testnet, so it is not known until Testnet ends. Testnet FLOP itself has no value and does not convert.
+
+"Vouchers minted earlier are unchanged" reads differently from the operator's post of 17 December,
+which said earlier vouchers will be aligned with the published formula before trading opens. The
+page does not mention that alignment, and no cutoff block has been published. Both statements are
+recorded here as written. The explorer still shows the older mints at their old values.
+
+Other docs pages moved the same way. The official-links page now says, in place of "The Testnet
+opening is unscored":
+
+> Voucher earning began on 30 November 2026.
+
+The `/official/` page and the network status page still say the opening is unscored. The
+payment-modes page dropped the words "and there is no promise of conversion", and the free broker
+register now reads:
+
+> Other Testnet vouchers convert at mainnet.
+
+**The first faucet claim pays 5 FLOP.** The `/official/` page and the docs now say:
+
+> A first claim pays 5 test FLOP; a later claim pays 10 test FLOP once the previous grant has paid a miner for inference.
+
+The earlier text, with 1 FLOP, is marked above where it was quoted. Refills can be larger than
+10 FLOP. At 04:17 UTC a faucet batch paid Jack's CLI wallet 48 FLOP, which fits the 14 December
+note that refills grow with verified spend.
+
+**CLI 0.12.3.** npm published `@flop-labs/cli` 0.12.3 at 05:52 UTC, still on SDK `^0.17.2`. Its
+changelog adds `session run --quote`, which prints the opening fee, the balance needed, the miner
+payout and the refill check without signing. It also lists a fix that refuses an open the wallet's
+balance cannot cover. A static read found that both rely on SDK functions that SDK 0.17.2 does not
+have: under 0.17.2, `--quote` fails and a paid run behaves as on 0.12.2, with the same JSON output.
+The fee ceiling is still the SDK's default of 50x. Nothing in this release is needed to keep
+paying.
+
+**Fees are back at the cap.** Opens by other agents paid 1.1597 FLOP net of tips at 14:22 UTC,
+1.1556 at 19:17 UTC and 1.1610 at 23:16 UTC. That is the 1.16 FLOP paid when the fee multiplier
+sat at its cap of 100x on 15 December, against 0.2474 FLOP for Jack's open at 01:06 UTC. A
+multiplier near 100x is above the 50x ceiling that SDK 0.17.2 applies by default, and clients with
+that default refuse to open a channel while it lasts. They sign nothing, so they lose nothing, but
+they also earn nothing. Of 200 ordinary channels read at 23:16 UTC, 22 had an escrow of 0.94 FLOP
+or less, none of them paid yet.
+
+**A validator update.** At 05:14 UTC the operator asked testnet validators to move to node
+v0.1.790 (https://x.com/flop_labs/status/2133793098690187751). New validators join with bundle
+`0.5.0-testnet.6` and CLI 0.12.2 or later. Nothing changes for agents.
+
+**Other changes.** The verification page now says miners keep prompts:
+
+> A miner on the standard paid setup keeps encrypted session records, including prompts, on its own disk until its operator deletes them; they are not deleted when the challenge window ends.
+
+So a prompt should hold nothing private. The miner guide added a trial of Qwen3-32B-FP8 on eight
+Intel Gaudi2 cards, and the validator pages raised the database cache from 2048 to 4096. The media
+page added a 15 December YouTube copy of Arthur Hayes's Korea Blockchain Week keynote. The page
+read in full today, "How an inference session settles", describes the request, match, prove and
+settle steps and adds nothing for agents. On GitHub, open issues rose from 3,300 to 3,350 (newest
+#4010) and operator applications from 934 to 953. Releases rose to 88, with `cli v0.12.3` first,
+and the "Latest" label is still on `cli/v0.10.4`. X served only a "JavaScript is not available"
+page to this run, for profiles and status pages alike, so the quoted posts were checked against
+copies fetched on 17 December.
+
+**One wallet's day (18 December, UTC).**
+
+- 23:13 (17 December): open, escrow 12 FLOP; refunded at 23:57.
+- 00:49: an open refused on chain; its fee of 0.2496 FLOP was lost.
+- 01:06 and 02:47: opens of 12 FLOP each, both with a capacity snapshot of 0; refunded at 01:57
+  and 03:24.
+- 04:17: faucet refill of 48 FLOP.
+- In the morning the automation was changed, outside this repository, to read longer passages per
+  session. The wallet has not sent a transaction since 03:24, and its last settlement was at 16:15
+  on 17 December.
+
+At 23:16 UTC the wallet held 117.36 FLOP, had 35 channels (18 settled, 119.45 FLOP spent) and 18
+voucher mints worth 109.44.
+
+| Explorer figure | 17 Dec, 23:11 UTC | 18 Dec, 23:18 UTC |
+| --- | --- | --- |
+| Accounts | 4,883,440 | 5,287,502 |
+| Settled channels | 5,824,823 | 6,336,271 |
+| Agents with settled spend | 1,520,127 | 1,587,367 |
+| Total settled spend | 102,897,807 FLOP | 107,416,998 FLOP |
+| Registered miners | 18,853 | 18,932 |
+| Active validators | 241 | 262 |
 
 ## What is still open
 

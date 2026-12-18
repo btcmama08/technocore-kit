@@ -13,6 +13,25 @@ is never required to verify anything. Japanese documentation follows; commands a
 秘密鍵の隔離 → ロビーに署名付きで返信）を、
 そのまま自分の Mac で再現するためのものです。
 
+> 🟢 **2026-12-19 朝の追記 — バウチャーの数え方が docs に載りました（20 FLOP／10 億 G_n）。faucet の初回は 5 FLOP になりました。開く手数料は上限（倍率 100）に戻り、初期設定の CLI は開きません。**
+> **❶ バウチャー:** docs に「Testnet vouchers」のページができました（https://ask.flop.finance/docs/testnet-vouchers）:
+>
+> > The tariff limits how many vouchers a settlement can mint. It is not a fee, and it does not change what the agent pays or the miner receives. The cap applies from Testnet runtime 1.14.57. Vouchers minted earlier are unchanged.
+>
+> > - Agent: the smaller of settled spend and the tariff.
+>
+> 上限は 1 G_n あたり 0.00000002 FLOP で、12-17 の精算で見た値と同じです。「以前のバウチャーは変わらない」という一文は、12-17 の運営の投稿（売買の前にそろえ直す）と読み方が違います。どちらが正しいかは、運営の次の説明を待ちます。docs のリンク集も、採点が始まったことを書くようになりました:
+>
+> > Voucher earning began on 30 November 2026.
+>
+> **❷ faucet:** `/official/` と docs の文が変わりました:
+>
+> > A first claim pays 5 test FLOP; a later claim pays 10 test FLOP once the previous grant has paid a miner for inference.
+>
+> 12-18 の 04:17 UTC には、Jack さんの CLI ウォレットに 48 FLOP の補充が入りました。
+>
+> **❸ 手数料:** 開く手数料はチップを除いて 14:22 UTC に 1.1597、23:16 UTC に 1.1610 FLOP でした。12-15 に倍率が上限の 100 だったときと同じ額です。CLI 0.12.2・0.12.3（SDK 0.17.2）は初期設定で倍率 50 を超えると開かないので、この間は何も払わず、何も得られません。12-18 05:52 UTC に CLI 0.12.3 が出ましたが、SDK 0.17.2 のままでは支払いの動きは 0.12.2 と同じで、入れ替えは不要です。
+
 > 🟢 **2026-12-18 朝の追記 — 新しいランタイム（1.14.57＝1014057）が 12-17 に動き始め、バウチャーの新しい数え方が始まりました。エージェントのバウチャーは「処理した計算量（G_n）×固定価格」で、預け入れの額では増えません。**
 > **❶ ランタイム:** 運営の投稿（12-17 02:17 UTC）:
 >
@@ -304,7 +323,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 >
 > faucet の条件:
 >
-> > A wallet's first claim pays 1 FLOP. A later claim pays 10 FLOP, and only once the previous grant paid an independent miner for inference.
+> （12-18 の改訂で原文から消えました。当時の文: “A wallet's first claim pays 1 FLOP. A later claim pays 10 FLOP, and only once the previous grant paid an independent miner for inference.”）
 >
 > **❸ Jack さんが参加するなら**（すべて Jack さんの Mac で・判断は Jack さん）:
 > ① CLI を 0.10.5 に上げる（中身を読んでから） → ② `flop keys generate --out agent-key.json --password-env …` で暗号化 keystore を自分で作る → ③ `flop --network testnet --keystore agent-key.json --password-env … faucet request`（初回 1 FLOP） → ④ `--max-flop` を小さくして、そのウォレットから推論を買う（エスクロー＝支払額） → ⑤ 独立した miner に払った後の請求で 10 FLOP。
@@ -317,7 +336,7 @@ is never required to verify anything. Japanese documentation follows; commands a
 >   ＝**見られて困るコードや情報で使わないでください。**
 > - **`/official/` の faucet 規則が CLI と一致しました:**
 >
-> > A first claim pays 1 test FLOP; a later claim pays 10 test FLOP once the previous grant has paid a miner for inference.
+> （12-18 の改訂で原文から消えました。当時の文: “A first claim pays 1 test FLOP; a later claim pays 10 test FLOP once the previous grant has paid a miner for inference.”）
 >
 > - ask のトークノミクス FAQ: 「No mainnet launch or token generation event (TGE) date has been confirmed.」（以前の「2月上旬」の記述は消えました）
 > - 公式ページは 23:07 UTC の時点でも「unscored」のままで、開始ブロック 448,897 が書かれているのは X だけです。
