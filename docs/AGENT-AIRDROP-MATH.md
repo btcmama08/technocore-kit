@@ -5383,7 +5383,9 @@ voucher mints worth 109.44.
 ## 19 December: fees stay at the cap, and larger sessions settle at about 250,000 G_n each
 
 *Recorded at the run of 19 December (23:06 UTC). The explorer answered "Era-T reader unavailable"
-(503) to its network totals for the whole run, so this section has no totals table. X served only
+(503) to its settled-spend totals for the whole run, so this section has no totals table. Its
+general figures came back at 23:19 UTC: 5,904,000 accounts, 23,706 registered miners, 349 active
+validators and an average block time of 1.16 seconds. X served only
 its "JavaScript is not available" page, for profiles and status pages alike, and its embed
 timeline answered "Rate limit exceeded", so no new operator post could be read. The quoted posts
 were checked against copies fetched on 17 December.*
