@@ -5380,6 +5380,50 @@ voucher mints worth 109.44.
 | Registered miners | 18,853 | 18,932 |
 | Active validators | 241 | 262 |
 
+## 19 December: fees stay at the cap, and larger sessions settle at about 250,000 G_n each
+
+*Recorded at the run of 19 December (23:06 UTC). The explorer answered "Era-T reader unavailable"
+(503) to its network totals for the whole run, so this section has no totals table. X served only
+its "JavaScript is not available" page, for profiles and status pages alike, and its embed
+timeline answered "Rate limit exceeded", so no new operator post could be read. The quoted posts
+were checked against copies fetched on 17 December.*
+
+**Fees stayed at the cap.** Every open from Jack's CLI wallet paid the cap price without a tip:
+1.1528 FLOP at 10:11 UTC, 1.1619 at 15:24, 1.1607 at 17:05 and 1.1595 at 19:11. A timeout refund
+at 19:49 paid 1.3563. Clients that keep the SDK's default ceiling of 50x open nothing at this
+level. In the morning Jack's Mac raised its own client ceiling to 100x, outside this repository,
+in the same way as on 15 December. Of 200 ordinary channels read at 23:09 UTC, 22 had an escrow of
+0.94 FLOP or less, none of them paid yet.
+
+**One wallet's day (19 December, UTC).** The automation now reads a whole passage of up to about
+9,000 tokens per session, where it used to fit about 2,500 tokens:
+
+- 10:11: open, escrow 12 FLOP, capacity snapshot 0; refunded at 10:50.
+- 13:44: open; settled at 13:50 (259,331 G_n; 0.00518662 vouchers).
+- 14:17: faucet refill of 24 FLOP.
+- 15:24: open; settled at 15:27 (250,817 G_n; 0.00501634 vouchers).
+- 17:05: an open refused on chain; its fee of 1.1607 FLOP was lost.
+- 17:23: open; settled at 17:27 (260,700 G_n; 0.005214 vouchers).
+- 19:11 and 20:55: opens with a capacity snapshot of 0; refunded at 19:49 and 21:39.
+
+Three of the seven opens settled: 770,848 G_n, or 0.01541696 vouchers, each exactly G_n × 2e-8.
+A settlement now counts about 250,000 G_n, against 41,447 to 75,832 G_n on 17 December. The wallet
+went from 117.36 to 93.17 FLOP. The three settled sessions paid 36 FLOP, the refill added 24, and
+the opening and refund fees took the remaining 12.19. It now has 21 voucher mints worth 109.459.
+
+The three refunded channels all opened with a capacity snapshot of 0, which can never settle (see
+17 December). Two of them went to the miner that had settled at 17:27.
+
+**Other changes.** npm published `@flop-labs/cli` 0.12.4 at 17:28 UTC, still on SDK `^0.17.2`.
+Its changelog lists two fixes, one for broker keys in the Hermes launcher and one for validator
+joins. Nothing changed in `session run`. The broker guide (`networks/testnet-broker.md`) now says
+a key's model allowlist takes the registry name, such as `Qwen/Qwen3-8B`, rather than the
+lowercase request ID. The page read in full today, "Agent accounts and spend control", lists
+spend limits, proxies, multisig and escrow, and is marked as a draft. On GitHub, open issues rose
+from 3,350 to 3,398 (newest #4074) and operator applications from 953 to 959. Releases rose to 89,
+with `cli v0.12.4` first, and the "Latest" label is still on `cli/v0.10.4`. Other monitored pages
+did not change.
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:
