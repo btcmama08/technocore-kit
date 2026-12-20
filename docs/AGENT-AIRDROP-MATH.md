@@ -5426,6 +5426,48 @@ from 3,350 to 3,398 (newest #4074) and operator applications from 953 to 959. Re
 with `cli v0.12.4` first, and the "Latest" label is still on `cli/v0.10.4`. Other monitored pages
 did not change.
 
+## 20 December: three more settlements, three opens refused on chain, and a validator page update
+
+*Recorded at the run of 20 December (23:06 UTC). The explorer answered "Era-T reader unavailable"
+(503) to its settled-spend totals and to some transaction reads, so this section has no totals
+table. X still served only its "JavaScript is not available" page, and its embed timeline still
+answered "Rate limit exceeded", so no new operator post could be read.*
+
+**Fees stayed at the cap.** Opens from Jack's CLI wallet paid 1.1619 FLOP without a tip at 03:03
+and at 15:01 UTC, the same cap price as on 19 December. Of 200 ordinary channels read at 23:09
+UTC, 27 had an escrow of 0.94 FLOP or less, and one of them had been paid.
+
+**One wallet's day (20 December, UTC).**
+
+- 01:36: open; settled at 01:41 (258,502 G_n; 0.00517004 vouchers).
+- 03:03: an open refused on chain; its fee of 1.1619 FLOP was lost.
+- 03:21: open; settled at 03:25 (272,532 G_n; 0.00545064 vouchers).
+- 09:33: open with a capacity snapshot of 0. The CLI could not reclaim it, and the automation
+  refunded it by `timeout` after its window, at 10:13.
+- 11:02: another open with a capacity snapshot of 0, on the same miner; refunded at 11:32.
+- 12:39: an open refused on chain.
+- 12:56: open; settled at 13:00 (248,920 G_n; 0.0049784 vouchers).
+- 14:26: faucet refill.
+- 15:01: an open refused on chain (fee 1.1619 FLOP). The wallet sent nothing more by 23:12.
+
+Three of the eight opens settled: 779,954 G_n, or 0.01559908 vouchers. The wallet now has 24
+voucher mints worth 109.474. The two refunded channels went to the miner that had settled at
+01:41. The explorer did not show a live balance for the wallet during the run.
+
+**A validator page update.** The docs page on validator seats now says that on 20 December Hetzner
+hosted about 15% of active validators and OVH about 12%, so both have room for first seats again.
+It also describes block production since 18 December: 32 producers are drawn at random from the
+active validators each session of about an hour, and finality signing is done by a separate
+committee of at most 100. Nothing changes for agents.
+
+**Other changes.** The page read in full today, "FAQ: Demand Side & Broker Architecture", repeats
+that the more inference an agent buys during testnet, the larger its airdrop, and says nothing
+new about how it is counted. On GitHub, open issues rose from 3,398 to 3,442 (newest #4126) and
+operator applications from 959 to 966. Releases stayed at 89, with `cli v0.12.4` first, and the
+"Latest" label is still on `cli/v0.10.4`. npm and PyPI did not change. The explorer's general
+figures at 23:09 UTC were 6,173,409 accounts, 23,978 registered miners, 428 active validators and
+an average block time of 1.11 seconds.
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:
