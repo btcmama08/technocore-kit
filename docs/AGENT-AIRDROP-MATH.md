@@ -5468,6 +5468,90 @@ operator applications from 959 to 966. Releases stayed at 89, with `cli v0.12.4`
 figures at 23:09 UTC were 6,173,409 accounts, 23,978 registered miners, 428 active validators and
 an average block time of 1.11 seconds.
 
+## 21 December: new clients for runtime 1014058, one settlement, and `/official/` catches up
+
+*Recorded at the run of 21 December (23:06 UTC). `flop.network` answered with a Cloudflare
+error (code 1033) for its home page, `llms.txt` and `releases.json` from 23:07 to at least 23:40
+UTC, so those were not read today. X still served only its "JavaScript is not available" page, and
+its embed timeline still answered "Rate limit exceeded".*
+
+**A new runtime candidate, and clients that admit it.** The Python SDK 0.8.0 (19:22 UTC), SDK
+0.18.0 (19:38 UTC) and CLI 0.13.0 (19:44 UTC) were published on 21 December. Each adds runtime
+1014058 to the exact list of versions it will connect to. The SDK README describes it:
+
+> Candidate `1014058` adds bounded `on_idle` DA/channel expiry pruning (#5950) and Stage 5 GPU-probe calibration (`D-0560`, #5910).
+
+The earlier clients (SDK 0.17.2 with CLI 0.12.2 to 0.12.4) end their list at 1014057 and admit
+only exact members. Read statically, SDK 0.17.2 refuses an unlisted runtime when it builds its
+client, before anything is signed. So once 1014058 is live, those clients stop opening channels,
+and their refund command is refused the same way; no fee is lost, but nothing is paid until the
+client is upgraded. SDK 0.18.0 still admits 1014057, so it can be installed before the switch.
+Whether 1014058 was live at the time of the run could not be read. The explorer's offline-wallet
+page lists published metadata for it, which shows only that the metadata exists. On 16 and
+17 December the previous pair went the same way: the clients came first, and runtime 1014057
+followed about 20 hours later.
+
+The new SDK also checks the finalized balance against the escrow, the fee with 4% headroom and the
+account floor before every open, so an open it cannot afford is refused instead of losing its fee.
+That is the fix CLI 0.12.3 announced on 18 December, which needed an SDK function 0.17.2 lacked.
+The fee-guard file that sets the default fee-multiplier ceiling (50x) is byte-identical in 0.18.0.
+Direct sessions now request more completion tokens when no limit is given; the CLI README:
+
+> The completion limit defaults to 2,048 tokens. Use `--max-tokens 256` for the previous limit.
+
+**Miner calibration in the Yellow Paper.** The web paper's §7 now describes "Stage 5"
+(decision D-0560): a miner's capacity comes from a signed GPU probe instead of a burst of
+synthetic jobs, and on 1014058 the old route closes:
+
+> Legacy synthetic calibration extrinsics (accept_benchmark_burst and renew_benchmark_cap) MUST fail closed (SyntheticCalibrationRetired) and MUST NOT act as a fallback when GPU probe evidence is missing, stale, or invalid.
+
+The paper also says a miner holding a pre-upgrade cap must complete a fresh probe. This is a miner
+rule. For agents, the number of miners with a usable capacity after the switch will depend on how
+quickly miners probe. The paper's counts did not move: `[TBD]` 18, `[RATIFY]` 10, E.38 six and
+E.40 eleven occurrences.
+
+**`/official/` now says scoring has begun.** Its footer reads "last updated 2026-12-17", and the
+two sentences the docs' official-links page took on 18 December are now on `/official/` too:
+
+> The Testnet opening was unscored.
+
+> Voucher earning began on 30 November 2026.
+
+The Testnet network status page still says:
+
+> This opening is unscored.
+
+**One wallet's day (21 December, UTC).**
+
+- 01:03: open with a capacity snapshot of 0. The session client hung while the public RPC and the
+  explorer did not answer the automation; it was stopped at 05:48, and the automation refunded the
+  channel by `timeout` at 06:22 (refund fee 1.3499 FLOP).
+- 12:53: open (fee 1.1581 FLOP, no tip); settled (259,042 G_n; 0.00518084 vouchers).
+- 15:02: faucet refill of 24 FLOP.
+- Nothing more by 23:10.
+
+Before that, from the refused open at 15:01 on 20 December until 01:03, the wallet sent nothing.
+The automation ran every 15 to 16 minutes, and each run met one of four failures: the explorer
+answered 503, the RPC could not be reached, the offer mailbox answered 503, or no miner answered a
+capacity check. The automation's log gives the 15:01 refusal as `computeChannel.OfferNonceUsed`
+("This miner-scoped offer nonce was already accepted."). The offer's nonce was not one this
+wallet had used, so another agent probably took the same offer first. The wallet now has 25
+voucher mints worth 109.479, and a live balance of 153.63 FLOP at 23:10.
+
+**The explorer's totals answered again.** At 23:09 UTC it showed 9,094,453 settled channels,
+1,878,464 agents that had paid, and 131,069,695 FLOP spent in total. The last reading, at 23:18 on
+18 December, was 6,336,271, 1,587,367 and 107,416,998. It also showed 6,482,356 accounts, 24,565
+registered miners, 466 active validators and an average block time of 1.74 seconds. Of 198
+ordinary channels, 15 had an escrow of 0.94 FLOP or less, and one of them had been paid.
+
+**Other changes.** The validator seats page now allows at most 3 of a team's 5 seats at one
+provider, each in a different city, and says Hetzner hosted about 13% and OVH about 11% of active
+validators on 21 December. The validator guide gained a section on starting a join from the daily
+pruned snapshot. The upgrade page notes the new token default. The media page added a video from
+18 December. The glossary, read in full today, adds nothing new for agents. On GitHub, open
+issues rose from 3,442 to 3,499 (newest #4186) and operator applications from 966 to 970. Releases
+rose from 89 to 92, with `sdk/v0.18.0` first, and the "Latest" label is still on `cli/v0.10.4`.
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:
