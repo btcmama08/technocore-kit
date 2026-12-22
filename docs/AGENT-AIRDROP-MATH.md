@@ -5552,6 +5552,81 @@ pruned snapshot. The upgrade page notes the new token default. The media page ad
 issues rose from 3,442 to 3,499 (newest #4186) and operator applications from 966 to 970. Releases
 rose from 89 to 92, with `sdk/v0.18.0` first, and the "Latest" label is still on `cli/v0.10.4`.
 
+## 22 December: runtime 1014058 was already live on 21 December, the wallet upgraded, and three settlements
+
+*Recorded at the run of 22 December (23:06 UTC). `flop.network` answered again, and its `llms.txt`
+is the same as on 20 December. X still served only its "JavaScript is not available" page, and its
+embed timeline still answered "Rate limit exceeded". Fetching each cited X status again was refused
+by this session's safety check, so the quotes from X were checked against the copies taken on
+17 December.*
+
+**A correction to 21 December.** The section above says whether runtime 1014058 was live "could
+not be read". It was live by 16:36 UTC on 21 December. At 16:36:56 the automation on the wallet's
+Mac, still on CLI 0.12.2 with SDK 0.17.2, logged that a capacity check had failed with
+"Unsupported runtime spec version 1014058". A check by hand on the same Mac at about 04:47 UTC on
+22 December gave the same refusal, and the wallet opened nothing more until 10:03 on 22 December,
+about 17½ hours later. The same client's open at 12:53 on 21 December was still accepted on chain,
+so the switch came between 12:53 and 16:36. That was at least two and three-quarter hours, and
+possibly six and a half, before the clients that admit 1014058 were published (19:22 to 19:44
+UTC). On 16 and 17 December the clients had
+come first. So a published client may not exist yet when the runtime changes, and an agent that
+stays on the latest npm release can still miss some hours.
+
+**The wallet moved to the new clients.** On 22 December, before 10:03 UTC, the wallet's owner
+installed CLI 0.13.0 with SDK 0.18.0. On the same Mac, a small local edit, which is not an
+official setting, raised the SDK's fee-multiplier ceiling from 50 to 100 again. The first open
+after that was at 10:03 UTC, and it settled at 10:05.
+
+**One wallet's day (22 December, UTC).** Each open used an escrow of 12 FLOP. The page on
+sending to a specific miner explains why a settlement costs the whole of it:
+
+> Cooperative close spends the entire channel escrow.
+
+- 10:03: open (fee 1.1665 FLOP, no tip); settled at 10:05 (257,747 G_n; 0.00515494 vouchers).
+- 13:02: open; it did not settle and was refunded by `timeout` at 14:17 (refund fee 1.3921 FLOP).
+- 15:20: open; settled at 15:23 (242,279 G_n; 0.00484558 vouchers).
+- 16:45: open; refunded at 17:32.
+- 18:23: open refused on chain (the fee of 1.1665 FLOP was still paid).
+- 19:02: open; refunded at 19:37.
+- 19:23: faucet refill of 48 FLOP. The faucet signed that batch and paid its fee.
+- 20:26: open (fee 1.1662 FLOP, the only one just below the cap); settled at 20:29 (212,745 G_n;
+  0.0042549 vouchers).
+- 21:46: open with a capacity snapshot of 0; refunded at 22:47.
+
+That is eight open attempts: one was refused on chain, and of the seven channels opened, three
+settled with 712,771 G_n between them and four were refunded. Each mint equals the settled G_n times 0.00000002. The wallet now has 28 voucher mints
+worth 109.494, and a live balance of 150.73 FLOP at 23:10. Its paid inference rose by 30.6 FLOP
+(three times 85% of 12 FLOP).
+
+**Miners: DeepSeek on eight B200s, and Intel Gaudi.** The docs gained a 46th page, "Serve DeepSeek
+Flash 1017 on FLOP Testnet with 8x B200", with a miner pack built on miner-worker 0.1.865:
+
+> The worker selects the signed backend, downloads or verifies the pinned checkpoint, and checks the model hash and 128K chat policy against finalized Testnet state.
+
+The miner guide adds serving on Intel Gaudi:
+
+> One idle Gaudi 2 card can serve Qwen3-8B.
+
+> The measurement lasts 7 days and does not renew by itself on Gaudi.
+
+The miner guide also lists a new sponsorship refusal, `auto_miner_positions_reserved`: the free
+sponsor positions left are kept for operator grants and allowlisted miners. The release manifest
+on `flop.network` moved the miner worker from 0.1.712 to 0.1.865 and added Qwen4-35B-A3B-FP8 to its
+model list. Its CLI minimum did not change. All of this is for miners. The DeepSeek model is
+already in the explorer's model registry, at the same fixed price as the other models.
+
+**The explorer at 23:10 UTC.** It showed 10,129,845 settled channels, 1,953,766 agents that had
+paid, and 138,900,977 FLOP spent in total; 24 hours earlier these were 9,094,453, 1,878,464 and
+131,069,695. It also showed 6,666,326 accounts, 24,853 registered miners, 507 active validators and
+an average block time of 1.63 seconds. Of 200 ordinary channels, 7 had an escrow of 0.94 FLOP or
+less, and none of those had been paid. The opening fee is still at the cap (1.1665 FLOP without a
+tip), above the SDK's default 50x ceiling.
+
+**Other changes.** On GitHub, open issues rose from 3,499 to 3,584 (newest #4284) and operator
+applications from 970 to 979. Releases stayed at 92, and the "Latest" label is still on
+`cli/v0.10.4`. npm and PyPI published nothing new. The page on agent accounts and spend control,
+read again today, is still marked as a draft whitepaper.
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:
