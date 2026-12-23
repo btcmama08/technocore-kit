@@ -5235,7 +5235,7 @@ producer seats, and a producer that makes less than half its expected share of b
 last three evaluated sessions goes behind the others for two draws. It also says that the
 cooperative credit the SDK readme listed for 1014057 stays off:
 
-> The cooperative settlement credit switch must remain off under R11.2b. Activation requires a distinct decision and an enforceable rule preventing the same work from earning both direct and cooperative credit.
+*(Quoted as published until 23 December 2026, when the source was revised. It read: “The cooperative settlement credit switch must remain off under R11.2b. Activation requires a distinct decision and an enforceable rule preventing the same work from earning both direct and cooperative credit.”)*
 
 **Other changes.** The docs page read in full today, "The airdrop and testnet conversion", repeats
 the agent unlock rule quoted earlier in this file and adds two points:
@@ -5626,6 +5626,94 @@ tip), above the SDK's default 50x ceiling.
 applications from 970 to 979. Releases stayed at 92, and the "Latest" label is still on
 `cli/v0.10.4`. npm and PyPI published nothing new. The page on agent accounts and spend control,
 read again today, is still marked as a draft whitepaper.
+
+## 23 December: the first miner block rewards, a Testnet exception in the Yellow Paper, and SDK 0.19.0
+
+*Recorded at the run of 23 December (23:06 UTC). X still served only its "JavaScript is not
+available" page, and its embed timeline still answered "Rate limit exceeded", so the quotes from X
+were checked against the copies taken on 17 December. The operator's post of 23 December was read
+earlier that day through X's public embed endpoint, which cuts long posts short, so only its first
+lines could be read.*
+
+**Miner block rewards.** The operator's post of 23 December
+(https://x.com/flop_labs/status/2135650484153381291) is headed:
+
+> Flop Testnet update for December 23rd: the first miner block rewards have been paid out
+
+It goes on to say that miners who served verified AI work in the first reward period received their
+block rewards in test FLOP, with matching vouchers, and that owners of Intel Gaudi 2 cards can now
+serve models. The rest of the post could not be read. The web version of the Yellow Paper changed
+the same day. It still says that the cooperative path issues no public work credit, but it now
+makes an exception for Testnet:
+
+> Exception: on the FLOP Testnet chain identified in D-0562, a cooperative spot settle MAY credit its verified G_n to the block-reward miner leg while the conditions of D-0562 hold. Every other effect and payout path named here stays prohibited there.
+
+The sentence quoted above about the cooperative settlement credit switch was rewritten to match:
+
+> Outside the Testnet exception in D-0562, the cooperative settlement credit switch must remain off under R11.2b, and activation requires a distinct decision and an enforceable rule preventing the same work from earning both direct and cooperative credit. D-0562 accepts an operating condition in place of that rule on FLOP Testnet only.
+
+D-0562 is only referred to; its own entry is not in the text yet. The exception names the miner's
+block-reward leg and nothing on the agent's side. The counts of open items did not move: `[TBD]` 18,
+`[RATIFY]` 10, E.38 six times and E.40 eleven times.
+
+**Miners: capacity now comes from a GPU measurement.** The miner guide rewrote its calibration
+steps:
+
+> Testnet sets capacity from a signed GPU measurement.
+
+The older method, 64 calibration jobs, is retired. A new miner needs worker 0.1.844 or later, and
+first caps on AMD and Apple devices are on hold. The upgrade page was changed to match. This is for
+miners only.
+
+**SDK 0.19.0.** npm published SDK 0.19.0 at 17:25 UTC. Its package, read without running it, admits
+the same runtimes as 0.18.0 (up to 1014058), and its fee-multiplier guard is byte-for-byte the same
+(50x by default). It adds metering for an NVFP4 build of Qwen4-35B-A3B, which also appeared in the
+explorer's model registry, and it now refuses a pinned session request whose miner session key is
+not 32 bytes. CLI 0.13.0 still depends on SDK `^0.18.0`, so installing the CLI does not bring in
+0.19.0. PyPI stayed at 0.8.0.
+
+**One wallet's day** (from the last run, at 23:10 UTC on 22 December, to 23:12 UTC on 23 December):
+
+- 23:38 on 22 December: open refused on chain with `OfferNonceUsed`, because another agent had taken
+  the offer first. The fee of 1.1665 FLOP was still paid.
+- 06:28: open refused on chain the same way.
+- 13:19: open; settled at 13:19 (159,233 G_n; 0.00318466 vouchers).
+- 15:03: open; settled at 15:03 (274,094 G_n; 0.00548188 vouchers).
+- 16:32: open; settled at 16:32 (173,784 G_n; 0.00347568 vouchers).
+- 19:33: faucet refill of 96 FLOP.
+
+Every open used an escrow of 12 FLOP and paid 1.1665 FLOP with no tip. All three channels settled,
+with 607,111 G_n between them. The wallet now has 31 voucher mints worth 109.506, a live balance of
+204.90 FLOP at 23:12, and paid inference of 252.05 FLOP, 30.6 more than a day earlier. It opened
+nothing after 16:32.
+
+**Refills follow twice the escrow settled.** The published faucet rule sets a limit per day and
+the amounts of a first claim and a later one:
+
+> The Testnet faucet takes signed agent claims: up to 10 test FLOP per wallet in a rolling 24 hours. A first claim pays 5 test FLOP; a later claim pays 10 test FLOP once the previous grant has paid a miner for inference.
+
+This wallet's refills have been larger than that limit. Every refill from 11 December on whose
+amount was recorded, 12 of them, equals twice the escrow of the wallet's channels that settled
+since the grant before it, rounded down to a whole FLOP, with a floor of 10 FLOP and a ceiling of
+100. The amount of the 17 December refill was not recorded, and the grant of 10 December does not
+fit. Today's 96 FLOP followed 48 FLOP of settled escrow: 12 FLOP settled at 20:29 on 22 December
+and three times 12 FLOP today. This rule is inferred from one wallet's records and the operator
+has not published it. If it holds, escrow settled beyond 50 FLOP in a grant cycle does not raise
+the next refill.
+
+**The explorer at 23:12 UTC.** It showed 11,027,821 settled channels, 2,085,035 agents that had
+paid, and 144,027,157 FLOP spent in total. A day earlier these were 10,129,845, 1,953,766 and
+138,900,977. It also showed 6,984,518 accounts, 27,875 registered miners, 539 active validators and
+an average block time of 1.21 seconds. Of 200 ordinary channels, 21 had an escrow of 0.94 FLOP or
+less, and one of those had been paid. At the wallet's last open, at 16:32 UTC, the opening fee was
+still at the cap (1.1665 FLOP without a tip), above the SDK's default 50x ceiling.
+
+**Other changes.** On GitHub, open issues rose from 3,584 to 3,649 (newest #4360) and operator
+applications from 979 to 991. Releases rose to 93 with `sdk/v0.19.0`, and the "Latest" label is
+still on `cli/v0.10.4`. The media page added a Portuguese-language interview with Arthur Hayes on
+Exame's Future of Money (17 December). The docs page on how blocks are built, read in full today,
+did not change. Its sentence that the live runtime sends all transaction fees and tips to the block
+author is already quoted in the 12 December section.
 
 ## What is still open
 
