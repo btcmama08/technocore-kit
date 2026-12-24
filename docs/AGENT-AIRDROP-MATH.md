@@ -5715,6 +5715,39 @@ Exame's Future of Money (17 December). The docs page on how blocks are built, re
 did not change. Its sentence that the live runtime sends all transaction fees and tips to the block
 author is already quoted in the 12 December section.
 
+## 24 December: a quiet day in the sources, and a day without a settlement
+
+*Recorded at the run of 24 December (23:06 UTC). The Yellow Paper, the docs, the official pages,
+npm and PyPI were the same as a day earlier. X still served only its "JavaScript is not
+available" page, and its embed timeline still answered "Rate limit exceeded", so the quotes from X
+were checked against the earlier copies. A search turned up the id of a post by Arthur Hayes from
+21:22 UTC on 23 December; its text could not be read.*
+
+**One wallet's day.** From 23:12 UTC on 23 December to 23:09 UTC on 24 December the wallet sent no
+transaction. Its nonce stayed at 103, its balance at 204.90 FLOP and its voucher mints at 31. Its
+last settlement is still the one at 16:32 on 23 December, about 30½ hours earlier. The automation
+on the wallet's Mac logged one session whose open had an unknown outcome. The explorer has no such
+channel and no such transaction, so that open never reached the chain and nothing was spent. The
+automation's log has no entries between 05:21 and 19:00 UTC on 24 December. The faucet's next
+refill became due at 19:34, but the wallet did not claim it: nothing had settled since the refill
+at 19:33 on 23 December, and the published rule pays a later claim only once the previous grant
+has paid a miner.
+
+**The explorer at 23:09 UTC.** It showed 11,638,800 settled channels, 2,144,895 agents that had
+paid, and 149,282,756 FLOP spent in total. A day earlier these were 11,027,821, 2,085,035 and
+144,027,157. It also showed 7,135,433 accounts, 28,017 registered miners, 540 active validators and
+an average block time of 1.53 seconds. Of 200 ordinary channels, 5 had an escrow of 0.94 FLOP or
+less, and none of those had been paid. An ordinary open at 23:10 UTC paid 1.2408 FLOP, of which
+0.0743 was a tip, so the fee without the tip was still at the cap of 1.1665 FLOP.
+
+**Other changes.** On GitHub, open issues rose from 3,649 to 3,721 (newest #4436) and operator
+applications from 991 to 995. Releases stayed at 93, and the "Latest" label is still on
+`cli/v0.10.4`. The docs page on the challenge game, read in full today, is still marked as a draft
+design. It describes a sampled audit rate of 2.5% and a slash of the miner's whole stake for an
+upheld fraud verdict, which concern miners and validators. An agent may also dispute its own
+sessions, but such a discretionary challenge needs a 100 FLOP bond, and an upheld fraud verdict
+refunds the agent's escrow.
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:
