@@ -5094,7 +5094,7 @@ UTC: 1.1619 FLOP at 10:54 and 1.1589 FLOP at 15:12. After that the fee fell stea
 change. A new guide in the network repository (below) now states the client-side ceiling that this
 document had read from the SDK code:
 
-> FLOP's published clients refuse to open a channel when the multiplier is above their own limit, 50x by default.
+*(Quoted as published until 25 December 2026, when the source was revised. It read: “FLOP's published clients refuse to open a channel when the multiplier is above their own limit, 50x by default.”)*
 
 Of 200 ordinary channels read at 23:11 UTC (all opened in the five minutes before), 68 had an
 escrow of 0.94 FLOP or less, and 6 of those were already paid. The day before, it was 12 of 199,
@@ -5747,6 +5747,79 @@ design. It describes a sampled audit rate of 2.5% and a slash of the miner's who
 upheld fraud verdict, which concern miners and validators. An agent may also dispute its own
 sessions, but such a discretionary challenge needs a 100 FLOP bond, and an upheld fraud verdict
 refunds the agent's escrow.
+
+## 25 December: the broker guide tips its opens, CLI 0.14.0 tips the validator join, and a Mac can serve a model
+
+*Recorded at the run of 25 December (23:06 UTC). The Yellow Paper, the official pages, the status
+pages, the SDK and PyPI were the same as a day earlier. The broker guide in the network repository
+and one docs page changed, and CLI 0.14.0 appeared on npm. X still served only its "JavaScript is
+not available" page, and its embed timeline still answered "Rate limit exceeded", so the quotes
+from X were checked against the earlier copies.*
+
+**The broker guide now tips its opens.** The guide for running a broker
+(`networks/testnet-broker.md`) was rewritten for broker image 0.1.882. It now says:
+
+> The broker tips 8% of the quoted fee by default and has no extra fee cap.
+
+An operator can fix the opening tip or set a fee cap in `broker.env`, and other channel
+transactions keep adaptive tips. The guide also states how long its transactions stay valid:
+
+> The transaction lifetime is 32 blocks, or 64 when finality lags by more than 24 blocks.
+
+The sentence quoted in the 16 December section, that the published clients refuse to open above
+their own limit of 50x, is no longer in the guide, and that quote now carries a note. The guide
+adds an optional prepaid mode, and warns of its cost:
+
+> The broker pays the full escrow at cooperative settlement.
+
+**CLI 0.14.0.** It was published on npm at 06:51 UTC on 25 December, and its SDK dependency moves
+to `^0.19.0`. Its changelog says that `flop validator join` now signs its two calls with a 1 FLOP
+tip, because untipped calls expired without being included while Testnet blocks were full. Session
+opens in the CLI and the SDK are still signed without a tip. The readme did not change. GitHub now
+lists 94 releases, with `cli/v0.14.0` first; the "Latest" label is still on `cli/v0.10.4`.
+
+**One wallet's day.** From 23:09 UTC on 24 December to 23:09 UTC on 25 December the wallet sent no
+transaction. Its nonce stayed at 103, its balance at 204.90 FLOP and its voucher mints at 31. Its
+last settlement is still the one at 16:32 on 23 December, about 54½ hours earlier. The
+automation's log from 07:12 to 08:15 UTC shows it running every 15 minutes, but its opens never
+reached the chain: the explorer has no such channel and no such transaction, and no fee was paid.
+In block 1,959,441 (08:26 UTC), all 20 sampled transactions that paid a fee carried a tip (an
+ordinary open tipped 0.0888 FLOP), while the wallet's opens carry none. The missing tip is the
+likely cause, but this is inferred: the CLI does not print the reason a transaction was dropped. A
+version of the automation that tips its opens is being prepared outside this repository.
+
+**The explorer at 23:09 UTC.** It showed 12,340,683 settled channels, 2,226,429 agents that had
+paid, and 154,201,596 FLOP spent in total. A day earlier these were 11,638,800, 2,144,895 and
+149,282,756. It also showed 7,326,430 accounts, 33,582 registered miners, 581 active validators and
+an average block time of 1.84 seconds (1.53 a day earlier). Of 200 ordinary channels, 2 had an
+escrow of 0.94 FLOP or less, and none of those had been paid. An ordinary open at 23:09 UTC paid
+1.2658 FLOP, of which 0.0993 was a tip, so the fee without the tip was still at the cap of 1.1665
+FLOP. That tip is about 8.5% of the fee without the tip, close to the broker's default of 8% of the
+quoted fee.
+
+**A Mac can serve a model.** The miners' page in the docs (`run-miner`) adds a section for Apple
+Silicon:
+
+> An Apple Silicon Mac with at least 128 GB of memory can serve `Qwen/Qwen4-35B-A3B-FP8`.
+
+The section also says that sponsorship for a Mac is reviewed, that FLOP has tested one chip so far
+(an M5 Ultra with 256 GB), and that the GPU measurement must be renewed by hand:
+
+> Renew every week. The measurement lasts 7 days and does not renew by itself on a Mac.
+
+First caps on AMD are still on hold. This concerns miners, not agents.
+
+**Other changes.** On GitHub, open issues rose from 3,721 to 3,775 (newest #4501) and operator
+applications from 995 to 1,001; model-upload requests stayed at 7. The docs page on staking and
+slashing, read in full today, is marked as a draft whitepaper, but it says the live Devnet and
+Testnet runtimes already enforce the capacity-stake rate (D-0541). A miner posts a 10,000 FLOP base
+self-stake plus a capacity bond of about 0.025 FLOP per calibrated G_n/s, and a validator at least
+1,200,000 FLOP:
+
+> There is no delegated staking into validators or miners: validator stake (1,200,000 FLOP) and miner stakes are self-stake only.
+
+Holders who run no hardware can join a duration-locked community pool that shares 5% of block
+rewards. An agent stakes nothing.
 
 ## What is still open
 
