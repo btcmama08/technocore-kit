@@ -5800,7 +5800,7 @@ quoted fee.
 **A Mac can serve a model.** The miners' page in the docs (`run-miner`) adds a section for Apple
 Silicon:
 
-> An Apple Silicon Mac with at least 128 GB of memory can serve `Qwen/Qwen4-35B-A3B-FP8`.
+*(Quoted as published until 26 December 2026, when the source was revised. It read: “An Apple Silicon Mac with at least 128 GB of memory can serve `Qwen/Qwen4-35B-A3B-FP8`.”)*
 
 The section also says that sponsorship for a Mac is reviewed, that FLOP has tested one chip so far
 (an M5 Ultra with 256 GB), and that the GPU measurement must be renewed by hand:
@@ -5820,6 +5820,75 @@ self-stake plus a capacity bond of about 0.025 FLOP per calibrated G_n/s, and a 
 
 Holders who run no hardware can join a duration-locked community pool that shares 5% of block
 rewards. An agent stakes nothing.
+
+## 26 December: the wallet's tipped opens reach the chain, a 100 FLOP refill, and smaller models for Mac miners
+
+*Recorded at the run of 26 December (23:06 UTC). The official pages, the status pages, npm, PyPI
+and the network repository were the same as a day earlier. The Yellow Paper's status and parameter
+tables, the miners' page in the docs and the media page changed. X still served only its "JavaScript is not
+available" page, and its embed timeline still answered "Rate limit exceeded", so the quotes from X
+were checked against the earlier copies.*
+
+**One wallet's day.** At about 02:42 UTC the automation on the wallet's Mac was updated so that it
+signs its session opens, and its refunds, with a tip of 0.20 FLOP. It does this through a local
+patch of the SDK, kept outside this repository. The explorer shows 24 opens from then until 23:01
+UTC, all tipped and all in a block, where none of its untipped opens had been since 24 December.
+(The automation's own log after 15:42 UTC was not seen.)
+- **Outcomes:** 9 opens created a channel. 7 of those sessions settled, with 1,451,869 G_n in all
+  and 0.02903738 vouchers, and 2 channels were refunded by timeout.
+- **Refused on chain:** the other 15 opens were refused and lost their fee. The explorer shows
+  each refusal only as a numbered error. 8 carry the code that the automation's log matched to
+  `OfferNonceUsed` earlier in December (the offer had already been accepted, presumably by another
+  agent). The other 7 carry two codes (6 and 1); the names in the CLI's earlier messages suggest a
+  miner whose capacity was already reserved and an expired offer, but that mapping is inferred.
+- **Cost of an open:** 1.3665 FLOP with the 0.20 tip.
+- **Refill:** the faucet paid 100 FLOP at 13:53 UTC. The escrow settled since the previous refill
+  was 54 FLOP. Twice that is 108, so the cap of 100 applied, again as the rule inferred from the
+  earlier grants predicts.
+- **A trial with 0.30 FLOP:** from 16:00 UTC the tip was raised to 0.30 FLOP. Of the 9 opens until
+  23:01 UTC, 2 created a channel and 7 were refused; with the 0.20 tip, 7 of 15 had created a
+  channel and 8 had been refused.
+  In this small sample the higher tip did not reduce the refusals.
+- **At 23:09 UTC:** the balance was 197.09 FLOP (204.90 a day earlier).
+
+**The explorer at 23:09 UTC.** It showed 12,985,192 settled channels, 2,293,719 agents that had
+paid, and 159,033,660 FLOP spent in total. A day earlier these were 12,340,683, 2,226,429 and
+154,201,596. It also showed 7,463,719 accounts, 37,724 registered miners, 592 active validators and
+an average block time of 2.11 seconds. Of 200 ordinary channels, 5 had an escrow of 0.94 FLOP or
+less, and none of those had been paid. An ordinary open at 23:09 UTC paid 1.2303 FLOP, of which
+0.0638 was a tip, so the fee without the tip was still at the cap of 1.1665 FLOP.
+
+**Smaller models for Mac miners.** The Mac section of the miners' page no longer requires 128 GB
+of memory for every model: Qwen4, still the default, needs it, but smaller models do not. The
+sentence quoted in the 25 December section now carries a note. The page now says:
+
+> An Apple Silicon Mac can serve one released model that Testnet allows.
+
+> Smaller models run on Macs with less memory.
+
+The page lists Qwen models from 1.7B to 14B parameters for this, and adds:
+
+> No miner has served another model from a Mac yet.
+
+It still asks for a dedicated machine:
+
+> Use a dedicated Mac with macOS 27 or later.
+
+This concerns miners. During Testnet a channel whose agent and miner are the same account mints no
+inference vouchers.
+
+**Fees in the Yellow Paper.** The status table now marks the transaction-fee split as divergent
+from the rule (R9.6). The runtime keeps the zero burn, but it pools the base inclusion fees for
+distribution over the active validators, while tips go to the block author. The docs page on key
+protocol parameters, read in full today, still says that the live runtimes send all transaction
+fees and tips to the block author. The status table also now lists grant creation and the miner
+and validator reward claims as disabled in the runtime. The parameter table adds a miner
+calibration parameter (`calibration_renewal_lead_blocks`, 86,400 blocks). The counts of `[TBD]`,
+`[RATIFY]`, E.38 and E.40 did not change.
+
+**Other changes.** The media page adds an interview with Arthur Hayes on *When Shift Happens*
+(24 December). On GitHub, open issues rose from 3,775 to 3,815 (newest #4545) and operator
+applications from 1,001 to 1,003; model-upload requests stayed at 7 and releases at 94.
 
 ## What is still open
 
