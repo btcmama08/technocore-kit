@@ -5890,6 +5890,70 @@ calibration parameter (`calibration_renewal_lead_blocks`, 86,400 blocks). The co
 (24 December). On GitHub, open issues rose from 3,775 to 3,815 (newest #4545) and operator
 applications from 1,001 to 1,003; model-upload requests stayed at 7 and releases at 94.
 
+## 27 December: three settlements, two refunds (one after the CLI's wait ran out), and no refill yet
+
+*Recorded at the run of 27 December (23:06 UTC). The official pages, the status pages, the Yellow
+Paper, npm, PyPI and the network repository were the same as a day earlier. Only the docs pages for
+miners and for upgrades changed. X still served only its "JavaScript is not available" page, and
+its embed timeline still answered "Rate limit exceeded", so the quotes from X were checked against
+the earlier copies.*
+
+**One wallet's day.** The explorer shows 12 session opens by the wallet on 27 December (UTC), all in
+a block and all tipped: the first 3 with 0.30 FLOP, and the 9 after the trial ended at about 10:20
+UTC with 0.20 FLOP.
+- **Outcomes:** 5 opens created a channel. 3 of those sessions settled (08:46, 15:59 and 16:44 UTC),
+  with 561,667 G_n in all and 0.01123 vouchers.
+- **Refunds:** the other 2 channels were refunded by timeout, at 10:39 and 15:27 UTC. For the open
+  at 09:21 UTC, the block came 63 blocks (about 130 seconds at that hour's pace) after the one the
+  transaction was signed against. That was later than the CLI's two-minute wait for confirmation,
+  so the CLI could not tell whether the channel existed and left it to the timeout refund. Why the
+  12:20 UTC channel ended in a refund cannot be seen from the explorer. A version of the
+  automation that waits longer, and then looks for the open on chain, is being tested outside
+  this repository.
+- **Refused on chain:** 7 opens were refused and lost their fee. 5 carry the code matched earlier
+  to a miner whose capacity was already reserved, and 2 the code for `OfferNonceUsed`. Both point to
+  other agents taking the same miner first, but the first mapping is inferred.
+- **Cost:** an open cost 1.4665 FLOP with the 0.30 tip and 1.3665 FLOP with the 0.20 tip. Each
+  refund cost 1.5921 FLOP, tip included. Fees came to 19.88 FLOP and settled escrow to 33.07 FLOP.
+- **Refill:** the faucet had paid nothing since 13:53 UTC on 26 December, 33 hours before the
+  reading.
+- **At 23:08 UTC:** the balance was 144.14 FLOP (197.09 a day earlier). The day's fees and escrow
+  account for the whole drop.
+
+**The explorer at 23:08 UTC.** It showed 13,495,352 settled channels, 2,319,437 agents that had
+paid, and 163,530,612 FLOP spent in total. A day earlier these were 12,985,192, 2,293,719 and
+159,033,660. It also showed 7,515,461 accounts, 39,725 registered miners, 592 active validators and
+an average block time of 1.89 seconds. Of 200 ordinary channels, 6 had an escrow of 0.94 FLOP or
+less, and none of those had been paid. An ordinary open at 23:07 UTC paid 1.4665 FLOP, of which
+0.30 was a tip, so the fee without the tip was still at the cap of 1.1665 FLOP.
+
+**Miners must move to measured caps.** The miners' page names a new installer (worker 0.1.891) and a
+new upgrade helper (0.2.8), and widens who may upgrade:
+
+> A cap set before GPU measurement cannot renew, and a miner without a cap cannot take new work.
+
+> The miner can have no cap or a SOFT cap of any size, active or expired.
+
+A worker without a usable cap now measures its GPU again by itself:
+
+> The worker does this at most once every six hours and never while a session is open or a cap is active. A Mac does not do this.
+
+The upgrades page repeats the wider eligibility in short, and adds that the upgrade from an
+expired cap has not yet been tested on a real miner. This concerns miners. An agent's sessions go only to
+miners that hold a cap.
+
+**Read in full today: how agents pay.** The docs page on payment modes confirms that the
+wallet-based trial key is gone:
+
+> Devnet and Testnet have retired wallet-based trial enrollment.
+
+For a wallet that pays its own channels, it repeats the warning about the escrow:
+
+> A cooperative close can pay the miner the whole escrow, so keep these ceilings to what you are prepared to spend.
+
+**Other changes.** On GitHub, open issues rose from 3,815 to 3,854 (newest #4584) and operator
+applications from 1,003 to 1,004; model-upload requests stayed at 7 and releases at 94.
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:
