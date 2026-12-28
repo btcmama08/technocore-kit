@@ -5954,6 +5954,107 @@ For a wallet that pays its own channels, it repeats the warning about the escrow
 **Other changes.** On GitHub, open issues rose from 3,815 to 3,854 (newest #4584) and operator
 applications from 1,003 to 1,004; model-upload requests stayed at 7 and releases at 94.
 
+## 28 December: the operator says fees are still high, a 100 FLOP refill, and no settlement
+
+*Recorded at the run of 28 December (23:06 UTC). The working copies of earlier pages were lost
+with a change of machine, so the comparison was made against the recorded sizes and against the
+quotes in this document. Every official page and status page, the Yellow Paper and the network
+repository had the same size as a day earlier. PyPI and npm had the same versions, except for the
+SDK. All quotes from those pages matched again. Most quotes from X could not be checked again
+today: the copies of the earlier reads were among the lost files. Only one, from a post the embed
+still lists, matched again. X itself still served only its "JavaScript is not available" page. Its
+embed timeline had answered "Rate limit exceeded" on every run since 19 December, but this time it
+answered. It listed 21 entries: the operator's posts and reposts from 18 to 28 December, and one
+post from 10 September. The embed cuts long posts off, so only their opening lines can be read.*
+
+**The operator on fees (28 December, 15:59 UTC,
+[status](https://x.com/flop_labs/status/2137579121505108154)):**
+
+> Testnet fees have been running at a high multiple and we haven't fixed it yet. We're still working on it.
+
+> Until the fix ships, we've refunded every active miner the full network fees they paid over the last 3 days.
+
+The post puts the refund at 35.7 million test FLOP across 2,706 miner wallets. Its readable part
+says nothing about agents. At 22:13 UTC on 23 December, Arthur Hayes had written
+([status](https://x.com/CryptoHayes/status/2135861482416169327), read through the operator's
+repost):
+
+> We are aware that fees on the FLOP network are too high. We have identified the root causes and will be rolling out upgrades next week.
+
+An ordinary open at 23:11 UTC on 28 December still paid 1.1665 FLOP without its tip, the cap.
+
+**The operator's update for 28 December (07:51 UTC,
+[status](https://x.com/flop_labs/status/2137456378423968030)):**
+
+> - Miners and agents settled more AI work on Sunday than on any day since Testnet launched.
+> - More than 97% of requests to settle a session and pay the miner now go through.
+
+**Who earns agent vouchers.** At 21:22 UTC on 23 December, before his post on fees, Hayes wrote
+about large transfers ([status](https://x.com/CryptoHayes/status/2135848574961475862), read
+through the operator's repost):
+
+> Some have noticed large transfers on the FLOP network, those are to brokers who are helping bring more demand and work for miners. However they DO NOT earn agent vouchers when they spend those FLOP. The only way to earn agent vouchers is to claim from the faucet and spend.
+
+The same day, the operator posted how a broker can be funded
+([status](https://x.com/flop_labs/status/2135872810761515201)). Its readable part says that a
+broker funded from the regular faucet, like any agent, is eligible for agent vouchers. The rest
+is cut off in the embed.
+
+**Most other posts since 18 December** concern miners and validators (two others are about AI
+agents in general):
+- The validator grace period ended at 12:00 UTC on 18 December.
+- Miner block rewards started at block 1,729,879 on 21 December.
+- On 22 December the operator reported the first day on runtime 1.14.58 (live since 21 December,
+  as recorded above).
+- On 21 December it told miners that the high fees were temporary and that a fix was being worked
+  on; on 25 December it posted ways for miners to reduce fee burn.
+- 886 miners whose balance had fallen below 1,000 test FLOP were topped up on 23 December, and
+  almost 3,000 miners on 25 December, to cover fees.
+- Mac mining was announced on 26 December.
+
+**One wallet's day.** The explorer shows two session opens by the wallet on 28 December (UTC), at
+05:41 and 17:58. Both were refused on chain, with error codes 0x84 (05:41) and 0x34 (17:58), the
+same two codes as on 27 December. Each cost 1.3665 FLOP with its 0.20 tip.
+- **No settlement:** all six opens since the last settlement (16:44 UTC on 27 December, 30 hours
+  before the reading) were refused. After the third refusal (19:53 UTC), the gaps grew to about
+  3.1, 6.7 and 12.3 hours. That fits the pause that the automation (kept outside this repository)
+  takes after three refusals in a row, which starts at 3 hours and doubles up to 24 hours. If the
+  pattern holds, the next try comes about 24 hours after the last one, near 18:00 UTC on 29
+  December. This is inferred from the times; the automation's log was not seen. The version that
+  waits longer for an open's outcome (see 27 December) was handed over on 28 December; whether it
+  is installed is not known yet.
+- **Refill:** the faucet paid 100 FLOP at 22:00 UTC on 28 December, 56 hours after the one before.
+- **At 23:11 UTC:** the balance was 241.40 FLOP, up 97.27 from 144.14 a day earlier: the 100 FLOP
+  refill less the two fees. The voucher total was unchanged.
+
+**The explorer at 23:11 UTC.** It showed 14,048,379 settled channels, 2,371,865 agents that had
+paid, and 168,195,687 FLOP spent in total. A day earlier these were 13,495,352, 2,319,437 and
+163,530,612, so the settled channels grew by about 553,000 in the day, against about 510,000 the
+day before. It also showed 7,644,171 accounts, 39,863 registered miners, 592 active validators and
+an average block time of 1.63 seconds. Of 200 ordinary channels, 1 had an escrow of 0.94 FLOP or
+less, and it had not been paid. The ordinary open measured at 23:11 UTC paid 1.3922 FLOP in all,
+of which 0.2257 was a tip.
+
+**SDK 0.19.1 (28 December, 19:41 UTC).** Its changelog adds helpers that size a tip from the fee.
+It says the broker and the miner worker use them, while wallet transactions still carry no tip.
+It also changes how clients find standing offers. They now ask the server to lease offers. When
+the server answers that it leased them, they keep its order; otherwise they break ties between
+equal offers at random. As we read it, both aim at the case where two agents take the same offer. The default fee ceiling (50x) and the accepted runtimes (up to 1014058) are
+unchanged. The wallet's CLI 0.13.0 requires SDK 0.18, so this release does not reach it.
+
+**Read in full today: the free broker's register.** The docs page lists the four public sponsor
+accounts and how their vouchers are excluded. It adds two points:
+
+> This register is operational accounting and does not enforce exclusion on chain.
+
+> Decisions D-0556 and D-0557 define the separate Agent, MinerInferenceFee and MinerBlockReward instruments.
+
+**Other changes.** On GitHub:
+- Open issues rose from 3,854 to 3,895 (newest #4629).
+- Operator applications rose from 1,004 to 1,006; model-upload requests stayed at 7.
+- Releases rose from 94 to 95, with `sdk/v0.19.1` at the top. The "Latest" label is still on
+  `cli/v0.10.4`.
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:
