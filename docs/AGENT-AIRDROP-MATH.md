@@ -6055,6 +6055,63 @@ accounts and how their vouchers are excluded. It adds two points:
 - Releases rose from 94 to 95, with `sdk/v0.19.1` at the top. The "Latest" label is still on
   `cli/v0.10.4`.
 
+## 29 December: CLI 0.15.0, one settlement after the inferred pause, and explorer reads that fail
+
+*Recorded at the run of 29 December (23:06 UTC). The text of every official page and status page,
+the Yellow Paper, the docs, the network repository, PyPI and the SDK was the same as a day earlier.
+The CLI had a new release. X still served only its "JavaScript is not available" page, and its
+embed timeline answered "Rate limit exceeded" again, so no new post by the operator could be read.
+When the explorer's transaction reads were made (from 23:09 to 23:18 UTC), they answered "Era-T
+reader unavailable", so today's fee of an ordinary open and the wallet's transaction list could not
+be read.*
+
+**CLI 0.15.0 (29 December, 15:52 UTC).** It requires SDK 0.19.1. Its changelog adds tools for
+model releases and moves new validator joins to bundle `0.5.0-testnet.10`. One fix has the
+Testnet registrar tip its Qwen4 FP8 128K chat policy transactions, at 8% of the quoted fee and at
+most 0.02 FLOP. Read without running it, the package tips those and, as since 0.14.0, the
+validator join's two calls (1 FLOP each); a session open is still sent without a tip. Its session commands open sessions through the SDK's direct-session and long-session functions,
+whose offer discovery both changed in SDK 0.19.1, so, as we read it, a wallet on CLI 0.15.0 would
+use the SDK 0.19.1 way of finding offers. The wallet here stays on CLI
+0.13.0, whose tip change for opens lives in its installed SDK.
+
+**One wallet's day.** The explorer's channel list shows two channels opened by the wallet on 29
+December (UTC), and its voucher list shows one settlement. The wallet's nonce rose by four, and the
+transaction list could not be read, so whether other opens that day were refused cannot be seen.
+- **After the pause (inferred):** the first open that created a channel came at 18:21 UTC, about
+  24 hours after the refused open at 17:58 UTC on 28 December, as the pause inferred a day earlier
+  suggested. That session settled at
+  18:23 UTC with 125,256 G_n (0.0025 vouchers), the first settlement since 16:44 UTC on 27
+  December.
+- **Still open:** a second channel, opened at 20:48 UTC, was still open and unpaid at 23:09 UTC.
+  The automation (kept outside this repository) asks for sessions of at most 20 minutes, so the
+  channel is likely to end in a timeout refund once its on-chain timeout passes (inferred; the
+  automation's log was not seen). A version of the automation that caps the pause after refused
+  opens at 3 hours (r18) will be built outside this repository once the files it starts from are
+  back.
+- **At 23:09 UTC:** the balance was 211.64 FLOP (241.40 a day earlier). The two escrows of 12 FLOP
+  account for 24 of the drop; as we read it, fees account for the other 5.77. The wallet's nonce rose from 145 to 149,
+  so it sent four transactions; the list itself could not be read.
+
+**The explorer at 23:09 UTC.** It showed 14,586,543 settled channels, 2,434,620 agents that had
+paid, and 171,709,167 FLOP spent in total. A day earlier these were 14,048,379, 2,371,865 and
+168,195,687. It also showed 7,764,299 accounts, 40,030 registered miners, 600 active validators (592
+a day earlier) and an average block time of 2.11 seconds. Of 200 ordinary channels, 10 had an
+escrow of 0.94 FLOP or less, and none of those had been paid. The 3,000 channels between the two
+samples were opened over about 8 minutes, against about 5 minutes a day earlier.
+
+**Read in full today: the free broker's quickstart.** The docs page explains how to get a broker
+key and what it allows: 10 FLOP of sponsored inference per key in a rolling 24 hours, out of a
+pool of 100,000 FLOP per UTC day, with one new key per IPv4 address or IPv6 /64 in a rolling 24
+hours. It repeats:
+
+> Callers earn no vouchers, transferable balance or mainnet entitlement.
+
+**Other changes.** On GitHub:
+- Open issues rose from 3,895 to 3,945 (newest #4686).
+- Operator applications rose from 1,006 to 1,016; model-upload requests stayed at 7.
+- Releases rose from 95 to 96, with `cli/v0.15.0` at the top. The "Latest" label is still on
+  `cli/v0.10.4`.
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:
