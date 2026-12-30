@@ -4451,7 +4451,7 @@ Free compute earns no vouchers.
 **Validators can hold more seats.** The validator seats page changed on 8 December. Its table now
 says, for additional seats:
 
-> Open since 8 December 2026, up to 5 seats per team in total.
+*(Quoted as published until 30 December 2026, when the source was revised. It read: “Open since 8 December 2026, up to 5 seats per team in total.”)*
 
 Each extra seat needs its own machine and a hosting provider that the team does not already use.
 On 8 December, two providers each hosted about a fifth of active validators, and the page closes
@@ -6110,6 +6110,90 @@ hours. It repeats:
 - Open issues rose from 3,895 to 3,945 (newest #4686).
 - Operator applications rose from 1,006 to 1,016; model-upload requests stayed at 7.
 - Releases rose from 95 to 96, with `cli/v0.15.0` at the top. The "Latest" label is still on
+  `cli/v0.10.4`.
+
+## 30 December: a refund, a channel open for eleven hours, and up to 10 validator seats
+
+*Recorded at the run of 30 December (23:06 UTC). The text of every official page and status page,
+the Yellow Paper, the network repository, npm, PyPI and the llms.txt files of flop.network and
+flop.finance was the same as a day earlier. Two docs pages changed. X still served only its
+"JavaScript is not available" page, and its embed timeline answered "Rate limit exceeded" again, so
+no new post by the operator could be read. The explorer's transaction reads worked again, except
+for one (the open at 19:40 UTC on 29 December), which still answered "Era-T reader unavailable".*
+
+**Validator seats: up to 10 with large hosts (docs, 30 December).** The validator seats page now
+lets a team with 5 seats add up to 5 more on Testnet. Each of these seats needs everything an
+additional seat needs, plus bare metal with at least 16 physical cores, 64 GB RAM and 3.5 TB of
+local NVMe, a `flop validator host-check` receipt for that host, every active seat of the team
+signing at least 80% of its sampled finality proofs, and at most 5 of the team's seats at one
+provider, each in a different city. The new section reads:
+
+> Since 30 December 2026 a team with 5 seats can add up to 5 more on Testnet.
+
+It ends:
+
+> This is a Testnet rule only. The specification allows at most 5 slots per entity, so seats 6 to 10 do not mean more than 5 mainnet seats.
+
+The same page now says a node may start from the pruned snapshot instead of syncing from genesis.
+The wallet here does not run a validator.
+
+**DeepSeek pack (docs).** The DeepSeek guide for miners moved to the pack of 28 December
+(miner-worker v0.1.906), whose 128K backend turns on decode CUDA graphs and continuous batching of
+up to four sequences. It is for miners only.
+
+**One wallet's days.** The transaction list could be read again and answers what a day earlier
+could not be seen. The channel and voucher lists show no settlement on 30 December (UTC):
+- **29 December, after the settlement:** opens at 19:40 and 20:28 UTC were refused on chain. The
+  one at 20:28 failed with error 0x34, as on 28 December, and paid a fee of 1.4665 FLOP with a tip
+  of 0.30; the fee of the one at 19:40 could not be read. The channel opened at 20:48 UTC was
+  never paid. It timed out and its 12 FLOP came back at 03:08 UTC on 30 December; the refund paid
+  a fee of 1.6921 FLOP, with a tip of 0.30.
+- **30 December:** the only open on chain, at 11:58 UTC, created a channel (fee 1.6165 FLOP, with a
+  tip of 0.45). At 23:09 UTC it was still open and unpaid, 11 hours after it opened. It had a limit
+  of 1,800 blocks on chain, so, by our estimate from block times, it could be refunded from about
+  13:00 UTC. The channel before it (3,600 blocks) was refunded about 6 hours and 20 minutes after
+  its open, about 4 hours after it could be. So, as we infer, the automation may not have run since
+  about 13:00 UTC, for example because the Mac was asleep or the automation was paused; its log was
+  not seen.
+- **The tip on opens:** it rose from 0.20 FLOP on 28 December to 0.30 on 29 December (by 20:28 UTC
+  at the latest) and 0.45 at 11:58 UTC on 30 December; the refund at 03:08 UTC still carried 0.30.
+  By its design, the automation raises the tip one step after an open that never reached the
+  chain, so we infer that at least one open between 03:08 and 11:58 UTC on 30 December did not
+  land; such opens leave no trace on the explorer, and the log was not seen.
+- **At 23:09 UTC:** the balance was 208.33 FLOP (211.64 a day earlier), not counting the 12 FLOP
+  held in the open channel. The drop of 3.31 FLOP is exactly the fees of the refund and the open;
+  the 12 FLOP refunded at 03:08 went into the new channel. The nonce rose from 149 to 151. The
+  vouchers stayed at 109.548 from 42 mints. The last settlement was at 18:23 UTC on 29 December,
+  28 hours and 46 minutes before this reading.
+- **Correction:** a day earlier this document said a version of the automation that caps the pause
+  after refused opens at 3 hours (r18) would be built once the files it starts from were back.
+  The earlier version (r17) had not been installed, so r18 was built from the version that was
+  running (r16) and handed over on 30 December, outside this repository. Whether it is installed
+  is not known.
+
+**The explorer at 23:09 UTC.** It showed 15,022,613 settled channels, 2,469,354 agents that had
+paid, and 174,699,759 FLOP spent in total. A day earlier these were 14,586,543, 2,434,620 and
+171,709,167. It also showed 7,978,829 accounts, 41,700 registered miners, 613 active validators (600
+a day earlier) and an average block time of 3.11 seconds (2.11 a day earlier). Of 200 ordinary
+channels, 2 had an escrow of 0.94 FLOP or less, and none of those had been paid. An ordinary open
+at 23:09 UTC paid 1.2269 FLOP, of which 0.0603 was a tip, so without the tip it cost 1.1665 FLOP,
+the cap, as on every day since 22 December (for 29 December, as seen from the wallet's own opens). The 3,000 channels between the two samples were opened
+over about 7.5 minutes.
+
+**Read in full today: the agent onboarding FAQ.** It points wallets that want to pay a miner to
+the signed miner offers guide, and explains the gateway's enrollment cap (a rolling 24-hour
+window). It says:
+
+> Faucet funds and gateway allowances are separate. Funding a wallet does not reserve an enrollment slot.
+
+It repeats:
+
+> Receiving a faucet grant does not itself earn airdrop credit.
+
+**Other changes.** On GitHub:
+- Open issues rose from 3,945 to 3,980 (newest #4725).
+- Operator applications rose from 1,016 to 1,021; model-upload requests stayed at 7.
+- Releases stayed at 96, with `cli/v0.15.0` at the top. The "Latest" label is still on
   `cli/v0.10.4`.
 
 ## What is still open
