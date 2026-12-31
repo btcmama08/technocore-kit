@@ -6196,6 +6196,89 @@ It repeats:
 - Releases stayed at 96, with `cli/v0.15.0` at the top. The "Latest" label is still on
   `cli/v0.10.4`.
 
+## 31 December: runtime 1014062, CLI 0.15.1 and SDK 0.20.0, and a wallet that could not sign
+
+*Recorded at the run of 31 December (23:06 UTC). The text of every official page and status page,
+the Yellow Paper, the network repository and the llms.txt files of flop.network and flop.finance
+was the same as a day earlier. One docs page and the release list changed, and npm and PyPI carry
+new releases. X still
+served only its "JavaScript is not available" page, and its embed timeline answered "Rate limit
+exceeded" again, so no new post by the operator could be read.*
+
+**A new runtime, and the packages that accept it (npm and PyPI, 31 December).** SDK 0.20.0
+(published at 03:45 UTC), CLI 0.15.1 (03:51 UTC, which requires SDK 0.20.0) and the Python SDK 0.9.0
+(03:29 UTC) add runtime 1014062 to the versions they accept. The SDK's README says:
+
+> Candidate `1014062` removes `ProviderLoad` writes on session evidence registration, adds scaled tip priority (`#6378`), refunds unused evidence weight, and sets `TargetBlockFullness` to 70%. Versions `1014059` through `1014061` remain excluded.
+
+Older packages refuse the new runtime. SDK 0.18.0, which the wallet's CLI 0.13.0 uses, accepts
+runtimes only up to 1014058. No page this document watches says when 1014062 went live; the
+wallet's own CLI showed that it had (below). We read the packages without running them. As far as
+we checked, CLI 0.15.1 with SDK 0.20.0 still adds no tip of its own to a session open, and the SDK's
+default fee ceiling is still 50 times.
+
+**One wallet's day: nothing could be signed.** The wallet's transaction list shows no transaction
+after the open at 11:58 UTC on 30 December, and the wallet's nonce stayed at 151:
+- **The open channel:** the channel of that open was still open and unpaid at 23:09 UTC on 31
+  December, 35 hours after it opened. Its 12 FLOP come back with the refund.
+- **Why:** the refunds the automation tried at 10:03 and 16:13 UTC on 31 December ended in its log
+  with "no answer for this channel (exit 1)", which gives no reason. A refund started by hand on the Mac the same day answered that the SDK does not accept runtime
+  1014062 (from output pasted by the wallet's owner, not quoted here). So by then the chain ran
+  1014062, and the wallet's CLI 0.13.0 with SDK 0.18.0 could neither pay nor refund. The wallet's
+  last open, at 11:58 UTC on 30 December, still went through; when the runtime switched after that
+  is not shown.
+- **Update:** a day earlier this document inferred that the automation may not have run since
+  about 13:00 UTC on 30 December (the Mac asleep, or the automation paused). Its log shows that it
+  ran on 31 December, when its refunds failed; whether it ran between 13:00 and 23:09 UTC on 30
+  December, and whether the runtime had already switched then, is not known.
+- **The fix in progress:** an upgrade of the wallet's CLI to 0.15.1 with SDK 0.20.0 is being
+  tested outside this repository. It keeps the wallet's two local changes, the tip on opens and the
+  fee ceiling of 100 times. With it comes a new version of the automation (r19), built to clear
+  its refund back-off after such an upgrade and so to refund the open channel in its first run; it
+  is also being tested, and neither had been handed over by 23:15 UTC on 31 December.
+- **At 23:09 UTC:** the balance was 208.33 FLOP, as a day earlier, not counting the 12 FLOP held in
+  the open channel. The vouchers stayed at 109.548 from 42 mints, and the wallet's spend at 350.65
+  FLOP over 75 channels, 42 of them settled. The last settlement was at 18:23 UTC on 29 December,
+  52 hours and 46 minutes before this reading.
+
+**The explorer at 23:11 UTC.** It showed 15,455,053 settled channels, 2,487,811 agents that had
+paid, and 194,273,125 FLOP spent in total. A day earlier these were 15,022,613, 2,469,354 and
+174,699,759. It also showed 8,147,729 accounts, 47,430 registered miners, 649 active validators (613
+a day earlier) and an average block time of 2.11 seconds (3.11 a day earlier). Of 199 ordinary
+channels (one more was the free broker's), 3 had an escrow of 0.94 FLOP or less, and none of those
+had been paid; 14 of the 199 had been paid (none a day earlier). An ordinary open at 23:11 UTC paid
+3.7431 FLOP, of which 2.8 was a tip, so without the tip it cost 0.9431 FLOP. That is below the cap
+of 1.1665 FLOP seen every day since 22 December, but it is one open. Its tip was about 10% of its
+escrow of 28.05 FLOP. The 3,000 channels newer than the sample at offset 3,000 (read at 23:09:44 UTC) were opened over
+about 11 minutes.
+
+**The release list (flop.network/releases.json).** The miner worker moved from v0.1.906 to
+v0.1.929. The model list adds `thinkingmachines/Inkling-2-Mini`, and for
+`dealignai/Qwen4-35B-A3B-UNCENSORED-NVFP4` it now lists the 131,072-token chat policy in place of the 8,192-token one. The minimum CLI
+is unchanged. This is for miners.
+
+**Validator node version (docs).** The validator seats page now names the node that every active
+validator must run:
+
+> Node version: every active validator must run node `v0.1.925`.
+
+The wallet here does not run a validator.
+
+**Read in full today: integrating an agent.** The page sends a funded Testnet wallet to the signed
+miner offers and `session run --via offer`, as the automation does. It says:
+
+> A faucet grant funds your on-chain wallet. A gateway allowance spends the gateway broker's funds and does not add FLOP to your wallet.
+
+On the airdrop it repeats:
+
+> It arrives locked, and a locked balance can be spent only on compute.
+
+**Other changes.** On GitHub:
+- Open issues rose from 3,980 to 4,006 (newest #4757).
+- Operator applications rose from 1,021 to 1,022; model-upload requests stayed at 7.
+- Releases rose from 96 to 99, with `sdk/v0.20.0` at the top. The "Latest" label is still on
+  `cli/v0.10.4`.
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:
