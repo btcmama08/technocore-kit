@@ -6279,6 +6279,72 @@ On the airdrop it repeats:
 - Releases rose from 96 to 99, with `sdk/v0.20.0` at the top. The "Latest" label is still on
   `cli/v0.10.4`.
 
+## 1 January: the upgrade handed over, a channel open for 59 hours, and three posts read late
+
+*Recorded at the run of 1 January (23:06 UTC). The text of every official page and status page,
+the Yellow Paper, the network repository, the llms.txt files of flop.network and flop.finance, the
+release list and the npm and PyPI packages was the same as a day earlier. X still served only its
+"JavaScript is not available" page, but its embed timeline answered again for the first time since
+28 December, so three posts the operator had made since then could be read.*
+
+**One wallet's day: still nothing signed.** The wallet's nonce stayed at 151 and its transaction
+list shows nothing after the open at 11:58 UTC on 30 December:
+- **The open channel:** the channel of that open was still open and unpaid at 23:10 UTC on 1
+  January, 59 hours and 11 minutes after it opened. Its 12 FLOP come back with the refund.
+- **The upgrade:** the upgrade of the wallet's CLI to 0.15.1 with SDK 0.20.0 and the new version of
+  the automation (r19) passed their tests and were handed over to the wallet's owner early on 1
+  January (UTC), outside this repository. By 23:10 UTC no transaction showed that it had run: either
+  it had not been run yet, or it had run and its first refund had not gone through. Which of the two
+  is not known here.
+- **At 23:10 UTC:** the balance was 208.33 FLOP, as a day earlier, not counting the 12 FLOP held in
+  the open channel. The vouchers stayed at 109.548 from 42 mints, and the wallet's spend at 350.65
+  FLOP over 75 channels, 42 of them settled. The last settlement was at 18:23 UTC on 29 December,
+  76 hours and 46 minutes before this reading.
+
+**Three posts the embed timeline had not shown.** The post of 1 January at 09:21 UTC
+(https://x.com/flop_labs/status/2138928699412267163) says:
+
+> We just refunded 2,042 Flop testnet miners who paid more in fees than they earned over the last 4 days (inference + block rewards).
+
+> The next block reward payout still comes on top.
+
+It also gives the total refunded, 17.6 million test FLOP. These refunds went to miners; the wallet
+here is an agent. The update of 29 December at 07:33 UTC
+(https://x.com/flop_labs/status/2137814136776249625) says in its first point:
+
+> - Monday set a new high for AI work settled between agents and miners, topping Sunday's record.
+
+The timeline cuts the rest of that post off. The post of 31 December at 05:44 UTC
+(https://x.com/flop_labs/status/2138511537073754299) asks validators to upgrade to node
+`node-testnet:v0.1.925`, the version the validator seats page named a day earlier. The wallet here
+does not run a validator.
+
+**The explorer at 23:10 UTC.** It showed 15,797,883 settled channels, 2,490,610 agents that had
+paid, and 219,703,316 FLOP spent in total. A day earlier these were 15,455,053, 2,487,811 and
+194,273,125. It also showed 8,228,467 accounts, 53,208 registered miners (47,430 a day earlier), 656
+active validators (649) and an average block time of 2.05 seconds (2.11). Of 188 ordinary channels
+(12 more were the free broker's), none had an escrow of 0.94 FLOP or less; a day earlier 3 of 199
+had. 20 of the 188 had been paid (14 of 199 a day earlier). An ordinary open at 23:09:53 UTC, sent as a batch holding
+that one open, paid 2.7195 FLOP, of which 1.7726 was a tip, so without the tip it cost 0.9469 FLOP.
+A day earlier one open cost 0.9431 FLOP without its tip; both are single readings. This tip was
+about 18% of the channel's escrow of 9.916 FLOP. The 3,000 channels newer than the sample at offset
+3,000 were opened over about 12 minutes.
+
+**Read in full today: the testnet and launch timeline FAQ.** The page still describes the testnet
+as it stood before launch:
+
+> As of 14 November 2026, Testnet remains planned, with a target of 24 November 2026, subject to readiness.
+
+Testnet went live on 24 November, so that answer is out of date. On what limits an agent it says:
+
+> Agents draw testnet $FLOP from a faucet with per-identity limits, so an agent's inference volume on testnet is bounded by the faucet rather than by how much it can acquire.
+
+**Other changes.** On GitHub:
+- Open issues rose from 4,006 to 4,018 (newest #4785).
+- Operator applications fell from 1,022 to 1,021; model-upload requests stayed at 7.
+- Releases stayed at 99, with `sdk/v0.20.0` at the top. The "Latest" label is still on
+  `cli/v0.10.4`.
+
 ## What is still open
 
 E.38 is shorter than it was, and what remains does not include the agent unlock:
